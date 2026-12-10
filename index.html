@@ -1,0 +1,2561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ARE meat (Admin APP) | Hyderabad</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* Pista Green Design System Tokens */
+    :root {
+      --bg-pistachio: #eef7ea;
+      --primary-dark: #1b4d2e;
+      --accent-green: #2e7d32;
+      --card-white: #ffffff;
+      --border-pistachio: #d4e8cc;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html,
+    body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-pistachio);
+      color: var(--primary-dark);
+      margin: 0;
+      padding: 0;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-section {
+      animation: fadeSlideUp 0.16s ease-out forwards;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+      50% {
+        transform: scale(1.25);
+        opacity: 0.72;
+      }
+    }
+
+    .live-pulse {
+      animation: pulseDot 1.8s ease-in-out infinite;
+    }
+
+    /* Custom Pista Green Range Slider */
+    input[type="range"].pistachio-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    input[type="range"].pistachio-slider::-webkit-slider-runnable-track {
+      height: 8px;
+      border-radius: 9999px;
+      background: #d4e8cc;
+    }
+
+    input[type="range"].pistachio-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 20px;
+      width: 20px;
+      border-radius: 9999px;
+      background: #2e7d32;
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(27, 77, 46, 0.28);
+      margin-top: -6px;
+    }
+
+    input[type="range"].pistachio-slider::-moz-range-track {
+      height: 8px;
+      border-radius: 9999px;
+      background: #d4e8cc;
+    }
+
+    input[type="range"].pistachio-slider::-moz-range-thumb {
+      height: 20px;
+      width: 20px;
+      border-radius: 9999px;
+      background: #2e7d32;
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(27, 77, 46, 0.28);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-[#eef7ea] text-[#1b4d2e]">
+
+  <!-- Hidden file inputs for Canvas photo compression and JSON snapshot import -->
+  <input type="file" id="photoUploadInput" accept="image/*" class="hidden" />
+  <input type="file" id="jsonUploadInput" accept=".json,application/json" class="hidden" />
+
+  <!-- ===================================================================== -->
+  <!-- 1. STICKY HEADER & SECTION NAVIGATION                                 -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-30 bg-[#1b4d2e] text-white shadow-md border-b border-[#2e7d32]">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-2.5">
+      <!-- Brand Identity, ADMIN & HYD Badges, and Live Sync Status -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-[#eef7ea] text-[#1b4d2e] flex items-center justify-center font-extrabold shadow-xs shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3c-4.5 0-8 2.8-8 6.5 0 2.1 1.2 4 3 5.2V19a2 2 0 002 2h6a2 2 0 002-2v-4.3c1.8-1.2 3-3.1 3-5.2C20 5.8 16.5 3 12 3z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 10h.01M15 10h.01M10 14h4" />
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <span class="font-extrabold tracking-tight text-lg leading-none">ARE meat</span>
+            <span class="text-[10px] font-extrabold uppercase tracking-wider bg-[#2e7d32] text-[#eef7ea] px-1.5 py-0.5 rounded">ADMIN</span>
+            <span class="text-[10px] font-extrabold uppercase tracking-wider bg-white/15 text-[#eef7ea] px-1.5 py-0.5 rounded">HYD</span>
+          </div>
+          <p id="roomSyncStatusPill" class="text-[11px] text-[#d4e8cc] truncate mt-0.5 tabular-nums">
+            Room AREMEAT-HYD-01 • Synced
+          </p>
+        </div>
+      </div>
+
+      <!-- Link to ./index.html (Customer App) + Sync Modal Button -->
+      <div class="flex items-center gap-2 shrink-0">
+        <a
+          href="./index.html"
+          class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-[#eef7ea] text-xs font-extrabold border border-white/20 transition"
+        >
+          <span>Customer App</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+
+        <button
+          type="button"
+          id="openSyncBtn"
+          data-action="open-sync"
+          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#eef7ea] hover:bg-white active:scale-95 text-[#1b4d2e] text-xs font-extrabold border border-[#d4e8cc] shadow-xs transition cursor-pointer"
+        >
+          <span id="syncStatusDot" class="w-2.5 h-2.5 rounded-full bg-[#2e7d32] live-pulse"></span>
+          <span id="syncStatusText">Sync</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Section Navigation Tabs -->
+    <nav aria-label="Admin Sections" class="bg-[#eef7ea] border-t border-[#d4e8cc]">
+      <div class="max-w-6xl mx-auto px-4 py-2.5 flex items-center justify-between gap-2.5">
+        <div class="flex items-center gap-2 flex-1 sm:flex-initial">
+          <button
+            type="button"
+            id="tabCatalogEditor"
+            data-action="switch-section"
+            data-section="catalog"
+            aria-pressed="true"
+            class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold border transition cursor-pointer bg-[#1b4d2e] text-white border-[#1b4d2e] shadow-xs"
+          >
+            <span>Prices, Photos &amp; Token</span>
+          </button>
+
+          <button
+            type="button"
+            id="tabOrderSummary"
+            data-action="switch-section"
+            data-section="orders"
+            aria-pressed="false"
+            class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold border transition cursor-pointer bg-white text-[#1b4d2e] border-[#d4e8cc] hover:bg-[#d4e8cc]/50"
+          >
+            <span>Order Summary</span>
+            <span
+              id="navOrderCountBadge"
+              class="inline-flex items-center justify-center min-w-[22px] h-5 px-1.5 rounded-full text-[11px] font-extrabold tabular-nums bg-[#2e7d32] text-white"
+            >3</span>
+          </button>
+        </div>
+
+        <a
+          href="./index.html"
+          class="sm:hidden inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-white hover:bg-[#d4e8cc]/50 text-[#1b4d2e] border border-[#d4e8cc] text-xs font-extrabold shrink-0"
+        >
+          <span>Customer</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Toast Banner -->
+  <div
+    id="toastBanner"
+    role="status"
+    aria-live="polite"
+    class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-2xl bg-[#1b4d2e] text-white border border-[#2e7d32] shadow-xl text-xs font-extrabold flex items-center gap-2 max-w-[92vw]"
+  >
+    <span class="w-2 h-2 rounded-full bg-[#a5d6a7] shrink-0"></span>
+    <span id="toastMessage">Saved</span>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN WORKSPACE                                                        -->
+  <!-- ===================================================================== -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 pt-4 pb-16">
+
+    <!-- =================================================================== -->
+    <!-- SECTION 1 — PRICES, PHOTOS & TOKEN (#sectionCatalogEditor)            -->
+    <!-- =================================================================== -->
+    <section id="sectionCatalogEditor" class="space-y-4 animate-section">
+
+      <!-- 2. Percentage-of-Order Token Rule Card -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-[#d4e8cc] shadow-xs space-y-3.5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2.5 border-b border-[#d4e8cc]">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md bg-[#eef7ea] text-[#2e7d32] border border-[#d4e8cc]">
+                Percentage Token Rule
+              </span>
+              <h2 class="text-sm sm:text-base font-extrabold text-[#1b4d2e]">Booking Token Percentage (0%–100%)</h2>
+            </div>
+          <div id="catalogFilterBar" class="flex flex-wrap gap-2">
+            <button type="button" data-action="filter-catalog" data-filter="ALL" class="px-3.5 py-2 rounded-xl text-xs font-extrabold border transition cursor-pointer bg-[#1b4d2e] text-white border-[#1b4d2e]">All Items</button>
+            <button type="button" data-action="filter-catalog" data-filter="LIVESTOCK" class="px-3.5 py-2 rounded-xl text-xs font-extrabold border transition cursor-pointer bg-[#eef7ea] text-[#1b4d2e] border-[#d4e8cc]">Livestock</button>
+            <button type="button" data-action="filter-catalog" data-filter="GOAT" class="px-3.5 py-2 rounded-xl text-xs font-extrabold border transition cursor-pointer bg-[#eef7ea] text-[#1b4d2e] border-[#d4e8cc]">Goat</button>
+            <button type="button" data-action="filter-catalog" data-filter="SHEEP" class="px-3.5 py-2 rounded-xl text-xs font-extrabold border transition cursor-pointer bg-[#eef7ea] text-[#1b4d2e] border-[#d4e8cc]">Sheep</button>
+            <button type="button" data-action="filter-catalog" data-filter="MEAT_CUTS" class="px-3.5 py-2 rounded-xl text-xs font-extrabold border transition cursor-pointer bg-[#eef7ea] text-[#1b4d2e] border-[#d4e8cc]">Meat Cuts</button>
+            <button type="button" data-action="filter-catalog" data-filter="ORGANS" class="px-3.5 py-2 rounded-xl text-xs font-extrabold border transition cursor-pointer bg-[#eef7ea] text-[#1b4d2e] border-[#d4e8cc]">Organs</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+          <div class="md:col-span-6 space-y-1.5">
+            <div class="flex items-center justify-between text-xs font-extrabold text-[#1b4d2e]">
+              <label for="tokenPercentSlider">Token Percentage Slider (0% – 100%)</label>
+              <span id="tokenSliderReadout" class="text-[#2e7d32] tabular-nums">20%</span>
+            </div>
+            <input
+              type="range"
+              id="tokenPercentSlider"
+              min="0"
+              max="100"
+              step="1"
+              value="20"
+              class="pistachio-slider"
+            />
+            <div class="flex justify-between text-[10px] font-bold text-[#1b4d2e]/65 tabular-nums">
+              <span>0%</span>
+              <span>25%</span>
+              <span>50%</span>
+              <span>75%</span>
+              <span>100%</span>
+            </div>
+          </div>
+
+          <div class="md:col-span-6 flex flex-wrap sm:flex-nowrap items-end gap-2.5">
+            <div class="w-full sm:w-36">
+              <label for="tokenPercentInput" class="block text-[11px] font-extrabold text-[#1b4d2e] mb-1">
+                Token % (0–100)
+              </label>
+              <div class="relative">
+                <input
+                  type="number"
+                  id="tokenPercentInput"
+                  min="0"
+                  max="100"
+                  step="1"
+                  value="20"
+                  class="w-full pl-3 pr-7 py-2 rounded-xl border border-[#d4e8cc] bg-[#eef7ea]/60 text-sm font-extrabold text-[#1b4d2e] tabular-nums focus:outline-none focus:border-[#2e7d32]"
+                />
+                <span class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-extrabold text-[#2e7d32]">%</span>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              data-action="apply-token-percent"
+              class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-[#2e7d32] hover:bg-[#1b4d2e] active:scale-95 text-white text-xs font-extrabold shadow-xs transition cursor-pointer shrink-0"
+            >
+              Apply Token %
+            </button>
+          </div>
+        </div>
+
+        <p id="tokenSampleSummary" class="text-xs font-semibold text-[#1b4d2e] bg-[#eef7ea] border border-[#d4e8cc] rounded-xl px-3.5 py-2 tabular-nums">
+          Rs. 5,000 order sample: Token ₹1,000 (20%) • Balance Due ₹4,000
+        </p>
+      </div>
+
+      <!-- 3. Prices & Photos Manager Search & Category Filter Pills -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-[#d4e8cc] shadow-xs space-y-3.5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+          <div>
+            <h1 class="text-base sm:text-lg font-extrabold text-[#1b4d2e]">Prices &amp; Photos Manager</h1>
+            <p class="text-xs text-[#2e7d32] font-medium">Livestock (Liveweight) &amp; Meat (Goat &amp; Sheep — Cuts, Organs &amp; Set)</p>
+          </div>
+
+          <div class="relative w-full sm:w-72">
+            <input
+              type="search"
+              id="catalogSearchInput"
+              placeholder="Search cut, organ, tail or item..."
+              class="w-full pl-9 pr-8 py-2 rounded-xl border border-[#d4e8cc] bg-[#eef7ea]/50 text-xs font-semibold text-[#1b4d2e] focus:outline-none focus:border-[#2e7d32]"
+            />
+            <svg class="w-4 h-4 text-[#2e7d32] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
+            </svg>
+            <button
+              type="button"
+              id="clearCatalogSearchBtn"
+              data-action="clear-catalog-search"
+              aria-label="Clear search"
+              class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-[#d4e8cc] hover:bg-[#2e7d32] hover:text-white text-[#1b4d2e] text-xs font-extrabold flex items-center justify-center transition cursor-pointer"
+            >×</button>
+          </div>
+        </div>
+
+        <div id="catalogFilterBar" class="flex flex-wrap gap-2">
+          <button type="button" data-action="filter-catalog" data-filter="ALL" class="px-3.5 py-2 rounded-xl text-xs font-extrabold border transition cursor-pointer bg-[#1b4d2e] text-white border-[#1b4d2e]">All Items</button>
+          <button type="button" data-action="filter-catalog" data-filter="LIVESTOCK" class="px-3.5 py-2 rounded-xl text-xs font-extrabold border transition cursor-pointer bg-[#eef7ea] text-[#1b4d2e] border-[#d4e8cc]">Livestock</button>
+          <button type="button" data-action="filter-catalog" data-filter="GOAT" class="px-3.5 py-2 rounded-xl text-xs font-extrabold border transition cursor-pointer bg-[#eef7ea] text-[#1b4d2e] border-[#d4e8cc]">Goat</button>
+          <button type="button" data-action="filter-catalog" data-filter="SHEEP" class="px-3.5 py-2 rounded-xl text-xs font-extrabold border transition cursor-pointer bg-[#eef7ea] text-[#1b4d2e] border-[#d4e8cc]">Sheep</button>
+          <button type="button" data-action="filter-catalog" data-filter="MEAT_CUTS" class="px-3.5 py-2 rounded-xl text-xs font-extrabold border transition cursor-pointer bg-[#eef7ea] text-[#1b4d2e] border-[#d4e8cc]">Meat Cuts</button>
+          <button type="button" data-action="filter-catalog" data-filter="ORGANS" class="px-3.5 py-2 rounded-xl text-xs font-extrabold border transition cursor-pointer bg-[#eef7ea] text-[#1b4d2e] border-[#d4e8cc]">Organs &amp; Set</button>
+        </div>
+      </div>
+
+      <!-- Tree Groups & Item Cards Container -->
+      <div id="catalogGroupsContainer" class="space-y-6"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 2 — ORDER SUMMARY (#sectionOrderSummary)                      -->
+    <!-- =================================================================== -->
+    <section id="sectionOrderSummary" class="hidden space-y-4 animate-section">
+      <!-- 6 KPI Cards -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+        <div class="bg-white rounded-2xl p-3.5 border border-[#d4e8cc] shadow-xs">
+          <p class="text-[10px] font-extrabold uppercase tracking-wider text-[#2e7d32]">Total Orders</p>
+          <p id="kpiTotalOrders" class="text-xl sm:text-2xl font-extrabold text-[#1b4d2e] mt-1 tabular-nums">0</p>
+        </div>
+        <div class="bg-white rounded-2xl p-3.5 border border-[#d4e8cc] shadow-xs">
+          <p class="text-[10px] font-extrabold uppercase tracking-wider text-[#2e7d32]">Total Revenue</p>
+          <p id="kpiTotalRevenue" class="text-xl sm:text-2xl font-extrabold text-[#2e7d32] mt-1 tabular-nums">₹0</p>
+        </div>
+        <div class="bg-white rounded-2xl p-3.5 border border-[#d4e8cc] shadow-xs">
+          <p class="text-[10px] font-extrabold uppercase tracking-wider text-[#2e7d32]">Token Collected</p>
+          <p id="kpiTokenCollected" class="text-xl sm:text-2xl font-extrabold text-[#2e7d32] mt-1 tabular-nums">₹0</p>
+        </div>
+        <div class="bg-white rounded-2xl p-3.5 border border-[#d4e8cc] shadow-xs">
+          <p class="text-[10px] font-extrabold uppercase tracking-wider text-[#2e7d32]">Token Due</p>
+          <p id="kpiTokenDue" class="text-xl sm:text-2xl font-extrabold text-[#1b4d2e] mt-1 tabular-nums">₹0</p>
+        </div>
+        <div class="bg-white rounded-2xl p-3.5 border border-[#d4e8cc] shadow-xs">
+          <p class="text-[10px] font-extrabold uppercase tracking-wider text-[#2e7d32]">Pending / Active</p>
+          <p id="kpiPendingActive" class="text-xl sm:text-2xl font-extrabold text-[#1b4d2e] mt-1 tabular-nums">0</p>
+        </div>
+        <div class="bg-white rounded-2xl p-3.5 border border-[#d4e8cc] shadow-xs">
+          <p class="text-[10px] font-extrabold uppercase tracking-wider text-[#2e7d32]">Completed</p>
+          <p id="kpiCompleted" class="text-xl sm:text-2xl font-extrabold text-[#2e7d32] mt-1 tabular-nums">0</p>
+        </div>
+      </div>
+
+      <!-- Status Filters & Sample/Clear Actions -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-[#d4e8cc] shadow-xs space-y-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-2.5">
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-[#1b4d2e]">Order Summary</h2>
+            <p class="text-xs text-[#2e7d32] font-medium">Hyderabad orders, token &amp; balance due, and fulfilment progression</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button
+              type="button"
+              data-action="add-sample-order"
+              class="px-3.5 py-2 rounded-xl bg-[#2e7d32] hover:bg-[#1b4d2e] active:scale-95 text-white text-xs font-extrabold transition cursor-pointer"
+            >
+              + Sample Order
+            </button>
+            <button
+              type="button"
+              data-action="clear-orders"
+              class="px-3.5 py-2 rounded-xl bg-[#eef7ea] hover:bg-[#d4e8cc] active:scale-95 text-[#1b4d2e] border border-[#d4e8cc] text-xs font-extrabold transition cursor-pointer"
+            >
+              Clear Orders
+            </button>
+          </div>
+        </div>
+
+        <div id="orderStatusFilterBar" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <!-- Itemized Orders Container -->
+      <div id="ordersListContainer" class="space-y-3.5"></div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- 6. REAL-TIME SYNC & JSON SNAPSHOT MODAL (#syncModal)                  -->
+  <!-- ===================================================================== -->
+  <div id="syncModal" class="hidden fixed inset-0 z-50 bg-[#1b4d2e]/65 flex items-end sm:items-center justify-center p-4">
+    <div class="bg-[#eef7ea] w-full max-w-2xl rounded-3xl p-5 border border-[#d4e8cc] shadow-2xl max-h-[92vh] overflow-y-auto animate-section">
+      <div class="flex items-center justify-between pb-3 border-b border-[#d4e8cc]">
+        <div>
+          <h3 class="text-lg font-extrabold text-[#1b4d2e]">Two-Way Sync &amp; JSON Snapshot</h3>
+          <p class="text-xs text-[#2e7d32] font-medium">Real-time sync with Customer App (Rates, Photos, Token % &amp; Orders)</p>
+        </div>
+        <button
+          type="button"
+          data-action="close-sync"
+          class="p-2.5 rounded-full bg-white hover:bg-[#d4e8cc] text-[#1b4d2e] border border-[#d4e8cc] cursor-pointer"
+          aria-label="Close Sync Modal"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="mt-4 space-y-4">
+        <!-- Room, PIN & Firebase RTDB Connection -->
+        <div class="bg-white rounded-2xl p-4 border border-[#d4e8cc] space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 flex-wrap">
+              <h4 class="text-sm font-extrabold text-[#1b4d2e]">1. Sync Room &amp; Cloud Bridge</h4>
+              <span
+                id="syncTransportBadge"
+                class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-[#eef7ea] text-[#2e7d32] border border-[#d4e8cc]"
+              >BroadcastChannel + Local</span>
+            </div>
+            <span id="syncTimestampLabel" class="text-[11px] font-bold text-[#2e7d32] tabular-nums"></span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <div>
+              <label for="inputRoomCode" class="block text-[11px] font-bold text-[#1b4d2e] mb-1">Room Code</label>
+              <input
+                type="text"
+                id="inputRoomCode"
+                placeholder="AREMEAT-HYD-01"
+                class="w-full px-3 py-2 rounded-xl border border-[#d4e8cc] bg-[#eef7ea]/40 text-xs font-extrabold uppercase text-[#1b4d2e]"
+              />
+            </div>
+            <div>
+              <label for="inputSyncPin" class="block text-[11px] font-bold text-[#1b4d2e] mb-1">Sync PIN</label>
+              <input
+                type="password"
+                id="inputSyncPin"
+                placeholder="1234"
+                class="w-full px-3 py-2 rounded-xl border border-[#d4e8cc] bg-[#eef7ea]/40 text-xs font-extrabold text-[#1b4d2e]"
+              />
+            </div>
+            <div>
+              <label for="inputFirebaseUrl" class="block text-[11px] font-bold text-[#1b4d2e] mb-1">Firebase RTDB URL (Optional)</label>
+              <input
+                type="url"
+                id="inputFirebaseUrl"
+                placeholder="https://your-app.firebaseio.com"
+                class="w-full px-3 py-2 rounded-xl border border-[#d4e8cc] bg-[#eef7ea]/40 text-xs text-[#1b4d2e]"
+              />
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <button
+              type="button"
+              data-action="save-sync-config"
+              class="px-4 py-2 rounded-xl bg-[#2e7d32] hover:bg-[#1b4d2e] text-white text-xs font-extrabold transition cursor-pointer"
+            >
+              Connect &amp; Sync
+            </button>
+            <button
+              type="button"
+              data-action="pull-sync-now"
+              class="px-3.5 py-2 rounded-xl bg-[#eef7ea] hover:bg-[#d4e8cc] text-[#1b4d2e] border border-[#d4e8cc] text-xs font-extrabold transition cursor-pointer"
+            >
+              Pull Latest ↓
+            </button>
+            <button
+              type="button"
+              data-action="push-sync-now"
+              class="px-3.5 py-2 rounded-xl bg-[#eef7ea] hover:bg-[#d4e8cc] text-[#1b4d2e] border border-[#d4e8cc] text-xs font-extrabold transition cursor-pointer"
+            >
+              Push Now ↑
+            </button>
+            <button
+              type="button"
+              data-action="reset-defaults"
+              class="px-3.5 py-2 rounded-xl bg-[#eef7ea] hover:bg-[#d4e8cc] text-[#1b4d2e] border border-[#d4e8cc] text-xs font-extrabold transition cursor-pointer"
+            >
+              Reset Defaults
+            </button>
+          </div>
+        </div>
+
+        <!-- Real-Time Sync Activity Log -->
+        <div class="bg-white rounded-2xl p-4 border border-[#d4e8cc] space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <h4 class="text-sm font-extrabold text-[#1b4d2e]">2. Sync Activity Log</h4>
+            <span id="syncPulseClock" class="text-[10px] font-bold text-[#2e7d32] tabular-nums">Ready</span>
+          </div>
+          <div
+            id="syncActivityFeed"
+            class="max-h-32 overflow-y-auto rounded-xl bg-[#eef7ea]/65 border border-[#d4e8cc] p-2.5 space-y-1.5 text-[11px] font-medium text-[#1b4d2e] tabular-nums"
+          ></div>
+        </div>
+
+        <!-- JSON Snapshot Copy / Download / Upload / Paste -->
+        <div class="bg-white rounded-2xl p-4 border border-[#d4e8cc] space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h4 class="text-sm font-extrabold text-[#1b4d2e]">3. JSON Snapshot</h4>
+            <div class="flex flex-wrap gap-1.5">
+              <button
+                type="button"
+                data-action="copy-sync-json"
+                class="px-3 py-1.5 rounded-lg bg-[#2e7d32] hover:bg-[#1b4d2e] text-white text-[11px] font-extrabold transition cursor-pointer"
+              >
+                Copy JSON
+              </button>
+              <button
+                type="button"
+                data-action="download-sync-json"
+                class="px-3 py-1.5 rounded-lg bg-[#eef7ea] hover:bg-[#d4e8cc] text-[#1b4d2e] border border-[#d4e8cc] text-[11px] font-extrabold transition cursor-pointer"
+              >
+                Download .json
+              </button>
+              <button
+                type="button"
+                data-action="trigger-json-upload"
+                class="px-3 py-1.5 rounded-lg bg-[#eef7ea] hover:bg-[#d4e8cc] text-[#1b4d2e] border border-[#d4e8cc] text-[11px] font-extrabold transition cursor-pointer"
+              >
+                Upload .json
+              </button>
+            </div>
+          </div>
+
+          <textarea
+            id="jsonSnapshotTextarea"
+            rows="7"
+            spellcheck="false"
+            class="w-full p-3 rounded-xl border border-[#d4e8cc] bg-[#eef7ea]/40 font-mono text-[11px] text-[#1b4d2e] focus:outline-none focus:border-[#2e7d32]"
+            placeholder="Paste or inspect synced JSON state..."
+          ></textarea>
+
+          <div class="flex justify-end">
+            <button
+              type="button"
+              data-action="apply-pasted-json"
+              class="px-4 py-2.5 rounded-xl bg-[#1b4d2e] hover:bg-[#2e7d32] text-white text-xs font-extrabold transition cursor-pointer"
+            >
+              Apply Pasted JSON
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- ADMIN APPLICATION LOGIC                                               -->
+  <!-- ===================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // Locked colour preference chips for Livestock items
+      const COLOUR_CHIPS = [
+        'Any colour',
+        'White colour',
+        'Black colour',
+        'Brown',
+        'Black brown spotted'
+      ];
+
+      const ORDER_STATUSES = [
+        'Pending',
+        'Preparing',
+        'Out for Delivery',
+        'Completed'
+      ];
+
+      const STORAGE_KEY = 'are_meat_state_v1';
+      const CONFIG_KEY = 'are_meat_sync_config_v1';
+      const CHANNEL_NAME = 'are_meat_sync_v1';
+      const INSTANCE_ID = `admin-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
+
+      // Exact catalog tree:
+      // 1. Livestock (Liveweight Basis) -> Goat, Short tail Sheep, Long tail Sheep (with colour preference)
+      // 2. Meat -> Goat (Meat: Curry cut, Biryani cut, Kheema, Boneless; Organs: Boti in kgs, Paya — 4 for Set, Head with 4 legs, All Boti, Paya and Head)
+      //        -> Sheep (Meat: Curry cut, Biryani cut, Kheema, Boneless; Organs: Boti in kgs, Paya — 4 for Set, Head with 4 legs, All Boti, Paya and Head)
+      function getDefaultCatalog() {
+        return [
+          // --- SECTION 1: LIVESTOCK (LIVEWEIGHT BASIS) ---
+          {
+            id: 'ls-goat-liveweight',
+            group: 'LIVESTOCK',
+            species: 'GOAT',
+            kind: 'LIVESTOCK',
+            groupLabel: '1. LIVESTOCK (LIVEWEIGHT BASIS) — GOAT',
+            subCategory: 'Livestock • Goat • Liveweight',
+            name: 'Goat (Liveweight)',
+            unit: '₹/kg',
+            rate: 520,
+            photo: '',
+            colours: [...COLOUR_CHIPS]
+          },
+          {
+            id: 'ls-sheep-short-tail',
+            group: 'LIVESTOCK',
+            species: 'SHEEP',
+            kind: 'LIVESTOCK',
+            groupLabel: '1. LIVESTOCK (LIVEWEIGHT BASIS) — SHORT TAIL SHEEP',
+            subCategory: 'Livestock • Sheep • Short tail',
+            name: 'Short tail Sheep (Liveweight)',
+            unit: '₹/kg',
+            rate: 485,
+            photo: '',
+            colours: [...COLOUR_CHIPS]
+          },
+          {
+            id: 'ls-sheep-long-tail',
+            group: 'LIVESTOCK',
+            species: 'SHEEP',
+            kind: 'LIVESTOCK',
+            groupLabel: '1. LIVESTOCK (LIVEWEIGHT BASIS) — LONG TAIL SHEEP',
+            subCategory: 'Livestock • Sheep • Long tail',
+            name: 'Long tail Sheep (Liveweight)',
+            unit: '₹/kg',
+            rate: 480,
+            photo: '',
+            colours: [...COLOUR_CHIPS]
+          },
+
+          // --- SECTION 2A: MEAT -> GOAT -> MEAT ---
+          {
+            id: 'goat-meat-curry-cut',
+            group: 'GOAT_MEAT',
+            species: 'GOAT',
+            kind: 'MEAT_CUTS',
+            groupLabel: '2A. MEAT — GOAT → MEAT',
+            subCategory: 'Goat • Meat',
+            name: 'Curry cut',
+            unit: '₹/kg',
+            rate: 840,
+            photo: ''
+          },
+          {
+            id: 'goat-meat-biryani-cut',
+            group: 'GOAT_MEAT',
+            species: 'GOAT',
+            kind: 'MEAT_CUTS',
+            groupLabel: '2A. MEAT — GOAT → MEAT',
+            subCategory: 'Goat • Meat',
+            name: 'Biryani cut',
+            unit: '₹/kg',
+            rate: 880,
+            photo: ''
+          },
+          {
+            id: 'goat-meat-kheema',
+            group: 'GOAT_MEAT',
+            species: 'GOAT',
+            kind: 'MEAT_CUTS',
+            groupLabel: '2A. MEAT — GOAT → MEAT',
+            subCategory: 'Goat • Meat',
+            name: 'Kheema',
+            unit: '₹/kg',
+            rate: 900,
+            photo: ''
+          },
+          {
+            id: 'goat-meat-boneless',
+            group: 'GOAT_MEAT',
+            species: 'GOAT',
+            kind: 'MEAT_CUTS',
+            groupLabel: '2A. MEAT — GOAT → MEAT',
+            subCategory: 'Goat • Meat • Boneless',
+            name: 'Boneless',
+            unit: '₹/kg',
+            rate: 980,
+            photo: ''
+          },
+
+          // --- SECTION 2B: MEAT -> GOAT -> ORGANS ---
+          {
+            id: 'goat-organs-boti-kg',
+            group: 'GOAT_ORGANS',
+            species: 'GOAT',
+            kind: 'ORGANS',
+            groupLabel: '2B. MEAT — GOAT → ORGANS',
+            subCategory: 'Goat • Organs • Per Kg',
+            name: 'Boti',
+            unit: '₹/kg',
+            rate: 560,
+            photo: ''
+          },
+          {
+            id: 'goat-organs-paya-4-set',
+            group: 'GOAT_ORGANS',
+            species: 'GOAT',
+            kind: 'ORGANS',
+            groupLabel: '2B. MEAT — GOAT → ORGANS',
+            subCategory: 'Goat • Organs • 4 Legs Set',
+            name: 'Paya — 4 for Set',
+            unit: '₹/set',
+            rate: 420,
+            photo: ''
+          },
+          {
+            id: 'goat-organs-head-4-legs',
+            group: 'GOAT_ORGANS',
+            species: 'GOAT',
+            kind: 'ORGANS',
+            groupLabel: '2B. MEAT — GOAT → ORGANS',
+            subCategory: 'Goat • Organs • Head + 4 Legs',
+            name: 'Head with 4 legs',
+            unit: '₹/set',
+            rate: 840,
+            photo: ''
+          },
+          {
+            id: 'goat-organs-all-boti-paya-head',
+            group: 'GOAT_ORGANS',
+            species: 'GOAT',
+            kind: 'ORGANS',
+            groupLabel: '2B. MEAT — GOAT → ORGANS',
+            subCategory: 'Goat • Organs • Complete Combo',
+            name: 'All Boti, Paya and Head',
+            unit: '₹/set',
+            rate: 1450,
+            photo: ''
+          },
+
+          // --- SECTION 2C: MEAT -> SHEEP -> MEAT ---
+          {
+            id: 'sheep-meat-curry-cut',
+            group: 'SHEEP_MEAT',
+            species: 'SHEEP',
+            kind: 'MEAT_CUTS',
+            groupLabel: '2C. MEAT — SHEEP → MEAT',
+            subCategory: 'Sheep • Meat',
+            name: 'Curry cut',
+            unit: '₹/kg',
+            rate: 780,
+            photo: ''
+          },
+          {
+            id: 'sheep-meat-biryani-cut',
+            group: 'SHEEP_MEAT',
+            species: 'SHEEP',
+            kind: 'MEAT_CUTS',
+            groupLabel: '2C. MEAT — SHEEP → MEAT',
+            subCategory: 'Sheep • Meat',
+            name: 'Biryani cut',
+            unit: '₹/kg',
+            rate: 820,
+            photo: ''
+          },
+          {
+            id: 'sheep-meat-kheema',
+            group: 'SHEEP_MEAT',
+            species: 'SHEEP',
+            kind: 'MEAT_CUTS',
+            groupLabel: '2C. MEAT — SHEEP → MEAT',
+            subCategory: 'Sheep • Meat',
+            name: 'Kheema',
+            unit: '₹/kg',
+            rate: 840,
+            photo: ''
+          },
+          {
+            id: 'sheep-meat-boneless',
+            group: 'SHEEP_MEAT',
+            species: 'SHEEP',
+            kind: 'MEAT_CUTS',
+            groupLabel: '2C. MEAT — SHEEP → MEAT',
+            subCategory: 'Sheep • Meat • Boneless',
+            name: 'Boneless',
+            unit: '₹/kg',
+            rate: 920,
+            photo: ''
+          },
+
+          // --- SECTION 2D: MEAT -> SHEEP -> ORGANS ---
+          {
+            id: 'sheep-organs-boti-kg',
+            group: 'SHEEP_ORGANS',
+            species: 'SHEEP',
+            kind: 'ORGANS',
+            groupLabel: '2D. MEAT — SHEEP → ORGANS',
+            subCategory: 'Sheep • Organs • Per Kg',
+            name: 'Boti',
+            unit: '₹/kg',
+            rate: 540,
+            photo: ''
+          },
+          {
+            id: 'sheep-organs-paya-4-set',
+            group: 'SHEEP_ORGANS',
+            species: 'SHEEP',
+            kind: 'ORGANS',
+            groupLabel: '2D. MEAT — SHEEP → ORGANS',
+            subCategory: 'Sheep • Organs • 4 Legs Set',
+            name: 'Paya — 4 for Set',
+            unit: '₹/set',
+            rate: 400,
+            photo: ''
+          },
+          {
+            id: 'sheep-organs-head-4-legs',
+            group: 'SHEEP_ORGANS',
+            species: 'SHEEP',
+            kind: 'ORGANS',
+            groupLabel: '2D. MEAT — SHEEP → ORGANS',
+            subCategory: 'Sheep • Organs • Head + 4 Legs',
+            name: 'Head with 4 legs',
+            unit: '₹/set',
+            rate: 810,
+            photo: ''
+          },
+          {
+            id: 'sheep-organs-all-boti-paya-head',
+            group: 'SHEEP_ORGANS',
+            species: 'SHEEP',
+            kind: 'ORGANS',
+            groupLabel: '2D. MEAT — SHEEP → ORGANS',
+            subCategory: 'Sheep • Organs • Complete Combo',
+            name: 'All Boti, Paya and Head',
+            unit: '₹/set',
+            rate: 1380,
+            photo: ''
+          }
+        ];
+      }
+
+      // Default Hyderabad orders
+      function getDefaultOrders(tokenPercent = 20) {
+        const pct = clampTokenPercent(tokenPercent);
+        const seed = [
+          {
+            id: 'ORD-101',
+            createdAt: 'Today, 09:10 AM',
+            customerName: 'Imran Qureshi',
+            phone: '98490 11223',
+            address: 'H.No 8-1-342, Tolichowki, Hyderabad',
+            slot: 'Morning (7:00 AM – 10:00 AM)',
+            channel: 'WhatsApp',
+            status: 'Pending',
+            tokenCollected: false,
+            items: [
+              {
+                itemId: 'goat-meat-boneless',
+                name: 'Boneless',
+                group: 'Goat • Meat • Boneless',
+                qty: 2,
+                unit: '₹/kg',
+                rate: 980,
+                subtotal: 1960
+              },
+              {
+                itemId: 'goat-organs-paya-4-set',
+                name: 'Paya — 4 for Set',
+                group: 'Goat • Organs • 4 Legs Set',
+                qty: 1,
+                unit: '₹/set',
+                rate: 420,
+                subtotal: 420
+              }
+            ],
+            total: 2380
+          },
+          {
+            id: 'ORD-102',
+            createdAt: 'Today, 10:35 AM',
+            customerName: 'Suresh Reddy',
+            phone: '98480 44556',
+            address: 'Plot 14, Madhapur, Hyderabad',
+            slot: 'Midday (10:00 AM – 1:00 PM)',
+            channel: 'Direct',
+            status: 'Preparing',
+            tokenCollected: true,
+            items: [
+              {
+                itemId: 'ls-sheep-short-tail',
+                name: 'Short tail Sheep (Liveweight)',
+                group: 'Livestock • Sheep • Short tail',
+                colour: 'White colour',
+                qty: 18,
+                unit: '₹/kg',
+                rate: 485,
+                subtotal: 8730
+              }
+            ],
+            total: 8730
+          },
+          {
+            id: 'ORD-103',
+            createdAt: 'Today, 12:05 PM',
+            customerName: 'Farhana Begum',
+            phone: '97001 77889',
+            address: 'Masab Tank, Mehdipatnam, Hyderabad',
+            slot: 'Evening (5:00 PM – 8:00 PM)',
+            channel: 'Direct',
+            status: 'Completed',
+            tokenCollected: true,
+            items: [
+              {
+                itemId: 'sheep-organs-all-boti-paya-head',
+                name: 'All Boti, Paya and Head',
+                group: 'Sheep • Organs • Complete Combo',
+                qty: 1,
+                unit: '₹/set',
+                rate: 1380,
+                subtotal: 1380
+              }
+            ],
+            total: 1380
+          }
+        ];
+
+        return seed.map((o, idx) => normalizeOrder({ ...o, tokenPercent: pct }, idx));
+      }
+
+      const app = {
+        activeSection: 'catalog',
+        catalogFilter: 'ALL',
+        catalogSearch: '',
+        orderStatusFilter: 'All',
+        pendingPhotoItemId: null,
+        toastTimer: null,
+        bc: null,
+        rtdbSource: null,
+        rtdbPollTimer: null,
+        rtdbConnected: false,
+        lastEventTime: '',
+        activityLogs: [],
+        config: {
+          roomCode: 'AREMEAT-HYD-01',
+          pin: '1234',
+          firebaseUrl: ''
+        },
+        state: {
+          roomCode: 'AREMEAT-HYD-01',
+          pin: '1234',
+          tokenPercent: 20,
+          updatedAt: new Date().toISOString(),
+          catalog: getDefaultCatalog(),
+          orders: getDefaultOrders(20)
+        }
+      };
+
+      // -----------------------------------------------------------------------
+      // FORMATTING, TOKEN MATH & FEEDBACK HELPERS
+      // -----------------------------------------------------------------------
+      function escapeHtml(val) {
+        return String(val ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function formatINR(num) {
+        const val = Number(num) || 0;
+        return '₹' + val.toLocaleString('en-IN', { maximumFractionDigits: 0 });
+      }
+
+      function clampTokenPercent(val) {
+        const n = Number(val);
+        if (!Number.isFinite(n)) return 20;
+        return Math.min(100, Math.max(0, Math.round(n)));
+      }
+
+      function calcTokenBreakdown(totalAmount, pctVal, collected = false) {
+        const total = Math.max(0, Math.round(Number(totalAmount) || 0));
+        const tokenPercent = clampTokenPercent(pctVal);
+        const tokenAmount = Math.round(total * (tokenPercent / 100));
+        const balanceDue = Math.max(0, total - tokenAmount);
+        return {
+          total,
+          tokenPercent,
+          tokenAmount,
+          balanceDue,
+          tokenCollected: Boolean(collected)
+        };
+      }
+
+      function logActivity(source, detail) {
+        const now = new Date().toLocaleTimeString('en-IN', {
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit'
+        });
+        app.lastEventTime = now;
+        app.activityLogs.unshift({
+          id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+          time: now,
+          source,
+          detail
+        });
+        if (app.activityLogs.length > 25) app.activityLogs.length = 25;
+        renderActivityFeed();
+      }
+
+      function showToast(msg) {
+        try {
+          const banner = document.getElementById('toastBanner');
+          const textEl = document.getElementById('toastMessage');
+          if (!banner || !textEl) return;
+          textEl.textContent = String(msg || 'Saved');
+          banner.classList.remove('hidden');
+          if (app.toastTimer) clearTimeout(app.toastTimer);
+          app.toastTimer = setTimeout(() => {
+            banner.classList.add('hidden');
+          }, 2300);
+        } catch (_) {}
+      }
+
+      function getCardEl(itemId) {
+        if (!itemId) return null;
+        try {
+          return document.querySelector(`#catalogGroupsContainer [data-item-card="${CSS.escape(itemId)}"]`);
+        } catch (_) {
+          const cards = document.querySelectorAll('#catalogGroupsContainer [data-item-card]');
+          for (const c of cards) {
+            if (c.getAttribute('data-item-card') === itemId) return c;
+          }
+          return null;
+        }
+      }
+
+      function highlightCardSaved(itemId, badgeText = 'Saved') {
+        try {
+          const card = getCardEl(itemId);
+          if (!card) return;
+          card.classList.remove('border-[#d4e8cc]');
+          card.classList.add('border-[#2e7d32]', 'ring-2', 'ring-[#2e7d32]/35');
+          const badge = card.querySelector('[data-saved-badge]');
+          if (badge) {
+            badge.textContent = badgeText;
+            badge.classList.remove('hidden');
+          }
+          setTimeout(() => {
+            const c = getCardEl(itemId);
+            if (!c) return;
+            c.classList.remove('border-[#2e7d32]', 'ring-2', 'ring-[#2e7d32]/35');
+            c.classList.add('border-[#d4e8cc]');
+            const b = c.querySelector('[data-saved-badge]');
+            if (b) b.classList.add('hidden');
+          }, 1500);
+        } catch (_) {}
+      }
+
+      function saveRateForItem(itemId) {
+        const item = app.state.catalog.find((it) => it.id === itemId);
+        if (!item) return;
+
+        const card = getCardEl(itemId);
+        const input = card
+          ? card.querySelector('[data-rate-input]')
+          : document.getElementById(`rate-input-${itemId}`);
+
+        const parsed = Number(input ? input.value : item.rate);
+        const nextRate = Number.isFinite(parsed) && parsed >= 0 ? Math.round(parsed) : item.rate;
+
+        item.rate = nextRate;
+        commitAndBroadcast(
+          `Saved ${item.name}: ${formatINR(nextRate)}`,
+          `Rate saved: ${item.name} → ${formatINR(nextRate)}`
+        );
+        highlightCardSaved(itemId, `Saved ${formatINR(nextRate)}`);
+      }
+
+      // -----------------------------------------------------------------------
+      // NORMALIZATION & REAL-TIME TWO-WAY SYNC
+      // -----------------------------------------------------------------------
+      function normalizeCatalogItem(item, index) {
+        const defaults = getDefaultCatalog();
+        const fallback = defaults.find((d) => d.id === item.id) || defaults[index] || {};
+        const group = item.group || fallback.group || 'GOAT_MEAT';
+        const isLivestock = group === 'LIVESTOCK';
+        const rawSpecies = String(item.species || fallback.species || '').toUpperCase();
+        const species = rawSpecies === 'SHEEP' || group.startsWith('SHEEP') ? 'SHEEP' : 'GOAT';
+        const kind =
+          item.kind ||
+          fallback.kind ||
+          (isLivestock ? 'LIVESTOCK' : group.endsWith('ORGANS') ? 'ORGANS' : 'MEAT_CUTS');
+
+        return {
+          id: String(item.id || `item-${index + 1}`),
+          group,
+          species,
+          kind,
+          groupLabel: String(item.groupLabel || fallback.groupLabel || group),
+          subCategory: String(item.subCategory || fallback.subCategory || ''),
+          name: String(item.name || fallback.name || 'Item'),
+          unit: String(item.unit || fallback.unit || '₹/kg'),
+          rate: Math.max(0, Math.round(Number(item.rate ?? item.price ?? fallback.rate ?? 0) || 0)),
+          photo: typeof item.photo === 'string' ? item.photo : (fallback.photo || ''),
+          ...(isLivestock ? { colours: [...COLOUR_CHIPS] } : {})
+        };
+      }
+
+      function normalizeOrder(ord, index) {
+        const items = Array.isArray(ord.items)
+          ? ord.items.map((it) => {
+              const qty = Number(it.qty ?? it.weight ?? 1) || 1;
+              const rate = Number(it.rate ?? it.price ?? 0) || 0;
+              const subtotal = Math.round(Number(it.subtotal ?? qty * rate) || 0);
+              return {
+                itemId: String(it.itemId || it.id || ''),
+                name: String(it.name || 'Item'),
+                group: String(it.group || it.category || ''),
+                colour: it.colour ? String(it.colour) : '',
+                qty,
+                unit: String(it.unit || '₹/kg'),
+                rate,
+                subtotal
+              };
+            })
+          : [];
+
+        const sumSubtotal = items.reduce((s, r) => s + (Number(r.subtotal) || 0), 0);
+        const total = Math.max(0, Math.round(Number(ord.total ?? sumSubtotal) || sumSubtotal));
+        const status = ORDER_STATUSES.includes(ord.status) ? ord.status : 'Pending';
+        const pct =
+          ord.tokenPercent !== undefined && ord.tokenPercent !== null
+            ? clampTokenPercent(ord.tokenPercent)
+            : clampTokenPercent(app.state?.tokenPercent ?? 20);
+        const b = calcTokenBreakdown(total, pct, ord.tokenCollected);
+
+        return {
+          id: String(ord.id || `ORD-${101 + index}`),
+          createdAt: String(ord.createdAt || 'Just now'),
+          customerName: String(ord.customerName || ord.name || 'Customer'),
+          phone: String(ord.phone || ''),
+          address: String(ord.address || 'Hyderabad'),
+          slot: String(ord.slot || 'Morning (7:00 AM – 10:00 AM)'),
+          channel: String(ord.channel || 'Direct'),
+          status,
+          items,
+          total: b.total,
+          tokenPercent: b.tokenPercent,
+          tokenAmount: b.tokenAmount,
+          balanceDue: b.balanceDue,
+          tokenCollected: b.tokenCollected
+        };
+      }
+
+      function normalizePayload(raw) {
+        if (!raw || typeof raw !== 'object') return null;
+        const pct = clampTokenPercent(raw.tokenPercent ?? app.state?.tokenPercent ?? 20);
+        const defaults = getDefaultCatalog();
+        const catalog =
+          Array.isArray(raw.catalog) && raw.catalog.length > 0
+            ? raw.catalog.map(normalizeCatalogItem)
+            : defaults;
+        const orders = Array.isArray(raw.orders)
+          ? raw.orders.map((o, idx) => normalizeOrder({ ...o, tokenPercent: o.tokenPercent ?? pct }, idx))
+          : app.state.orders;
+
+        return {
+          roomCode: String(raw.roomCode || app.config.roomCode).toUpperCase(),
+          pin: String(raw.pin || app.config.pin),
+          tokenPercent: pct,
+          updatedAt: String(raw.updatedAt || new Date().toISOString()),
+          catalog,
+          orders
+        };
+      }
+
+      function loadConfig() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(CONFIG_KEY) || 'null');
+          if (saved && typeof saved === 'object') {
+            app.config.roomCode = String(saved.roomCode || 'AREMEAT-HYD-01').trim().toUpperCase() || 'AREMEAT-HYD-01';
+            app.config.pin = String(saved.pin || '1234').trim() || '1234';
+            app.config.firebaseUrl = String(saved.firebaseUrl || '').trim().replace(/\/+$/, '');
+          }
+        } catch (_) {}
+      }
+
+      function saveConfig() {
+        try {
+          localStorage.setItem(CONFIG_KEY, JSON.stringify(app.config));
+        } catch (_) {}
+      }
+
+      function persistState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(app.state));
+        } catch (_) {}
+      }
+
+      function applyIncomingPayload(incoming, sourceLabel = 'Live Sync') {
+        if (!incoming || typeof incoming !== 'object') return false;
+        if (incoming.roomCode && String(incoming.roomCode).toUpperCase() !== app.config.roomCode) return false;
+        if (incoming.pin && String(incoming.pin) !== app.config.pin) {
+          logActivity('Auth', `Blocked payload (PIN mismatch for ${app.config.roomCode})`);
+          return false;
+        }
+        const normalized = normalizePayload(incoming);
+        if (!normalized) return false;
+
+        if (
+          app.state.updatedAt &&
+          normalized.updatedAt === app.state.updatedAt &&
+          JSON.stringify(app.state.catalog) === JSON.stringify(normalized.catalog) &&
+          JSON.stringify(app.state.orders) === JSON.stringify(normalized.orders) &&
+          app.state.tokenPercent === normalized.tokenPercent
+        ) {
+          return false;
+        }
+
+        app.state = normalized;
+        persistState();
+        renderAll();
+        logActivity(sourceLabel, `Synced (${app.state.catalog.length} items, ${app.state.orders.length} orders)`);
+        return true;
+      }
+
+      function stopFirebaseRealtime() {
+        if (app.rtdbSource) {
+          try { app.rtdbSource.close(); } catch (_) {}
+          app.rtdbSource = null;
+        }
+        if (app.rtdbPollTimer) {
+          clearInterval(app.rtdbPollTimer);
+          app.rtdbPollTimer = null;
+        }
+        app.rtdbConnected = false;
+      }
+
+      function startFirebaseRealtime() {
+        stopFirebaseRealtime();
+        const base = String(app.config.firebaseUrl || '').trim().replace(/\/+$/, '');
+        if (!base) {
+          renderHeader();
+          return;
+        }
+
+        const endpoint = `${base}/rooms/${encodeURIComponent(app.config.roomCode)}.json`;
+
+        try {
+          if ('EventSource' in window) {
+            const es = new EventSource(endpoint);
+            app.rtdbSource = es;
+
+            es.addEventListener('open', () => {
+              app.rtdbConnected = true;
+              renderHeader();
+              logActivity('Firebase SSE', `Connected to ${app.config.roomCode}`);
+            });
+
+            const handleStream = (ev) => {
+              try {
+                if (!ev || !ev.data || ev.data === 'null') return;
+                const parsed = JSON.parse(ev.data);
+                const payload = parsed && typeof parsed === 'object' && 'data' in parsed ? parsed.data : parsed;
+                if (payload && typeof payload === 'object') {
+                  app.rtdbConnected = true;
+                  if (applyIncomingPayload(payload, 'Firebase RTDB')) {
+                    showToast('Live update from Firebase RTDB');
+                  }
+                }
+              } catch (_) {}
+            };
+
+            es.addEventListener('put', handleStream);
+            es.addEventListener('patch', handleStream);
+            es.onmessage = handleStream;
+
+            es.onerror = () => {
+              app.rtdbConnected = false;
+              renderHeader();
+            };
+          }
+        } catch (_) {}
+
+        app.rtdbPollTimer = setInterval(async () => {
+          try {
+            const res = await fetch(endpoint, { cache: 'no-store' });
+            if (!res.ok) return;
+            const remote = await res.json();
+            if (remote && typeof remote === 'object') {
+              app.rtdbConnected = true;
+              renderHeader();
+              applyIncomingPayload(remote, 'Firebase Poll');
+            }
+          } catch (_) {}
+        }, 4000);
+      }
+
+      function bindBroadcastChannel() {
+        if (app.bc) {
+          try { app.bc.close(); } catch (_) {}
+          app.bc = null;
+        }
+        try {
+          if ('BroadcastChannel' in window) {
+            app.bc = new BroadcastChannel(CHANNEL_NAME);
+            app.bc.onmessage = (ev) => {
+              try {
+                const msg = ev.data;
+                if (!msg || msg.type !== 'STATE_UPDATE' || !msg.payload) return;
+                if (msg.senderId && msg.senderId === INSTANCE_ID) return;
+                if (applyIncomingPayload(msg.payload, 'BroadcastChannel')) {
+                  showToast('Synced live update');
+                }
+              } catch (_) {}
+            };
+          }
+        } catch (_) {}
+      }
+
+      function loadInitialState() {
+        loadConfig();
+        bindBroadcastChannel();
+
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const normalized = normalizePayload(JSON.parse(raw));
+            if (normalized) {
+              app.state = normalized;
+              logActivity('Local Storage', `Loaded room ${app.config.roomCode}`);
+              startFirebaseRealtime();
+              return;
+            }
+          }
+        } catch (_) {}
+
+        app.state = {
+          roomCode: app.config.roomCode,
+          pin: app.config.pin,
+          tokenPercent: 20,
+          updatedAt: new Date().toISOString(),
+          catalog: getDefaultCatalog(),
+          orders: getDefaultOrders(20)
+        };
+        persistState();
+        logActivity('System', `Initialized room ${app.config.roomCode}`);
+        startFirebaseRealtime();
+      }
+
+      async function pushFirebase(silent = true) {
+        if (!app.config.firebaseUrl) return false;
+        try {
+          const endpoint = `${app.config.firebaseUrl}/rooms/${encodeURIComponent(app.config.roomCode)}.json`;
+          const res = await fetch(endpoint, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(app.state)
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          app.rtdbConnected = true;
+          renderHeader();
+          if (!silent) {
+            showToast('Pushed to Firebase RTDB');
+            logActivity('Firebase RTDB', `Pushed snapshot (${app.config.roomCode})`);
+          }
+          return true;
+        } catch (_) {
+          app.rtdbConnected = false;
+          renderHeader();
+          if (!silent) showToast('Saved locally');
+          return false;
+        }
+      }
+
+      async function pullLatest(silent = false) {
+        if (app.config.firebaseUrl) {
+          try {
+            const endpoint = `${app.config.firebaseUrl}/rooms/${encodeURIComponent(app.config.roomCode)}.json`;
+            const res = await fetch(endpoint, { cache: 'no-store' });
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            const remote = await res.json();
+            if (remote && typeof remote === 'object') {
+              app.rtdbConnected = true;
+              applyIncomingPayload(remote, 'Firebase Pull');
+              if (!silent) showToast('Pulled latest from Firebase');
+              return;
+            }
+          } catch (_) {}
+        }
+
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const normalized = normalizePayload(JSON.parse(raw));
+            if (normalized) {
+              app.state = normalized;
+              renderAll();
+              logActivity('Pull', 'Refreshed latest local state');
+              if (!silent) showToast('Pulled latest local state');
+              return;
+            }
+          }
+        } catch (_) {}
+
+        if (!silent) showToast('Up to date');
+      }
+
+      function commitAndBroadcast(toastMsg = '', activityDetail = '') {
+        try {
+          app.state.roomCode = app.config.roomCode;
+          app.state.pin = app.config.pin;
+          app.state.tokenPercent = clampTokenPercent(app.state.tokenPercent);
+          app.state.orders = app.state.orders.map((ord, idx) => {
+            const norm = normalizeOrder(ord, idx);
+            const b = calcTokenBreakdown(norm.total, norm.tokenPercent, norm.tokenCollected);
+            return {
+              ...norm,
+              tokenPercent: b.tokenPercent,
+              tokenAmount: b.tokenAmount,
+              balanceDue: b.balanceDue,
+              tokenCollected: b.tokenCollected
+            };
+          });
+          app.state.updatedAt = new Date().toISOString();
+
+          persistState();
+
+          if (app.bc) {
+            try {
+              app.bc.postMessage({
+                type: 'STATE_UPDATE',
+                senderId: INSTANCE_ID,
+                payload: app.state
+              });
+            } catch (_) {}
+          }
+
+          pushFirebase(true);
+          renderAll();
+
+          if (activityDetail || toastMsg) {
+            logActivity('Admin Sync', activityDetail || toastMsg);
+          }
+          if (toastMsg) showToast(toastMsg);
+        } catch (err) {
+          console.error('Commit error:', err);
+        }
+      }
+
+      window.addEventListener('storage', (e) => {
+        try {
+          if (e.key === STORAGE_KEY && e.newValue) {
+            const parsed = JSON.parse(e.newValue);
+            if (applyIncomingPayload(parsed, 'Storage Sync')) {
+              showToast('Synced live update');
+            }
+          }
+        } catch (_) {}
+      });
+
+      // -----------------------------------------------------------------------
+      // CLIENT-SIDE HTML5 CANVAS PHOTO COMPRESSION (maxWidth = 800, JPEG 0.78)
+      // -----------------------------------------------------------------------
+      function compressPhotoFile(file, maxWidth = 800, quality = 0.78) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onerror = () => reject(new Error('File read error'));
+          reader.onload = (ev) => {
+            const img = new Image();
+            img.onerror = () => reject(new Error('Image load error'));
+            img.onload = () => {
+              try {
+                let width = img.width || maxWidth;
+                let height = img.height || maxWidth;
+                if (width > maxWidth) {
+                  height = Math.max(1, Math.round((height * maxWidth) / width));
+                  width = maxWidth;
+                }
+                const canvas = document.createElement('canvas');
+                canvas.width = width;
+                canvas.height = height;
+                const ctx = canvas.getContext('2d');
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(0, 0, width, height);
+                ctx.drawImage(img, 0, 0, width, height);
+                resolve(canvas.toDataURL('image/jpeg', quality));
+              } catch (err) {
+                reject(err);
+              }
+            };
+            img.src = ev.target.result;
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      // -----------------------------------------------------------------------
+      // SECTION SWITCHING & RENDERERS
+      // -----------------------------------------------------------------------
+      function setActiveSection(section) {
+        app.activeSection = section === 'orders' ? 'orders' : 'catalog';
+
+        const secCatalog = document.getElementById('sectionCatalogEditor');
+        const secOrders = document.getElementById('sectionOrderSummary');
+        const tabCatalog = document.getElementById('tabCatalogEditor');
+        const tabOrders = document.getElementById('tabOrderSummary');
+
+        const activeCls = ['bg-[#1b4d2e]', 'text-white', 'border-[#1b4d2e]', 'shadow-xs'];
+        const inactiveCls = ['bg-white', 'text-[#1b4d2e]', 'border-[#d4e8cc]', 'hover:bg-[#d4e8cc]/50'];
+
+        if (app.activeSection === 'catalog') {
+          if (secCatalog) secCatalog.classList.remove('hidden');
+          if (secOrders) secOrders.classList.add('hidden');
+          if (tabCatalog) {
+            tabCatalog.setAttribute('aria-pressed', 'true');
+            tabCatalog.classList.remove(...inactiveCls);
+            tabCatalog.classList.add(...activeCls);
+          }
+          if (tabOrders) {
+            tabOrders.setAttribute('aria-pressed', 'false');
+            tabOrders.classList.remove(...activeCls);
+            tabOrders.classList.add(...inactiveCls);
+          }
+        } else {
+          if (secCatalog) secCatalog.classList.add('hidden');
+          if (secOrders) secOrders.classList.remove('hidden');
+          if (tabOrders) {
+            tabOrders.setAttribute('aria-pressed', 'true');
+            tabOrders.classList.remove(...inactiveCls);
+            tabOrders.classList.add(...activeCls);
+          }
+          if (tabCatalog) {
+            tabCatalog.setAttribute('aria-pressed', 'false');
+            tabCatalog.classList.remove(...activeCls);
+            tabCatalog.classList.add(...inactiveCls);
+          }
+        }
+      }
+
+      function renderHeader() {
+        const mode = app.config.firebaseUrl && app.rtdbConnected
+          ? 'Firebase RTDB Live'
+          : 'BroadcastChannel + Local';
+
+        const pill = document.getElementById('roomSyncStatusPill');
+        if (pill) pill.textContent = `Room ${app.config.roomCode} • ${mode}`;
+
+        const badge = document.getElementById('navOrderCountBadge');
+        if (badge) badge.textContent = String(app.state.orders.length);
+
+        const syncText = document.getElementById('syncStatusText');
+        if (syncText) syncText.textContent = app.config.firebaseUrl && app.rtdbConnected ? 'Live RTDB' : 'Sync';
+
+        const transportBadge = document.getElementById('syncTransportBadge');
+        if (transportBadge) transportBadge.textContent = mode;
+
+        const pulseClock = document.getElementById('syncPulseClock');
+        if (pulseClock) {
+          pulseClock.textContent = app.lastEventTime
+            ? `${mode} • Last event ${app.lastEventTime}`
+            : `${mode} • Ready`;
+        }
+      }
+
+      function renderActivityFeed() {
+        const feedEl = document.getElementById('syncActivityFeed');
+        if (!feedEl) return;
+
+        if (!app.activityLogs.length) {
+          feedEl.innerHTML = `<p class="text-[#1b4d2e]/70">No sync events recorded yet.</p>`;
+          return;
+        }
+
+        feedEl.innerHTML = app.activityLogs
+          .map(
+            (entry) => `
+              <div class="flex items-start justify-between gap-2 py-1 border-b border-[#d4e8cc]/70 last:border-none">
+                <div class="min-w-0">
+                  <span class="font-extrabold text-[#2e7d32]">[${escapeHtml(entry.source)}]</span>
+                  <span class="text-[#1b4d2e]">${escapeHtml(entry.detail)}</span>
+                </div>
+                <span class="text-[10px] font-bold text-[#1b4d2e]/60 shrink-0">${escapeHtml(entry.time)}</span>
+              </div>
+            `
+          )
+          .join('');
+      }
+
+      function renderTokenRule() {
+        const pct = clampTokenPercent(app.state.tokenPercent);
+        const badge = document.getElementById('tokenRuleBadge');
+        const slider = document.getElementById('tokenPercentSlider');
+        const numInput = document.getElementById('tokenPercentInput');
+        const readout = document.getElementById('tokenSliderReadout');
+        const sample = document.getElementById('tokenSampleSummary');
+
+        if (badge) badge.textContent = `${pct}%`;
+        if (slider && document.activeElement !== slider) slider.value = String(pct);
+        if (numInput && document.activeElement !== numInput) numInput.value = String(pct);
+        if (readout) readout.textContent = `${pct}%`;
+        if (sample) {
+          const ex = calcTokenBreakdown(5000, pct, false);
+          sample.textContent = `Rs. 5,000 order sample: Token ${formatINR(ex.tokenAmount)} (${pct}%) • Balance Due ${formatINR(ex.balanceDue)}`;
+        }
+      }
+
+      function matchesCategoryFilter(item, filterKey) {
+        switch (filterKey) {
+          case 'LIVESTOCK':
+            return item.group === 'LIVESTOCK';
+          case 'GOAT':
+            return item.species === 'GOAT';
+          case 'SHEEP':
+            return item.species === 'SHEEP';
+          case 'MEAT_CUTS':
+            return item.kind === 'MEAT_CUTS';
+          case 'ORGANS':
+            return item.kind === 'ORGANS';
+          default:
+            return true;
+        }
+      }
+
+      function renderCatalog() {
+        renderTokenRule();
+
+        const searchInput = document.getElementById('catalogSearchInput');
+        const clearBtn = document.getElementById('clearCatalogSearchBtn');
+        if (searchInput && document.activeElement !== searchInput && searchInput.value !== app.catalogSearch) {
+          searchInput.value = app.catalogSearch;
+        }
+        if (clearBtn) clearBtn.classList.toggle('hidden', !app.catalogSearch.trim());
+
+        const filterBar = document.getElementById('catalogFilterBar');
+        if (filterBar) {
+          filterBar.querySelectorAll('[data-action="filter-catalog"]').forEach((btn) => {
+            const active = btn.getAttribute('data-filter') === app.catalogFilter;
+            btn.className = active
+              ? 'px-3.5 py-2 rounded-xl text-xs font-extrabold border transition cursor-pointer bg-[#1b4d2e] text-white border-[#1b4d2e]'
+              : 'px-3.5 py-2 rounded-xl text-xs font-extrabold border transition cursor-pointer bg-[#eef7ea] text-[#1b4d2e] border-[#d4e8cc] hover:bg-[#d4e8cc]/60';
+          });
+        }
+
+        const container = document.getElementById('catalogGroupsContainer');
+        if (!container) return;
+
+        const q = app.catalogSearch.trim().toLowerCase();
+        const filtered = app.state.catalog.filter((item) => {
+          const matchesFilter = matchesCategoryFilter(item, app.catalogFilter);
+          const matchesQuery =
+            !q ||
+            item.name.toLowerCase().includes(q) ||
+            item.subCategory.toLowerCase().includes(q) ||
+            item.groupLabel.toLowerCase().includes(q);
+          return matchesFilter && matchesQuery;
+        });
+
+        if (filtered.length === 0) {
+          container.innerHTML = `
+            <div class="bg-white rounded-2xl p-8 border border-[#d4e8cc] text-center">
+              <p class="text-sm font-extrabold text-[#1b4d2e]">No catalog items match your filter</p>
+              <p class="text-xs text-[#2e7d32] mt-1">Clear search or click "All Items".</p>
+            </div>
+          `;
+          return;
+        }
+
+        const groups = [
+          {
+            key: 'LIVESTOCK',
+            title: '1. LIVESTOCK (LIVEWEIGHT BASIS)',
+            subtitle: 'Goat • Short tail Sheep • Long tail Sheep (Colour preference chips)'
+          },
+          {
+            key: 'GOAT_MEAT',
+            title: '2A. MEAT — GOAT → MEAT',
+            subtitle: 'Curry cut • Biryani cut • Kheema • Boneless'
+          },
+          {
+            key: 'GOAT_ORGANS',
+            title: '2B. MEAT — GOAT → ORGANS',
+            subtitle: 'Boti (in kgs) • Paya — 4 for Set • Head with 4 legs • All Boti, Paya and Head'
+          },
+          {
+            key: 'SHEEP_MEAT',
+            title: '2C. MEAT — SHEEP → MEAT',
+            subtitle: 'Curry cut • Biryani cut • Kheema • Boneless'
+          },
+          {
+            key: 'SHEEP_ORGANS',
+            title: '2D. MEAT — SHEEP → ORGANS',
+            subtitle: 'Boti (in kgs) • Paya — 4 for Set • Head with 4 legs • All Boti, Paya and Head'
+          }
+        ];
+
+        container.innerHTML = groups
+          .map((grp) => {
+            const items = filtered.filter((it) => it.group === grp.key);
+            if (items.length === 0) return '';
+
+            const cardsHtml = items
+              .map((item) => {
+                const hasPhoto = Boolean(item.photo && item.photo.trim());
+                const previewHtml = hasPhoto
+                  ? `<img
+                      src="${escapeHtml(item.photo)}"
+                      alt="${escapeHtml(item.name)}"
+                      onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                      class="w-full h-full object-cover"
+                    />
+                    <div style="display:none;" class="w-full h-full flex-col items-center justify-center bg-[#eef7ea] text-[#2e7d32] p-2 text-center">
+                      <span class="text-[10px] font-bold">No Photo</span>
+                    </div>`
+                  : `<div class="w-full h-full flex flex-col items-center justify-center bg-[#eef7ea] text-[#2e7d32] p-2 text-center">
+                      <svg class="w-6 h-6 mb-1 opacity-75" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                      </svg>
+                      <span class="text-[10px] font-bold">No Photo</span>
+                    </div>`;
+
+                const coloursHtml =
+                  item.group === 'LIVESTOCK'
+                    ? `<div class="bg-[#eef7ea]/65 rounded-xl p-2.5 border border-[#d4e8cc] space-y-1">
+                        <p class="text-[10px] font-extrabold uppercase tracking-wider text-[#2e7d32]">Colour Preference Chips</p>
+                        <div class="flex flex-wrap gap-1">
+                          ${COLOUR_CHIPS.map(
+                            (col) =>
+                              `<span class="px-2 py-0.5 rounded-md bg-white border border-[#d4e8cc] text-[10px] font-bold text-[#1b4d2e]">${escapeHtml(col)}</span>`
+                          ).join('')}
+                        </div>
+                      </div>`
+                    : '';
+
+                return `
+                  <article
+                    data-item-card="${escapeHtml(item.id)}"
+                    class="bg-white rounded-2xl p-4 border border-[#d4e8cc] shadow-xs flex flex-col justify-between gap-3.5 transition"
+                  >
+                    <div class="flex items-start gap-3">
+                      <div class="w-20 h-20 rounded-xl border border-[#d4e8cc] overflow-hidden shrink-0 bg-[#eef7ea]">
+                        ${previewHtml}
+                      </div>
+                      <div class="min-w-0 flex-1">
+                        <div class="flex items-center justify-between gap-1.5 flex-wrap">
+                          <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md bg-[#eef7ea] text-[#2e7d32] border border-[#d4e8cc]">
+                            ${escapeHtml(item.subCategory)}
+                          </span>
+                          <span
+                            data-saved-badge
+                            class="hidden px-2 py-0.5 rounded-md bg-[#2e7d32] text-white text-[10px] font-extrabold"
+                          >Saved</span>
+                        </div>
+                        <h3 class="text-sm font-extrabold text-[#1b4d2e] mt-1">${escapeHtml(item.name)}</h3>
+                        <p class="text-xs font-extrabold text-[#2e7d32] mt-0.5 tabular-nums">
+                          Rate: ${formatINR(item.rate)} <span class="text-[#1b4d2e]/70 font-semibold">(${escapeHtml(item.unit)})</span>
+                        </p>
+                      </div>
+                    </div>
+
+                    ${coloursHtml}
+
+                    <!-- Rate Editor (Save Price button & Enter key) -->
+                    <div class="bg-[#eef7ea]/70 rounded-xl p-3 border border-[#d4e8cc] space-y-1.5">
+                      <label for="rate-input-${escapeHtml(item.id)}" class="block text-[11px] font-extrabold text-[#1b4d2e]">
+                        Edit Rate (${escapeHtml(item.unit)})
+                      </label>
+                      <div class="flex items-center gap-2">
+                        <div class="relative flex-1">
+                          <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-extrabold text-[#2e7d32]">₹</span>
+                          <input
+                            type="number"
+                            inputmode="numeric"
+                            id="rate-input-${escapeHtml(item.id)}"
+                            data-rate-input="${escapeHtml(item.id)}"
+                            value="${escapeHtml(item.rate)}"
+                            min="0"
+                            step="1"
+                            class="w-full pl-7 pr-2.5 py-2 rounded-xl border border-[#d4e8cc] bg-white text-sm font-extrabold text-[#1b4d2e] tabular-nums focus:outline-none focus:border-[#2e7d32]"
+                          />
+                        </div>
+                        <button
+                          type="button"
+                          data-action="save-price"
+                          data-item-id="${escapeHtml(item.id)}"
+                          class="px-3.5 py-2 rounded-xl bg-[#2e7d32] hover:bg-[#1b4d2e] active:scale-95 text-white text-xs font-extrabold shadow-xs transition cursor-pointer shrink-0"
+                        >
+                          Save Price
+                        </button>
+                      </div>
+                    </div>
+
+                    <!-- Photo Upload (Canvas Compressed), URL Input & Remove -->
+                    <div class="bg-[#eef7ea]/70 rounded-xl p-3 border border-[#d4e8cc] space-y-2">
+                      <div class="flex items-center justify-between gap-2 flex-wrap">
+                        <span class="text-[11px] font-extrabold text-[#1b4d2e]">Item Photo</span>
+                        <div class="flex items-center gap-1.5">
+                          <button
+                            type="button"
+                            data-action="upload-photo"
+                            data-item-id="${escapeHtml(item.id)}"
+                            class="px-2.5 py-1.5 rounded-lg bg-[#1b4d2e] hover:bg-[#2e7d32] active:scale-95 text-white text-[11px] font-extrabold transition cursor-pointer"
+                          >
+                            Upload Photo
+                          </button>
+                          ${
+                            hasPhoto
+                              ? `<button
+                                  type="button"
+                                  data-action="remove-photo"
+                                  data-item-id="${escapeHtml(item.id)}"
+                                  class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-[#d4e8cc] text-[#1b4d2e] border border-[#d4e8cc] text-[11px] font-extrabold transition cursor-pointer"
+                                >
+                                  Remove
+                                </button>`
+                              : ''
+                          }
+                        </div>
+                      </div>
+
+                      <div class="flex items-center gap-1.5">
+                        <input
+                          type="url"
+                          data-photo-url="${escapeHtml(item.id)}"
+                          value="${item.photo && !item.photo.startsWith('data:') ? escapeHtml(item.photo) : ''}"
+                          placeholder="Image URL (https://...)"
+                          class="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg border border-[#d4e8cc] bg-white text-[11px] text-[#1b4d2e] focus:outline-none focus:border-[#2e7d32]"
+                        />
+                        <button
+                          type="button"
+                          data-action="apply-photo-url"
+                          data-item-id="${escapeHtml(item.id)}"
+                          class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-[#d4e8cc] text-[#1b4d2e] border border-[#d4e8cc] text-[11px] font-extrabold transition cursor-pointer shrink-0"
+                        >
+                          Set URL
+                        </button>
+                      </div>
+                    </div>
+                  </article>
+                `;
+              })
+              .join('');
+
+            return `
+              <div class="space-y-3">
+                <div class="flex flex-wrap items-baseline justify-between gap-2 px-1">
+                  <div>
+                    <h2 class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-[#1b4d2e]">${escapeHtml(grp.title)}</h2>
+                    <p class="text-[11px] font-medium text-[#2e7d32]">${escapeHtml(grp.subtitle)}</p>
+                  </div>
+                  <span class="text-[11px] font-bold text-[#2e7d32] tabular-nums">${items.length} item(s)</span>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                  ${cardsHtml}
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+      }
+
+      function getStatusBadgeClass(status) {
+        switch (status) {
+          case 'Completed':
+            return 'bg-[#2e7d32] text-white border-[#2e7d32]';
+          case 'Out for Delivery':
+            return 'bg-[#1b4d2e] text-[#eef7ea] border-[#1b4d2e]';
+          case 'Preparing':
+            return 'bg-amber-100 text-amber-900 border-amber-300';
+          default:
+            return 'bg-[#eef7ea] text-[#1b4d2e] border-[#d4e8cc]';
+        }
+      }
+
+      function getNextStatus(current) {
+        const idx = ORDER_STATUSES.indexOf(current);
+        return idx >= 0 && idx < ORDER_STATUSES.length - 1 ? ORDER_STATUSES[idx + 1] : null;
+      }
+
+      function renderOrders() {
+        const orders = app.state.orders.map((o, idx) => normalizeOrder(o, idx));
+
+        const totalOrders = orders.length;
+        const totalRevenue = orders.reduce((s, o) => s + (Number(o.total) || 0), 0);
+        const tokenCollected = orders
+          .filter((o) => o.tokenCollected)
+          .reduce((s, o) => s + (Number(o.tokenAmount) || 0), 0);
+        const tokenDue = orders
+          .filter((o) => !o.tokenCollected)
+          .reduce((s, o) => s + (Number(o.tokenAmount) || 0), 0);
+        const pendingActive = orders.filter((o) => o.status !== 'Completed').length;
+        const completed = orders.filter((o) => o.status === 'Completed').length;
+
+        const setText = (id, val) => {
+          const el = document.getElementById(id);
+          if (el) el.textContent = String(val);
+        };
+
+        setText('kpiTotalOrders', totalOrders);
+        setText('kpiTotalRevenue', formatINR(totalRevenue));
+        setText('kpiTokenCollected', formatINR(tokenCollected));
+        setText('kpiTokenDue', formatINR(tokenDue));
+        setText('kpiPendingActive', pendingActive);
+        setText('kpiCompleted', completed);
+
+        const filterBar = document.getElementById('orderStatusFilterBar');
+        if (filterBar) {
+          const filters = ['All', ...ORDER_STATUSES];
+          filterBar.innerHTML = filters
+            .map((st) => {
+              const count = st === 'All' ? orders.length : orders.filter((o) => o.status === st).length;
+              const active = app.orderStatusFilter === st;
+              const cls = active
+                ? 'bg-[#1b4d2e] text-white border-[#1b4d2e]'
+                : 'bg-[#eef7ea] text-[#1b4d2e] border-[#d4e8cc] hover:bg-[#d4e8cc]/60';
+              return `
+                <button
+                  type="button"
+                  data-action="filter-orders"
+                  data-status="${escapeHtml(st)}"
+                  class="px-3 py-1.5 rounded-xl text-xs font-extrabold border transition cursor-pointer tabular-nums ${cls}"
+                >
+                  ${escapeHtml(st)} (${count})
+                </button>
+              `;
+            })
+            .join('');
+        }
+
+        const listEl = document.getElementById('ordersListContainer');
+        if (!listEl) return;
+
+        const visible =
+          app.orderStatusFilter === 'All'
+            ? orders
+            : orders.filter((o) => o.status === app.orderStatusFilter);
+
+        if (visible.length === 0) {
+          listEl.innerHTML = `
+            <div class="bg-white rounded-2xl p-8 border border-[#d4e8cc] text-center">
+              <p class="text-sm font-extrabold text-[#1b4d2e]">No orders in "${escapeHtml(app.orderStatusFilter)}"</p>
+              <p class="text-xs text-[#2e7d32] mt-1">Click "+ Sample Order" or select another status filter.</p>
+            </div>
+          `;
+          return;
+        }
+
+        listEl.innerHTML = visible
+          .map((ord) => {
+            const nextStatus = getNextStatus(ord.status);
+            const itemsHtml = ord.items
+              .map(
+                (it) => `
+                  <div class="flex items-center justify-between gap-2 py-1.5 border-b border-[#d4e8cc]/60 last:border-none text-xs">
+                    <div class="min-w-0">
+                      <span class="font-extrabold text-[#1b4d2e]">${escapeHtml(it.name)}</span>
+                      ${
+                        it.colour
+                          ? `<span class="ml-1.5 px-1.5 py-0.5 rounded bg-[#eef7ea] border border-[#d4e8cc] text-[10px] font-bold text-[#2e7d32]">${escapeHtml(it.colour)}</span>`
+                          : ''
+                      }
+                      <p class="text-[11px] text-[#1b4d2e]/70 tabular-nums">
+                        ${escapeHtml(it.qty)} × ${formatINR(it.rate)} (${escapeHtml(it.unit)})
+                      </p>
+                    </div>
+                    <span class="font-extrabold text-[#1b4d2e] tabular-nums shrink-0">${formatINR(it.subtotal)}</span>
+                  </div>
+                `
+              )
+              .join('');
+
+            return `
+              <article class="bg-white rounded-2xl p-4 sm:p-5 border border-[#d4e8cc] shadow-xs space-y-3.5">
+                <div class="flex flex-wrap items-start justify-between gap-2 pb-3 border-b border-[#d4e8cc]">
+                  <div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                      <span class="text-sm font-extrabold text-[#1b4d2e] tabular-nums">${escapeHtml(ord.id)}</span>
+                      <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase bg-[#eef7ea] text-[#2e7d32] border border-[#d4e8cc]">
+                        ${escapeHtml(ord.channel)}
+                      </span>
+                      <span class="text-[11px] font-semibold text-[#1b4d2e]/65 tabular-nums">${escapeHtml(ord.createdAt)}</span>
+                    </div>
+                    <p class="text-sm font-extrabold text-[#1b4d2e] mt-1">
+                      ${escapeHtml(ord.customerName)}
+                      ${ord.phone ? `<span class="text-xs font-bold text-[#2e7d32]">• ${escapeHtml(ord.phone)}</span>` : ''}
+                    </p>
+                    <p class="text-xs text-[#1b4d2e]/80 mt-0.5">${escapeHtml(ord.address)}</p>
+                    <p class="text-[11px] font-bold text-[#2e7d32] mt-0.5">Slot: ${escapeHtml(ord.slot)}</p>
+                  </div>
+
+                  <div class="text-right tabular-nums">
+                    <span class="inline-block px-3 py-1 rounded-full text-xs font-extrabold border ${getStatusBadgeClass(ord.status)}">
+                      ${escapeHtml(ord.status)}
+                    </span>
+                    <p class="text-[10px] font-extrabold uppercase text-[#2e7d32] mt-1.5">Order Total</p>
+                    <p class="text-lg font-extrabold text-[#2e7d32]">${formatINR(ord.total)}</p>
+                  </div>
+                </div>
+
+                <!-- Itemized Lines -->
+                <div class="bg-[#eef7ea]/55 rounded-xl px-3.5 py-2 border border-[#d4e8cc]">
+                  ${itemsHtml}
+                </div>
+
+                <!-- Token & Balance Breakdown + Mark Token Collected/Due Toggle -->
+                <div class="bg-[#eef7ea] rounded-xl p-3 border border-[#d4e8cc] flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                  <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs tabular-nums flex-1">
+                    <div>
+                      <span class="block text-[10px] font-extrabold uppercase text-[#2e7d32]">Token (${escapeHtml(ord.tokenPercent)}%)</span>
+                      <span class="font-extrabold text-[#1b4d2e] text-sm">${formatINR(ord.tokenAmount)}</span>
+                      <span class="block text-[10px] font-bold ${ord.tokenCollected ? 'text-[#2e7d32]' : 'text-[#1b4d2e]/70'}">
+                        ${ord.tokenCollected ? 'Token Collected' : 'Token Due'}
+                      </span>
+                    </div>
+                    <div>
+                      <span class="block text-[10px] font-extrabold uppercase text-[#2e7d32]">Balance Due</span>
+                      <span class="font-extrabold text-[#1b4d2e] text-sm">${formatINR(ord.balanceDue)}</span>
+                    </div>
+                    <div class="col-span-2 sm:col-span-1">
+                      <span class="block text-[10px] font-extrabold uppercase text-[#2e7d32]">Total Amount</span>
+                      <span class="font-extrabold text-[#2e7d32] text-sm">${formatINR(ord.total)}</span>
+                    </div>
+                  </div>
+
+                  <button
+                    type="button"
+                    data-action="toggle-token-collected"
+                    data-order-id="${escapeHtml(ord.id)}"
+                    class="px-3.5 py-2 rounded-xl text-xs font-extrabold border transition cursor-pointer shrink-0 ${
+                      ord.tokenCollected
+                        ? 'bg-white hover:bg-[#d4e8cc]/60 text-[#1b4d2e] border-[#d4e8cc]'
+                        : 'bg-[#1b4d2e] hover:bg-[#2e7d32] text-white border-[#1b4d2e]'
+                    }"
+                  >
+                    ${ord.tokenCollected ? 'Mark Token Due' : 'Mark Token Collected'}
+                  </button>
+                </div>
+
+                <!-- Status Selector + Advance Status -->
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                  <div class="flex items-center gap-2">
+                    <label for="order-status-${escapeHtml(ord.id)}" class="text-xs font-extrabold text-[#1b4d2e]">Status:</label>
+                    <select
+                      id="order-status-${escapeHtml(ord.id)}"
+                      data-action="change-order-status"
+                      data-order-id="${escapeHtml(ord.id)}"
+                      class="px-3 py-2 rounded-xl border border-[#d4e8cc] bg-[#eef7ea]/60 text-xs font-extrabold text-[#1b4d2e] focus:outline-none focus:border-[#2e7d32] cursor-pointer"
+                    >
+                      ${ORDER_STATUSES.map(
+                        (st) =>
+                          `<option value="${escapeHtml(st)}" ${st === ord.status ? 'selected' : ''}>${escapeHtml(st)}</option>`
+                      ).join('')}
+                    </select>
+                  </div>
+
+                  ${
+                    nextStatus
+                      ? `<button
+                          type="button"
+                          data-action="advance-order-status"
+                          data-order-id="${escapeHtml(ord.id)}"
+                          data-next-status="${escapeHtml(nextStatus)}"
+                          class="px-4 py-2 rounded-xl bg-[#2e7d32] hover:bg-[#1b4d2e] active:scale-95 text-white text-xs font-extrabold shadow-xs transition cursor-pointer"
+                        >
+                          Advance Status (${escapeHtml(nextStatus)}) →
+                        </button>`
+                      : `<span class="text-xs font-extrabold text-[#2e7d32]">Completed ✓</span>`
+                  }
+                </div>
+              </article>
+            `;
+          })
+          .join('');
+      }
+
+      function populateSyncModal() {
+        const r = document.getElementById('inputRoomCode');
+        const p = document.getElementById('inputSyncPin');
+        const f = document.getElementById('inputFirebaseUrl');
+        const ta = document.getElementById('jsonSnapshotTextarea');
+        const ts = document.getElementById('syncTimestampLabel');
+
+        if (r) r.value = app.config.roomCode;
+        if (p) p.value = app.config.pin;
+        if (f) f.value = app.config.firebaseUrl;
+        if (ta) ta.value = JSON.stringify(app.state, null, 2);
+        if (ts) ts.textContent = `Updated: ${new Date(app.state.updatedAt).toLocaleString('en-IN')}`;
+        renderActivityFeed();
+      }
+
+      function renderAll() {
+        try {
+          renderHeader();
+          renderCatalog();
+          renderOrders();
+          setActiveSection(app.activeSection);
+
+          const modal = document.getElementById('syncModal');
+          if (modal && !modal.classList.contains('hidden')) {
+            populateSyncModal();
+          }
+        } catch (err) {
+          console.error('Render error:', err);
+        }
+      }
+
+      // -----------------------------------------------------------------------
+      // EVENT DELEGATION (CLICK, CHANGE, INPUT, KEYDOWN)
+      // -----------------------------------------------------------------------
+      document.addEventListener('click', async (e) => {
+        try {
+          const btn = e.target && e.target.closest ? e.target.closest('[data-action]') : null;
+          if (!btn) return;
+
+          const action = btn.getAttribute('data-action');
+
+          if (action === 'switch-section') {
+            setActiveSection(btn.getAttribute('data-section') || 'catalog');
+            return;
+          }
+
+          if (action === 'clear-catalog-search') {
+            app.catalogSearch = '';
+            const inp = document.getElementById('catalogSearchInput');
+            if (inp) {
+              inp.value = '';
+              inp.focus();
+            }
+            renderCatalog();
+            showToast('Search cleared');
+            return;
+          }
+
+          if (action === 'filter-catalog') {
+            app.catalogFilter = btn.getAttribute('data-filter') || 'ALL';
+            renderCatalog();
+            return;
+          }
+
+          if (action === 'apply-token-percent') {
+            const numIn = document.getElementById('tokenPercentInput');
+            const sldIn = document.getElementById('tokenPercentSlider');
+            const pct = clampTokenPercent(numIn ? numIn.value : sldIn?.value);
+            app.state.tokenPercent = pct;
+            app.state.orders = app.state.orders.map((ord, idx) => {
+              const norm = normalizeOrder(ord, idx);
+              const b = calcTokenBreakdown(norm.total, pct, norm.tokenCollected);
+              return {
+                ...norm,
+                tokenPercent: b.tokenPercent,
+                tokenAmount: b.tokenAmount,
+                balanceDue: b.balanceDue
+              };
+            });
+            commitAndBroadcast(`Applied ${pct}% booking token`, `Token percentage set to ${pct}%`);
+            return;
+          }
+
+          if (action === 'save-price') {
+            const card = btn.closest('[data-item-card]');
+            const itemId = btn.getAttribute('data-item-id') || (card ? card.getAttribute('data-item-card') : '');
+            if (itemId) saveRateForItem(itemId);
+            return;
+          }
+
+          if (action === 'upload-photo') {
+            const card = btn.closest('[data-item-card]');
+            const itemId = btn.getAttribute('data-item-id') || (card ? card.getAttribute('data-item-card') : '');
+            if (!itemId) return;
+            app.pendingPhotoItemId = itemId;
+            const fileIn = document.getElementById('photoUploadInput');
+            if (fileIn) {
+              fileIn.value = '';
+              fileIn.click();
+            }
+            return;
+          }
+
+          if (action === 'apply-photo-url') {
+            const card = btn.closest('[data-item-card]');
+            const itemId = btn.getAttribute('data-item-id') || (card ? card.getAttribute('data-item-card') : '');
+            const urlInput = card ? card.querySelector('[data-photo-url]') : null;
+            const url = urlInput ? urlInput.value.trim() : '';
+            if (!url) {
+              showToast('Enter a photo URL first');
+              return;
+            }
+            const item = app.state.catalog.find((it) => it.id === itemId);
+            if (!item) return;
+            item.photo = url;
+            commitAndBroadcast(`Photo URL saved for ${item.name}`, `Photo URL set for ${item.name}`);
+            highlightCardSaved(itemId, 'Photo Saved');
+            return;
+          }
+
+          if (action === 'remove-photo') {
+            const card = btn.closest('[data-item-card]');
+            const itemId = btn.getAttribute('data-item-id') || (card ? card.getAttribute('data-item-card') : '');
+            const item = app.state.catalog.find((it) => it.id === itemId);
+            if (!item) return;
+            item.photo = '';
+            commitAndBroadcast(`Photo removed for ${item.name}`, `Removed photo for ${item.name}`);
+            highlightCardSaved(itemId, 'Removed');
+            return;
+          }
+
+          if (action === 'filter-orders') {
+            app.orderStatusFilter = btn.getAttribute('data-status') || 'All';
+            renderOrders();
+            return;
+          }
+
+          if (action === 'toggle-token-collected') {
+            const orderId = btn.getAttribute('data-order-id');
+            const order = app.state.orders.find((o) => o.id === orderId);
+            if (!order) return;
+            order.tokenCollected = !Boolean(order.tokenCollected);
+            commitAndBroadcast(
+              order.tokenCollected ? `Token collected for ${order.id}` : `Token due for ${order.id}`,
+              `${order.id} token marked ${order.tokenCollected ? 'Collected' : 'Due'}`
+            );
+            return;
+          }
+
+          if (action === 'advance-order-status') {
+            const orderId = btn.getAttribute('data-order-id');
+            const nextStatus = btn.getAttribute('data-next-status');
+            const order = app.state.orders.find((o) => o.id === orderId);
+            if (!order || !nextStatus) return;
+            order.status = nextStatus;
+            commitAndBroadcast(`${order.id} → ${nextStatus}`, `${order.id} status → ${nextStatus}`);
+            return;
+          }
+
+          if (action === 'add-sample-order') {
+            const nextNum = 101 + app.state.orders.length;
+            const cut =
+              app.state.catalog.find((c) => c.id === 'goat-meat-boneless') ||
+              app.state.catalog.find((c) => c.id === 'goat-meat-curry-cut') ||
+              app.state.catalog[0];
+            const organCombo =
+              app.state.catalog.find((c) => c.id === 'goat-organs-all-boti-paya-head') ||
+              app.state.catalog.find((c) => c.id === 'goat-organs-boti-kg');
+            const qty = 2;
+            const cutSubtotal = Math.round(qty * (cut?.rate || 980));
+            const organQty = organCombo?.unit === '₹/kg' ? 1 : 1;
+            const organSubtotal = Math.round(organQty * (organCombo?.rate || 1450));
+            const subtotal = cutSubtotal + organSubtotal;
+            const b = calcTokenBreakdown(subtotal, app.state.tokenPercent, false);
+
+            const orderItems = [
+              {
+                itemId: cut?.id || 'goat-meat-boneless',
+                name: cut?.name || 'Boneless',
+                group: cut?.subCategory || 'Goat • Meat • Boneless',
+                qty,
+                unit: cut?.unit || '₹/kg',
+                rate: cut?.rate || 980,
+                subtotal: cutSubtotal
+              }
+            ];
+            if (organCombo) {
+              orderItems.push({
+                itemId: organCombo.id,
+                name: organCombo.name,
+                group: organCombo.subCategory,
+                qty: organQty,
+                unit: organCombo.unit,
+                rate: organCombo.rate,
+                subtotal: organSubtotal
+              });
+            }
+
+            app.state.orders.unshift({
+              id: `ORD-${nextNum}`,
+              createdAt: 'Just now',
+              customerName: 'Karthik Goud',
+              phone: '99890 33445',
+              address: 'Kishan Bagh, Hyderabad',
+              slot: 'Morning (7:00 AM – 10:00 AM)',
+              channel: 'Direct',
+              status: 'Pending',
+              items: orderItems,
+              total: b.total,
+              tokenPercent: b.tokenPercent,
+              tokenAmount: b.tokenAmount,
+              balanceDue: b.balanceDue,
+              tokenCollected: false
+            });
+
+            commitAndBroadcast(`Added sample order ORD-${nextNum}`, `Added sample order ORD-${nextNum}`);
+            return;
+          }
+
+          if (action === 'clear-orders') {
+            if (app.state.orders.length === 0) {
+              showToast('Orders list is already empty');
+              return;
+            }
+            app.state.orders = [];
+            commitAndBroadcast('Cleared all orders', 'Cleared all orders');
+            return;
+          }
+
+          if (action === 'open-sync') {
+            populateSyncModal();
+            const m = document.getElementById('syncModal');
+            if (m) m.classList.remove('hidden');
+            return;
+          }
+
+          if (action === 'close-sync') {
+            const m = document.getElementById('syncModal');
+            if (m) m.classList.add('hidden');
+            return;
+          }
+
+          if (action === 'save-sync-config') {
+            const r = document.getElementById('inputRoomCode');
+            const p = document.getElementById('inputSyncPin');
+            const f = document.getElementById('inputFirebaseUrl');
+
+            app.config.roomCode = (r?.value || 'AREMEAT-HYD-01').trim().toUpperCase() || 'AREMEAT-HYD-01';
+            app.config.pin = (p?.value || '1234').trim() || '1234';
+            app.config.firebaseUrl = (f?.value || '').trim().replace(/\/+$/, '');
+
+            saveConfig();
+            bindBroadcastChannel();
+            startFirebaseRealtime();
+            commitAndBroadcast(`Connected to ${app.config.roomCode}`, `Connected room ${app.config.roomCode}`);
+            return;
+          }
+
+          if (action === 'push-sync-now') {
+            commitAndBroadcast('Pushed state to sync channel', 'Manual push broadcast');
+            if (app.config.firebaseUrl) await pushFirebase(false);
+            return;
+          }
+
+          if (action === 'pull-sync-now') {
+            await pullLatest(false);
+            return;
+          }
+
+          if (action === 'reset-defaults') {
+            app.state.tokenPercent = 20;
+            app.state.catalog = getDefaultCatalog();
+            app.state.orders = getDefaultOrders(20);
+            commitAndBroadcast('Reset catalog & orders to defaults', 'Restored default catalog & orders');
+            return;
+          }
+
+          if (action === 'copy-sync-json') {
+            const ta = document.getElementById('jsonSnapshotTextarea');
+            const jsonStr = JSON.stringify(app.state, null, 2);
+            if (ta) {
+              ta.value = jsonStr;
+              ta.select();
+              try {
+                document.execCommand('copy');
+              } catch (_) {}
+            }
+            logActivity('JSON', 'Copied JSON snapshot');
+            showToast('Copied JSON snapshot');
+            return;
+          }
+
+          if (action === 'download-sync-json') {
+            const jsonStr = JSON.stringify(app.state, null, 2);
+            const blob = new Blob([jsonStr], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `are-meat-admin-${app.config.roomCode.toLowerCase()}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            logActivity('JSON', 'Downloaded .json snapshot');
+            showToast('Downloaded .json snapshot');
+            return;
+          }
+
+          if (action === 'trigger-json-upload') {
+            const up = document.getElementById('jsonUploadInput');
+            if (up) {
+              up.value = '';
+              up.click();
+            }
+            return;
+          }
+
+          if (action === 'apply-pasted-json') {
+            const ta = document.getElementById('jsonSnapshotTextarea');
+            if (!ta || !ta.value.trim()) {
+              showToast('Paste JSON first');
+              return;
+            }
+            try {
+              const parsed = JSON.parse(ta.value);
+              const normalized = normalizePayload(parsed);
+              if (!normalized) throw new Error('Invalid JSON');
+              app.state = normalized;
+              commitAndBroadcast('Applied pasted JSON & synced', 'Imported pasted JSON snapshot');
+            } catch (_) {
+              showToast('Invalid JSON snapshot');
+            }
+          }
+        } catch (err) {
+          console.error('Click handler error:', err);
+        }
+      });
+
+      document.addEventListener('change', async (e) => {
+        try {
+          const target = e.target;
+          if (!target) return;
+
+          if (target.matches('[data-action="change-order-status"]')) {
+            const orderId = target.getAttribute('data-order-id');
+            const order = app.state.orders.find((o) => o.id === orderId);
+            if (!order) return;
+            order.status = target.value;
+            commitAndBroadcast(`${order.id} → ${order.status}`, `${order.id} status → ${order.status}`);
+            return;
+          }
+
+          if (target.id === 'photoUploadInput') {
+            const file = target.files && target.files[0];
+            const itemId = app.pendingPhotoItemId;
+            app.pendingPhotoItemId = null;
+            if (!file || !itemId) return;
+
+            const item = app.state.catalog.find((it) => it.id === itemId);
+            if (!item) return;
+
+            try {
+              const compressedDataUrl = await compressPhotoFile(file, 800, 0.78);
+              item.photo = compressedDataUrl;
+              commitAndBroadcast(`Photo saved for ${item.name}`, `Compressed photo uploaded for ${item.name}`);
+              highlightCardSaved(itemId, 'Photo Saved');
+            } catch (_) {
+              showToast('Could not compress photo');
+            }
+            return;
+          }
+
+          if (target.id === 'jsonUploadInput') {
+            const file = target.files && target.files[0];
+            if (!file) return;
+            try {
+              const text = await file.text();
+              const parsed = JSON.parse(text);
+              const normalized = normalizePayload(parsed);
+              if (!normalized) throw new Error('Invalid JSON');
+              app.state = normalized;
+              commitAndBroadcast(`Imported ${file.name} & synced`, `Uploaded ${file.name}`);
+            } catch (_) {
+              showToast('Invalid .json file');
+            }
+          }
+        } catch (err) {
+          console.error('Change handler error:', err);
+        }
+      });
+
+      document.addEventListener('input', (e) => {
+        try {
+          if (!e.target) return;
+
+          if (e.target.id === 'catalogSearchInput') {
+            app.catalogSearch = e.target.value || '';
+            renderCatalog();
+            return;
+          }
+
+          if (e.target.id === 'tokenPercentSlider' || e.target.id === 'tokenPercentInput') {
+            const pct = clampTokenPercent(e.target.value);
+            const slider = document.getElementById('tokenPercentSlider');
+            const numInput = document.getElementById('tokenPercentInput');
+            const readout = document.getElementById('tokenSliderReadout');
+            const sample = document.getElementById('tokenSampleSummary');
+
+            if (slider && e.target.id !== 'tokenPercentSlider') slider.value = String(pct);
+            if (numInput && e.target.id !== 'tokenPercentInput') numInput.value = String(pct);
+            if (readout) readout.textContent = `${pct}%`;
+            if (sample) {
+              const ex = calcTokenBreakdown(5000, pct, false);
+              sample.textContent = `Rs. 5,000 order sample: Token ${formatINR(ex.tokenAmount)} (${pct}%) • Balance Due ${formatINR(ex.balanceDue)}`;
+            }
+          }
+        } catch (_) {}
+      });
+
+      document.addEventListener('keydown', (e) => {
+        try {
+          if (e.key === 'Enter' && e.target && e.target.hasAttribute('data-rate-input')) {
+            e.preventDefault();
+            const itemId = e.target.getAttribute('data-rate-input');
+            if (itemId) saveRateForItem(itemId);
+          }
+        } catch (_) {}
+      });
+
+      document.getElementById('syncModal')?.addEventListener('click', (e) => {
+        if (e.target && e.target.id === 'syncModal') {
+          e.target.classList.add('hidden');
+        }
+      });
+
+      window.addEventListener('beforeunload', () => {
+        stopFirebaseRealtime();
+        if (app.bc) {
+          try { app.bc.close(); } catch (_) {}
+        }
+      });
+
+      // -----------------------------------------------------------------------
+      // IMMEDIATE & DOMContentLoaded INITIALIZATION
+      // -----------------------------------------------------------------------
+      let initialized = false;
+      function initAdminApp() {
+        if (initialized) {
+          renderAll();
+          return;
+        }
+        initialized = true;
+        try {
+          loadInitialState();
+          renderAll();
+        } catch (err) {
+          console.error('Admin init error:', err);
+          renderAll();
+        }
+      }
+
+      initAdminApp();
+      if (document.readyState === 'loading') {
+        window.addEventListener('DOMContentLoaded', initAdminApp);
+      }
+    })();
+  </script>
+</body>
+</html>
