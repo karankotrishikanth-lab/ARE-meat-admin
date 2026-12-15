@@ -1,20 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- Responsive viewport for mobile-first layout -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ARE meat — Admin Console</title>
-
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Inter Google Font -->
+  <title id="page-title">ARE MEAT — Admin Console</title>
+  <!-- Google Fonts: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-
-  <!-- Olive Green & Pista Green Theme Configuration -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
@@ -24,252 +19,685 @@
           },
           colors: {
             olive: {
-              DEFAULT: '#3d5229',
-              dark: '#283618',
-              light: '#556b2f',
-              muted: '#6b7f3b',
+              900: '#182A18',
+              800: '#243B24',
+              700: '#2F4F2F',
+              600: '#3B5E3B',
+              100: '#EEF6EA',
             },
             pista: {
-              DEFAULT: '#d8f3dc',
-              soft: '#eefaf0',
-              deep: '#b7e4c7',
-              accent: '#74c69d',
+              50: '#F7FAF5',
+              100: '#EEF6EA',
+              200: '#D9F0D2',
+              300: '#B8DEAE',
+              400: '#7FA975',
+              500: '#5C8752',
             },
           },
         },
       },
     };
   </script>
-
   <style>
+    * { box-sizing: border-box; }
+    html, body { max-width: 100%; overflow-x: hidden; }
     body {
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background-color: #eefaf0;
-      color: #283618;
-      -webkit-tap-highlight-color: transparent;
+      background-color: #F7FAF5;
+      color: #182A18;
+      margin: 0;
     }
-
-    /* Hide horizontal scrollbars on tab and chip strips while preserving touch scroll */
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
+    .admin-header-bar {
+      background-color: #243B24;
+      border-bottom: 1px solid #2F4F2F;
+      color: #FFFFFF;
     }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
-
-    @keyframes cardFade {
-      from {
-        opacity: 0;
-        transform: translateY(6px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-    .card-enter {
-      animation: cardFade 0.2s ease-out forwards;
-    }
+    .main-content-pad { padding-bottom: 96px; }
+    @media (min-width: 768px) { .main-content-pad { padding-bottom: 44px; } }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
-<body class="min-h-screen flex flex-col items-center bg-pista-soft text-olive-dark selection:bg-pista selection:text-olive-dark">
+<body class="min-h-screen flex flex-col bg-pista-50 text-olive-900">
 
-  <!-- Mobile-First Container (max-w-[540px]) -->
-  <div class="w-full max-w-[540px] min-h-screen bg-white shadow-xl flex flex-col border-x border-pista-deep/80">
-
-    <!-- Clean Header: Brand + Endpoint & Sync Actions + 4 Tabs (No sync room or sync status badge) -->
-    <header class="sticky top-0 z-30 bg-olive text-white px-4 pt-3.5 pb-3 shadow-md">
-      <div class="flex items-center justify-between gap-2">
-        <div class="min-w-0">
-          <div class="text-lg font-extrabold tracking-tight leading-none truncate">
-            ARE meat Admin
-          </div>
-          <p class="text-xs text-pista-deep font-medium mt-1 truncate">
-            live weight at your door steps
-          </p>
-        </div>
-
-        <div class="flex items-center gap-1.5 shrink-0">
-          <button
-            type="button"
-            onclick="openEndpointModal()"
-            aria-label="Configure Apps Script Endpoint"
-            class="px-3 py-2 rounded-xl bg-olive-dark/80 hover:bg-olive-dark active:scale-95 text-pista border border-white/15 text-xs font-bold transition"
-          >
-            Endpoint
-          </button>
-          <button
-            type="button"
-            onclick="syncAllFromBackend(true)"
-            aria-label="Sync Data"
-            class="px-3 py-2 rounded-xl bg-olive-dark hover:bg-black/25 active:scale-95 text-white border border-white/15 text-xs font-bold flex items-center gap-1.5 transition"
-          >
-            <svg id="refreshIcon" class="w-4 h-4 transition-transform duration-500" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+  <!-- Top Header -->
+  <header class="sticky top-0 z-40 admin-header-bar shadow-sm">
+    <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 py-3 space-y-2.5">
+      <div class="flex items-center justify-between gap-2 min-w-0">
+        <div class="flex items-center gap-2 min-w-0 shrink-0">
+          <div class="w-9 h-9 rounded-xl bg-olive-700 border border-pista-200/30 flex items-center justify-center shrink-0 text-pista-200">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14.5 4.5L19.5 9.5L11 18L6 13L14.5 4.5Z" />
+              <path d="M6 13L3 16C2.4 16.6 2.4 17.6 3 18.2L5.8 21C6.4 21.6 7.4 21.6 8 21L11 18" />
+              <path d="M12.5 6.5L17.5 11.5" />
             </svg>
-            <span>Sync</span>
+          </div>
+          <span id="header-app-name" class="font-extrabold tracking-tight text-base sm:text-lg text-white whitespace-nowrap shrink-0">ARE MEAT</span>
+          <button type="button" onclick="openBrandModal()" class="px-2.5 py-1 rounded-lg bg-olive-700 hover:bg-olive-600 text-pista-200 text-[11px] font-bold border border-pista-200/25 transition whitespace-nowrap shrink-0" title="Edit App Name & Brand">
+            Edit
           </button>
         </div>
+
+        <button type="button" onclick="openBackendModal()" class="px-2.5 py-1.5 rounded-xl bg-olive-700/90 hover:bg-olive-600 border border-pista-200/25 flex items-center gap-1.5 text-[11px] font-bold text-pista-100 transition whitespace-nowrap shrink-0" title="Auto-Sync Backend Settings">
+          <span id="backend-status-dot" class="w-2 h-2 rounded-full bg-amber-300 shrink-0"></span>
+          <span id="backend-status-label" class="truncate max-w-[120px] sm:max-w-none">Auto-Sync</span>
+        </button>
       </div>
 
-      <!-- Primary Admin Tabs -->
-      <nav class="mt-3 pt-2.5 border-t border-white/15 flex gap-1.5 overflow-x-auto no-scrollbar text-xs font-bold" aria-label="Admin Tabs">
-        <button
-          type="button"
-          data-tab="orders"
-          onclick="switchTab('orders')"
-          class="tab-btn px-3.5 py-2 rounded-xl bg-pista text-olive-dark transition shrink-0"
-        >
-          Orders
+      <!-- Desktop Top Navigation Bar -->
+      <nav class="hidden md:grid grid-cols-4 gap-1.5 bg-olive-900 p-1 rounded-xl border border-olive-700" aria-label="Primary Tabs">
+        <button type="button" data-nav="orders" class="nav-btn py-2 px-3 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5 bg-pista-200 text-olive-900 whitespace-nowrap">
+          <span>Orders</span>
+          <span id="desktop-orders-badge" class="px-1.5 py-0.5 rounded-full text-[10px] bg-olive-800 text-white tabular-nums">0</span>
         </button>
-        <button
-          type="button"
-          data-tab="catalog"
-          onclick="switchTab('catalog')"
-          class="tab-btn px-3.5 py-2 rounded-xl bg-olive-dark/70 text-pista hover:bg-olive-dark transition shrink-0"
-        >
-          Catalog (72)
+        <button type="button" data-nav="catalog" class="nav-btn py-2 px-3 rounded-lg text-xs font-semibold transition flex items-center justify-center gap-1.5 text-pista-100 hover:bg-olive-700 whitespace-nowrap">
+          <span>Catalog</span>
+          <span id="desktop-catalog-badge" class="px-1.5 py-0.5 rounded-full text-[10px] bg-olive-700 text-pista-200 tabular-nums">72</span>
         </button>
-        <button
-          type="button"
-          data-tab="colours"
-          onclick="switchTab('colours')"
-          class="tab-btn px-3.5 py-2 rounded-xl bg-olive-dark/70 text-pista hover:bg-olive-dark transition shrink-0"
-        >
+        <button type="button" data-nav="colours" class="nav-btn py-2 px-3 rounded-lg text-xs font-semibold transition flex items-center justify-center text-pista-100 hover:bg-olive-700 whitespace-nowrap">
           Colours
         </button>
-        <button
-          type="button"
-          data-tab="media"
-          onclick="switchTab('media')"
-          class="tab-btn px-3.5 py-2 rounded-xl bg-olive-dark/70 text-pista hover:bg-olive-dark transition shrink-0"
-        >
-          Media (12)
+        <button type="button" data-nav="media" class="nav-btn py-2 px-3 rounded-lg text-xs font-semibold transition flex items-center justify-center text-pista-100 hover:bg-olive-700 whitespace-nowrap">
+          Media
         </button>
       </nav>
-    </header>
+    </div>
+  </header>
 
-    <!-- Feedback Banner (replaces alert/confirm) -->
-    <div id="banner" class="hidden mx-4 mt-3 px-3.5 py-2.5 rounded-2xl text-xs font-semibold border shadow-sm"></div>
+  <div id="toast-container" class="fixed top-20 right-3 z-50 flex flex-col gap-2 max-w-xs sm:max-w-sm w-full pointer-events-none"></div>
 
-    <!-- Main Dynamic Content -->
-    <main id="adminMain" class="flex-1 p-4 pb-8 space-y-4"></main>
-  </div>
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3.5 sm:px-6 lg:px-8 pt-5 main-content-pad min-w-0">
 
-  <!-- Apps Script /exec Endpoint Modal -->
-  <div id="endpointModal" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-[2px] flex items-center justify-center p-4">
-    <div class="bg-white w-full max-w-[460px] rounded-3xl overflow-hidden shadow-2xl border border-pista-deep">
-      <div class="bg-olive text-white px-5 py-4 flex items-center justify-between gap-2">
-        <div>
-          <h2 class="text-sm font-extrabold">Google Apps Script Endpoint</h2>
-          <p class="text-[11px] text-pista-deep">ARE_Meat_Backend Web App URL</p>
+    <!-- TAB 1: ORDERS -->
+    <section id="tab-orders" class="tab-panel space-y-5 min-w-0">
+      <div class="space-y-1 min-w-0">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <h1 class="text-xl sm:text-2xl font-extrabold text-olive-900 tracking-tight">Orders</h1>
+          <span id="header-region-pill" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-pista-200 text-olive-900 whitespace-nowrap">
+            Hyderabad Ops
+          </span>
         </div>
-        <button
-          type="button"
-          onclick="closeEndpointModal()"
-          class="px-2.5 py-1.5 rounded-xl bg-olive-dark text-pista text-xs font-bold"
-        >
-          Close
-        </button>
+        <p id="header-brand-subtitle" class="text-xs sm:text-sm text-olive-700">
+          Live <code class="bg-pista-100 px-1.5 py-0.5 rounded font-semibold text-olive-900">Orders</code> sheet auto-synced with <code class="bg-pista-100 px-1.5 py-0.5 rounded font-semibold text-olive-900">ARE_Meat_Backend</code>
+        </p>
       </div>
 
-      <div class="p-4 space-y-3 text-xs">
-        <div>
-          <label for="endpointInput" class="block font-bold text-olive-dark mb-1">
-            Web App URL (<span class="font-mono">/exec</span>)
-          </label>
-          <input
-            id="endpointInput"
-            type="url"
-            placeholder="https://script.google.com/macros/s/.../exec"
-            class="w-full px-3 py-2.5 rounded-xl border border-pista-deep bg-pista-soft/40 font-medium focus:outline-none focus:border-olive focus:bg-white"
-          />
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4 min-w-0">
+        <div class="bg-white rounded-2xl p-4 border border-pista-200 shadow-2xs min-w-0">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-olive-600">Total Orders</p>
+          <p id="kpi-total-orders" class="mt-2 text-2xl sm:text-3xl font-extrabold text-olive-900 tabular-nums leading-none">0</p>
+          <p id="kpi-orders-breakdown" class="mt-2.5 text-xs text-olive-700">0 Meat · 0 Livestock</p>
         </div>
+        <div class="bg-white rounded-2xl p-4 border border-pista-200 shadow-2xs min-w-0">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-olive-600">Active Queue</p>
+          <p id="kpi-pending-orders" class="mt-2 text-2xl sm:text-3xl font-extrabold text-amber-700 tabular-nums leading-none">0</p>
+          <p class="mt-2.5 text-xs text-olive-700">Pending, confirmed &amp; prep</p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-pista-200 shadow-2xs min-w-0">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-olive-600">Fulfilled</p>
+          <p id="kpi-completed-orders" class="mt-2 text-2xl sm:text-3xl font-extrabold text-olive-800 tabular-nums leading-none">0</p>
+          <p class="mt-2.5 text-xs text-olive-700">Dispatched &amp; delivered</p>
+        </div>
+        <div class="bg-olive-800 rounded-2xl p-4 border border-olive-900 text-white shadow-sm min-w-0">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-pista-200">Gross Revenue</p>
+          <p id="kpi-gross-revenue" class="mt-2 text-2xl sm:text-3xl font-extrabold text-white tabular-nums leading-none">₹0</p>
+          <p class="mt-2.5 text-xs text-pista-200">Excludes cancelled</p>
+        </div>
+      </div>
 
-        <p class="text-[11px] text-olive-dark/75 leading-relaxed">
-          Enter your deployed Google Apps Script Web App URL to read and write <span class="font-semibold">Orders</span>, <span class="font-semibold">Catalog_Pricing</span>, <span class="font-semibold">Colour_Pricing</span>, and <span class="font-semibold">Media_Assets</span>. You can also set <span class="font-mono">BACKEND_ENDPOINT_URL</span> directly in the script.
-        </p>
+      <div class="bg-white rounded-2xl p-4 border border-pista-200 shadow-2xs space-y-3.5 min-w-0">
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <div class="relative flex-1 min-w-0">
+            <svg class="w-4 h-4 text-olive-600 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" stroke-linecap="round" />
+            </svg>
+            <input id="order-search" type="text" oninput="renderOrders()" placeholder="Search customer, phone, order ID, or area..." class="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-pista-50 border border-pista-200 focus:border-olive-700 focus:bg-white focus:outline-none text-sm text-olive-900 placeholder:text-olive-600/70" />
+          </div>
+          <div class="shrink-0">
+            <select id="order-category-filter" onchange="renderOrders()" aria-label="Filter by category" class="w-full sm:w-auto px-3.5 py-2.5 rounded-xl bg-pista-50 border border-pista-200 focus:border-olive-700 focus:outline-none text-xs sm:text-sm font-semibold text-olive-900">
+              <option value="All">All Categories</option>
+              <option value="Meat">Meat &amp; Organs</option>
+              <option value="Livestock">Livestock</option>
+            </select>
+          </div>
+        </div>
+        <div id="order-status-pills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+      </div>
 
-        <div class="flex items-center justify-end gap-2 pt-1">
-          <button
-            type="button"
-            onclick="saveEndpointModal()"
-            class="px-4 py-2.5 rounded-xl bg-olive hover:bg-olive-dark text-white font-bold transition"
-          >
-            Save &amp; Sync
+      <div id="orders-mobile-list" class="grid grid-cols-1 gap-3.5 lg:hidden min-w-0"></div>
+
+      <div class="hidden lg:block bg-white rounded-2xl border border-pista-200 shadow-2xs overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-pista-100 border-b border-pista-200 text-[11px] font-bold uppercase tracking-wider text-olive-800">
+                <th class="py-3 px-3.5">Order ID &amp; Time</th>
+                <th class="py-3 px-3.5">Customer &amp; Location</th>
+                <th class="py-3 px-3.5">SKU &amp; Variant</th>
+                <th class="py-3 px-3.5">Item &amp; Colour</th>
+                <th class="py-3 px-3.5 text-right">Wt / Qty</th>
+                <th class="py-3 px-3.5 text-right">Rate + Extra</th>
+                <th class="py-3 px-3.5 text-right">Total</th>
+                <th class="py-3 px-3.5">Status</th>
+                <th class="py-3 px-3.5 text-right">Details</th>
+              </tr>
+            </thead>
+            <tbody id="orders-table-body" class="divide-y divide-pista-200/70 text-xs"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: CATALOG -->
+    <section id="tab-catalog" class="tab-panel hidden space-y-5 min-w-0">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div class="min-w-0">
+          <h1 class="text-xl sm:text-2xl font-extrabold text-olive-900 tracking-tight">Catalog &amp; Pricing</h1>
+          <p class="text-xs sm:text-sm text-olive-700"><code class="bg-pista-100 px-1 py-0.5 rounded font-semibold">Catalog_Pricing</code> (<code class="bg-pista-100 px-1 py-0.5 rounded font-semibold">A1:J73</code>) · Goat &amp; Sheep SKUs</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <button type="button" onclick="openBulkPriceModal()" class="px-3.5 py-2 rounded-xl bg-pista-100 hover:bg-pista-200 text-olive-900 border border-pista-300 text-xs font-bold transition flex items-center gap-1.5 whitespace-nowrap">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 20V10" stroke-linecap="round" />
+              <path d="M18 20V4" stroke-linecap="round" />
+              <path d="M6 20v-4" stroke-linecap="round" />
+            </svg>
+            <span>Bulk Price Adjust</span>
           </button>
+          <button type="button" onclick="openSkuModal(null)" class="px-3.5 py-2 rounded-xl bg-olive-800 hover:bg-olive-900 text-white text-xs font-bold transition flex items-center gap-1.5 whitespace-nowrap shadow-2xs">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M12 5v14M5 12h14" stroke-linecap="round" />
+            </svg>
+            <span>Add SKU</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-3.5 sm:p-4 border border-pista-200 shadow-2xs space-y-3 min-w-0">
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+          <div class="col-span-2 sm:col-span-1 lg:col-span-2 min-w-0">
+            <label class="block text-[11px] font-semibold text-olive-700 mb-1">Search SKU / Item</label>
+            <input id="cat-search" type="text" oninput="renderCatalog()" placeholder="GT-M, Dumba, Biryani..." class="w-full px-3 py-2 rounded-xl bg-pista-50 border border-pista-200 focus:border-olive-700 focus:bg-white focus:outline-none text-xs text-olive-900" />
+          </div>
+          <div class="min-w-0">
+            <label class="block text-[11px] font-semibold text-olive-700 mb-1">Animal</label>
+            <select id="cat-animal" onchange="renderCatalog()" class="w-full px-2.5 py-2 rounded-xl bg-pista-50 border border-pista-200 text-xs font-semibold text-olive-900">
+              <option value="All">All Animals</option>
+              <option value="Goat">Goat</option>
+              <option value="Sheep">Sheep</option>
+            </select>
+          </div>
+          <div class="min-w-0">
+            <label class="block text-[11px] font-semibold text-olive-700 mb-1">Tail Type</label>
+            <select id="cat-tail" onchange="renderCatalog()" class="w-full px-2.5 py-2 rounded-xl bg-pista-50 border border-pista-200 text-xs font-semibold text-olive-900">
+              <option value="All">All Tails</option>
+              <option value="None">None</option>
+              <option value="Short tail">Short tail</option>
+              <option value="Long tail">Long tail</option>
+            </select>
+          </div>
+          <div class="min-w-0">
+            <label class="block text-[11px] font-semibold text-olive-700 mb-1">Breed</label>
+            <select id="cat-breed" onchange="renderCatalog()" class="w-full px-2.5 py-2 rounded-xl bg-pista-50 border border-pista-200 text-xs font-semibold text-olive-900">
+              <option value="All">All Breeds</option>
+              <option value="None">None</option>
+              <option value="Malwa">Malwa</option>
+              <option value="Dumba">Dumba</option>
+            </select>
+          </div>
+          <div class="min-w-0">
+            <label class="block text-[11px] font-semibold text-olive-700 mb-1">Gender &amp; Type</label>
+            <div class="flex gap-1.5">
+              <select id="cat-gender" onchange="renderCatalog()" class="w-1/2 px-2 py-2 rounded-xl bg-pista-50 border border-pista-200 text-xs font-semibold text-olive-900">
+                <option value="All">Both</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+              </select>
+              <select id="cat-category" onchange="renderCatalog()" class="w-1/2 px-2 py-2 rounded-xl bg-pista-50 border border-pista-200 text-xs font-semibold text-olive-900">
+                <option value="All">All</option>
+                <option value="Meat">Meat</option>
+                <option value="Livestock">Live</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="flex items-center justify-between gap-2 pt-1 text-xs text-olive-700">
+          <span id="catalog-count-label" class="font-medium tabular-nums">Showing 0 SKUs</span>
+          <button type="button" onclick="resetCatalogFilters()" class="text-olive-800 font-semibold hover:underline whitespace-nowrap">Reset Filters</button>
+        </div>
+      </div>
+
+      <div id="catalog-mobile-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 lg:hidden min-w-0"></div>
+
+      <div class="hidden lg:block bg-white rounded-2xl border border-pista-200 shadow-2xs overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-pista-100 border-b border-pista-200 text-[11px] font-bold uppercase tracking-wider text-olive-800">
+                <th class="py-3 px-3.5">SKU ID</th>
+                <th class="py-3 px-3.5">Animal</th>
+                <th class="py-3 px-3.5">Tail / Breed</th>
+                <th class="py-3 px-3.5">Gender</th>
+                <th class="py-3 px-3.5">Category / Sub</th>
+                <th class="py-3 px-3.5">Item Name</th>
+                <th class="py-3 px-3.5">Unit</th>
+                <th class="py-3 px-3.5 text-right">Base Price (₹)</th>
+                <th class="py-3 px-3.5 text-right">Edit</th>
+              </tr>
+            </thead>
+            <tbody id="catalog-table-body" class="divide-y divide-pista-200/70 text-xs"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: COLOURS -->
+    <section id="tab-colours" class="tab-panel hidden space-y-5 min-w-0">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div class="min-w-0">
+          <h1 class="text-xl sm:text-2xl font-extrabold text-olive-900 tracking-tight">Colour Pricing</h1>
+          <p class="text-xs sm:text-sm text-olive-700"><code class="bg-pista-100 px-1 py-0.5 rounded font-semibold">Colour_Pricing</code> (<code class="bg-pista-100 px-1 py-0.5 rounded font-semibold">A1:C5</code>) extra per-kg modifiers</p>
+        </div>
+        <button type="button" onclick="openColourModal(null)" class="px-4 py-2.5 rounded-xl bg-olive-800 hover:bg-olive-900 text-white text-xs font-bold transition flex items-center gap-1.5 self-start sm:self-auto whitespace-nowrap">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M12 5v14M5 12h14" stroke-linecap="round" />
+          </svg>
+          <span>Add Colour Option</span>
+        </button>
+      </div>
+      <div id="colours-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 min-w-0"></div>
+    </section>
+
+    <!-- TAB 4: MEDIA -->
+    <section id="tab-media" class="tab-panel hidden space-y-5 min-w-0">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div class="min-w-0">
+          <h1 class="text-xl sm:text-2xl font-extrabold text-olive-900 tracking-tight">Media Assets</h1>
+          <p class="text-xs sm:text-sm text-olive-700">All 12 keys and <code class="bg-pista-100 px-1 py-0.5 rounded font-semibold">image_url</code> links from <code class="bg-pista-100 px-1 py-0.5 rounded font-semibold">Media_Assets</code> (<code class="bg-pista-100 px-1 py-0.5 rounded font-semibold">A1:C13</code>)</p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <span id="media-populated-badge" class="px-3 py-1.5 rounded-xl bg-pista-100 text-olive-800 text-xs font-bold border border-pista-300 tabular-nums whitespace-nowrap">
+            0 / 12 URLs Set
+          </span>
+        </div>
+      </div>
+      <div id="media-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 min-w-0"></div>
+    </section>
+
+  </main>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white border-t border-pista-200 px-2 py-1.5 grid grid-cols-4 gap-1.5 shadow-lg" aria-label="Mobile Navigation">
+    <button type="button" data-nav="orders" class="mobile-nav-btn min-w-0 flex flex-col items-center justify-center px-1 py-2 rounded-xl text-[11px] font-bold bg-pista-200 text-olive-900 whitespace-nowrap">
+      <svg class="w-4 h-4 mb-0.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2" />
+        <rect x="9" y="3" width="6" height="4" rx="1" />
+      </svg>
+      <span class="truncate">Orders</span>
+    </button>
+    <button type="button" data-nav="catalog" class="mobile-nav-btn min-w-0 flex flex-col items-center justify-center px-1 py-2 rounded-xl text-[11px] font-semibold text-olive-700 whitespace-nowrap">
+      <svg class="w-4 h-4 mb-0.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z" />
+        <line x1="7" y1="7" x2="7.01" y2="7" stroke-linecap="round" />
+      </svg>
+      <span class="truncate">Catalog</span>
+    </button>
+    <button type="button" data-nav="colours" class="mobile-nav-btn min-w-0 flex flex-col items-center justify-center px-1 py-2 rounded-xl text-[11px] font-semibold text-olive-700 whitespace-nowrap">
+      <svg class="w-4 h-4 mb-0.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="13.5" cy="6.5" r="2.5" /><circle cx="17.5" cy="10.5" r="2.5" />
+        <circle cx="8.5" cy="7.5" r="2.5" /><circle cx="6.5" cy="12.5" r="2.5" />
+        <path d="M12 22a10 10 0 1 1 0-20 10 10 0 0 1 0 20z" />
+      </svg>
+      <span class="truncate">Colours</span>
+    </button>
+    <button type="button" data-nav="media" class="mobile-nav-btn min-w-0 flex flex-col items-center justify-center px-1 py-2 rounded-xl text-[11px] font-semibold text-olive-700 whitespace-nowrap">
+      <svg class="w-4 h-4 mb-0.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+        <circle cx="8.5" cy="8.5" r="1.5" /><polyline points="21 15 16 10 5 21" />
+      </svg>
+      <span class="truncate">Media</span>
+    </button>
+  </nav>
+
+  <!-- MODAL 1: ORDER DETAIL -->
+  <div id="order-detail-modal" class="fixed inset-0 z-50 hidden bg-olive-900/60 flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-2xl border border-pista-200 shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 bg-olive-800 text-white flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <h3 id="detail-order-id" class="text-base font-bold tabular-nums truncate">ORD-...</h3>
+          <p id="detail-created-at" class="text-[11px] text-pista-200 truncate">—</p>
+        </div>
+        <button type="button" onclick="closeOrderDetailModal()" class="p-1.5 rounded-lg hover:bg-olive-700 text-pista-200 shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" /></svg>
+        </button>
+      </div>
+      <div id="order-detail-body" class="p-5 space-y-3 text-xs sm:text-sm max-h-[75vh] overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: ADD / EDIT SKU -->
+  <div id="sku-modal" class="fixed inset-0 z-50 hidden bg-olive-900/60 flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-2xl border border-pista-200 shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 bg-olive-800 text-white flex items-center justify-between gap-2">
+        <h3 id="sku-modal-title" class="text-base font-bold truncate">Edit SKU Pricing</h3>
+        <button type="button" onclick="closeSkuModal()" class="p-1.5 rounded-lg hover:bg-olive-700 text-pista-200 shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" /></svg>
+        </button>
+      </div>
+      <form id="sku-form" onsubmit="handleSaveSku(event)" class="p-5 space-y-3 text-xs sm:text-sm max-h-[82vh] overflow-y-auto">
+        <input type="hidden" id="sku-edit-mode" value="edit" />
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-olive-800 mb-1">SKU ID *</label>
+            <input id="sku-id-input" type="text" required class="w-full px-3 py-2 rounded-xl bg-pista-50 border border-pista-200 font-mono font-bold text-olive-900" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-olive-800 mb-1">Base Price (₹) *</label>
+            <input id="sku-price-input" type="number" step="1" min="0" required class="w-full px-3 py-2 rounded-xl bg-pista-50 border border-pista-200 font-bold text-olive-900 tabular-nums" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-olive-800 mb-1">Animal</label>
+            <select id="sku-animal-input" class="w-full px-3 py-2 rounded-xl bg-pista-50 border border-pista-200 font-semibold">
+              <option value="Goat">Goat</option><option value="Sheep">Sheep</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-olive-800 mb-1">Gender</label>
+            <select id="sku-gender-input" class="w-full px-3 py-2 rounded-xl bg-pista-50 border border-pista-200 font-semibold">
+              <option value="Male">Male</option><option value="Female">Female</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-olive-800 mb-1">Tail Type</label>
+            <select id="sku-tail-input" class="w-full px-3 py-2 rounded-xl bg-pista-50 border border-pista-200 font-semibold">
+              <option value="None">None</option><option value="Short tail">Short tail</option><option value="Long tail">Long tail</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-olive-800 mb-1">Breed</label>
+            <select id="sku-breed-input" class="w-full px-3 py-2 rounded-xl bg-pista-50 border border-pista-200 font-semibold">
+              <option value="None">None</option><option value="Malwa">Malwa</option><option value="Dumba">Dumba</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-olive-800 mb-1">Category</label>
+            <select id="sku-category-input" class="w-full px-3 py-2 rounded-xl bg-pista-50 border border-pista-200 font-semibold">
+              <option value="Meat">Meat</option><option value="Livestock">Livestock</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-olive-800 mb-1">Sub-Category</label>
+            <input id="sku-subcat-input" type="text" required class="w-full px-3 py-2 rounded-xl bg-pista-50 border border-pista-200" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-olive-800 mb-1">Item Name *</label>
+            <input id="sku-item-input" type="text" required class="w-full px-3 py-2 rounded-xl bg-pista-50 border border-pista-200" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-olive-800 mb-1">Unit *</label>
+            <select id="sku-unit-input" class="w-full px-3 py-2 rounded-xl bg-pista-50 border border-pista-200 font-semibold">
+              <option value="per_kg">per_kg</option><option value="per_piece">per_piece</option>
+              <option value="per_set">per_set</option><option value="per_approx_kg">per_approx_kg</option>
+            </select>
+          </div>
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button type="button" onclick="closeSkuModal()" class="px-4 py-2 rounded-xl bg-pista-100 text-olive-900 text-xs font-bold">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-olive-800 hover:bg-olive-900 text-white text-xs font-bold">Save SKU</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 3: BULK PRICE ADJUSTMENT -->
+  <div id="bulk-price-modal" class="fixed inset-0 z-50 hidden bg-olive-900/60 flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full sm:max-w-md rounded-t-3xl sm:rounded-2xl border border-pista-200 shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 bg-olive-800 text-white flex items-center justify-between gap-2">
+        <h3 class="text-base font-bold">Bulk Price Adjustment</h3>
+        <button type="button" onclick="closeBulkPriceModal()" class="p-1.5 rounded-lg hover:bg-olive-700 text-pista-200 shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" /></svg>
+        </button>
+      </div>
+      <form onsubmit="applyBulkPriceAdjustment(event)" class="p-5 space-y-3 text-xs sm:text-sm">
+        <p id="bulk-target-desc" class="text-xs text-olive-700 bg-pista-100 p-2.5 rounded-xl border border-pista-200">Applies to currently filtered SKUs.</p>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-olive-800 mb-1">Adjustment Type</label>
+            <select id="bulk-mode" class="w-full px-3 py-2 rounded-xl bg-pista-50 border border-pista-200 font-semibold">
+              <option value="flat">Flat Amount (₹)</option>
+              <option value="percent">Percentage (%)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-olive-800 mb-1">Value (+ or -)</label>
+            <input id="bulk-value" type="number" step="any" required placeholder="e.g. 20 or -15 or 5" class="w-full px-3 py-2 rounded-xl bg-pista-50 border border-pista-200 font-bold tabular-nums" />
+          </div>
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button type="button" onclick="closeBulkPriceModal()" class="px-4 py-2 rounded-xl bg-pista-100 text-olive-900 text-xs font-bold">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-olive-800 hover:bg-olive-900 text-white text-xs font-bold">Apply to Filtered SKUs</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 4: ADD / EDIT COLOUR -->
+  <div id="colour-modal" class="fixed inset-0 z-50 hidden bg-olive-900/60 flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full sm:max-w-md rounded-t-3xl sm:rounded-2xl border border-pista-200 shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 bg-olive-800 text-white flex items-center justify-between gap-2">
+        <h3 id="colour-modal-title" class="text-base font-bold">Colour Pricing Modifier</h3>
+        <button type="button" onclick="closeColourModal()" class="p-1.5 rounded-lg hover:bg-olive-700 text-pista-200 shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" /></svg>
+        </button>
+      </div>
+      <form onsubmit="handleSaveColour(event)" class="p-5 space-y-3 text-xs sm:text-sm">
+        <input type="hidden" id="colour-original-code" />
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-olive-800 mb-1">Colour Code *</label>
+            <input id="colour-code-input" type="text" required placeholder="COL-GRY" class="w-full px-3 py-2 rounded-xl bg-pista-50 border border-pista-200 font-mono font-bold" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-olive-800 mb-1">Extra / kg (₹) *</label>
+            <input id="colour-extra-input" type="number" step="1" min="0" required class="w-full px-3 py-2 rounded-xl bg-pista-50 border border-pista-200 font-bold tabular-nums" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-olive-800 mb-1">Colour Label *</label>
+          <input id="colour-name-input" type="text" required placeholder="e.g. Grey / Spotted" class="w-full px-3 py-2 rounded-xl bg-pista-50 border border-pista-200" />
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button type="button" onclick="closeColourModal()" class="px-4 py-2 rounded-xl bg-pista-100 text-olive-900 text-xs font-bold">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-olive-800 hover:bg-olive-900 text-white text-xs font-bold">Save Colour</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 5: APP NAME & BRAND -->
+  <div id="brand-modal" class="fixed inset-0 z-50 hidden bg-olive-900/60 flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full sm:max-w-md rounded-t-3xl sm:rounded-2xl border border-pista-200 shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 bg-olive-800 text-white flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <h3 class="text-base font-bold truncate">Edit App Name</h3>
+          <p class="text-[11px] text-pista-200 truncate">Shown clearly in the top header</p>
+        </div>
+        <button type="button" onclick="closeBrandModal()" class="p-1.5 rounded-lg hover:bg-olive-700 text-pista-200 shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" /></svg>
+        </button>
+      </div>
+      <form onsubmit="handleSaveBrand(event)" class="p-5 space-y-3 text-xs sm:text-sm">
+        <div>
+          <label class="block text-xs font-semibold text-olive-800 mb-1">App Name *</label>
+          <input id="brand-app-name-input" type="text" required maxlength="32" class="w-full px-3 py-2 rounded-xl bg-pista-50 border border-pista-200 focus:border-olive-700 focus:bg-white focus:outline-none font-bold text-olive-900" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-olive-800 mb-1">Region Badge *</label>
+          <input id="brand-region-input" type="text" required maxlength="30" class="w-full px-3 py-2 rounded-xl bg-pista-50 border border-pista-200 focus:border-olive-700 focus:bg-white focus:outline-none font-semibold text-olive-900" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-olive-800 mb-1">Subtitle *</label>
+          <input id="brand-subtitle-input" type="text" required maxlength="90" class="w-full px-3 py-2 rounded-xl bg-pista-50 border border-pista-200 focus:border-olive-700 focus:bg-white focus:outline-none text-olive-900" />
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button type="button" onclick="closeBrandModal()" class="px-4 py-2 rounded-xl bg-pista-100 text-olive-900 text-xs font-bold">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-olive-800 hover:bg-olive-900 text-white text-xs font-bold">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 6: AUTO-CONNECT BACKEND & APPS SCRIPT -->
+  <div id="backend-modal" class="fixed inset-0 z-50 hidden bg-olive-900/60 flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full sm:max-w-xl rounded-t-3xl sm:rounded-2xl border border-pista-200 shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 bg-olive-800 text-white flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <h3 class="text-base font-bold truncate">Auto-Sync · ARE_Meat_Backend</h3>
+          <p class="text-[11px] text-pista-200 font-mono truncate">Sheet: ARE_Meat_Backend</p>
+        </div>
+        <button type="button" onclick="closeBackendModal()" class="p-1.5 rounded-lg hover:bg-olive-700 text-pista-200 shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" /></svg>
+        </button>
+      </div>
+      <div class="p-5 space-y-4 text-xs sm:text-sm max-h-[82vh] overflow-y-auto">
+        <form onsubmit="handleSaveBackendUrl(event)" class="space-y-3">
+          <div>
+            <label class="block text-xs font-bold text-olive-900 mb-1">Google Apps Script Web App URL (/exec)</label>
+            <input id="backend-url-input" type="url" oninput="autoConnectOnPaste(this.value)" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3 py-2.5 rounded-xl bg-pista-50 border border-pista-200 focus:border-olive-700 focus:bg-white focus:outline-none text-xs font-mono text-olive-900" />
+            <p id="backend-last-poll" class="text-[11px] text-olive-700 mt-1">Auto-connects when a valid /exec URL is pasted and syncs every 20s.</p>
+          </div>
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <button type="button" onclick="pollBackendNow(true)" class="px-3.5 py-2 rounded-xl bg-pista-100 hover:bg-pista-200 text-olive-900 text-xs font-bold">
+              Sync Now
+            </button>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-olive-800 hover:bg-olive-900 text-white text-xs font-bold">
+              Save &amp; Auto-Sync
+            </button>
+          </div>
+        </form>
+
+        <div class="border-t border-pista-200 pt-3.5 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold text-olive-900">Extensions &gt; Apps Script (JSONP + POST)</span>
+            <button type="button" onclick="copyAppsScriptCode()" class="px-3 py-1 rounded-lg bg-pista-200 hover:bg-pista-300 text-olive-900 text-[11px] font-bold whitespace-nowrap">
+              Copy Apps Script
+            </button>
+          </div>
+          <pre id="apps-script-code" class="p-3 rounded-xl bg-olive-900 text-pista-100 text-[11px] font-mono overflow-x-auto leading-relaxed">const SHEET_ID = "1Xceajxiop3ylH65QfXDY1YyOS0k2Jrv_OZGFhnKaN0A";
+
+function doGet(e) {
+  const ss = SpreadsheetApp.openById(SHEET_ID);
+  const payload = {
+    ok: true,
+    catalog: rowsToObjects(ss.getSheetByName("Catalog_Pricing")),
+    colours: rowsToObjects(ss.getSheetByName("Colour_Pricing")),
+    media: rowsToObjects(ss.getSheetByName("Media_Assets")),
+    orders: rowsToObjects(ss.getSheetByName("Orders"))
+  };
+  const cb = e && e.parameter && e.parameter.callback;
+  if (cb) {
+    return ContentService
+      .createTextOutput(cb + "(" + JSON.stringify(payload) + ")")
+      .setMimeType(ContentService.MimeType.JAVASCRIPT);
+  }
+  return ContentService
+    .createTextOutput(JSON.stringify(payload))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function doPost(e) {
+  const body = JSON.parse((e && e.postData && e.postData.contents) || "{}");
+  const ss = SpreadsheetApp.openById(SHEET_ID);
+  if (body.action === "update_order_status") {
+    setCellByKey(ss.getSheetByName("Orders"), "order_id", body.order_id, "status", body.status);
+  } else if (body.action === "sync_catalog" && Array.isArray(body.catalog)) {
+    replaceSheetRows(ss.getSheetByName("Catalog_Pricing"), body.catalog);
+  } else if (body.action === "sync_colours" && Array.isArray(body.colours)) {
+    replaceSheetRows(ss.getSheetByName("Colour_Pricing"), body.colours);
+  } else if (body.action === "sync_media" && Array.isArray(body.media)) {
+    replaceSheetRows(ss.getSheetByName("Media_Assets"), body.media);
+  }
+  return ContentService
+    .createTextOutput(JSON.stringify({ ok: true }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function rowsToObjects(sheet) {
+  if (!sheet) return [];
+  const data = sheet.getDataRange().getValues();
+  if (data.length &lt; 2) return [];
+  const headers = data[0];
+  return data.slice(1).filter(r =&gt; r.some(c =&gt; c !== "")).map(r =&gt; {
+    const obj = {};
+    headers.forEach((h, i) =&gt; { obj[h] = r[i]; });
+    return obj;
+  });
+}
+
+function setCellByKey(sheet, keyCol, keyVal, targetCol, newVal) {
+  if (!sheet) return;
+  const data = sheet.getDataRange().getValues();
+  if (data.length &lt; 2) return;
+  const kIdx = data[0].indexOf(keyCol);
+  const tIdx = data[0].indexOf(targetCol);
+  if (kIdx === -1 || tIdx === -1) return;
+  for (let i = 1; i &lt; data.length; i++) {
+    if (String(data[i][kIdx]) === String(keyVal)) {
+      sheet.getRange(i + 1, tIdx + 1).setValue(newVal);
+      return;
+    }
+  }
+}
+
+function replaceSheetRows(sheet, items) {
+  if (!sheet || !items.length) return;
+  const headers = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0];
+  if (sheet.getLastRow() &gt; 1) {
+    sheet.getRange(2, 1, sheet.getLastRow() - 1, headers.length).clearContent();
+  }
+  const rows = items.map(it =&gt; headers.map(h =&gt; (it[h] !== undefined ? it[h] : "")));
+  sheet.getRange(2, 1, rows.length, headers.length).setValues(rows);
+}</pre>
         </div>
       </div>
     </div>
   </div>
 
   <script>
-    // =========================================================================
-    // 1. BACKEND CONFIGURATION & SCHEMA DEFAULTS (ARE_Meat_Backend)
-    // =========================================================================
-    // Set your Google Apps Script Web App (/exec) URL here or via the Endpoint modal:
-    const BACKEND_ENDPOINT_URL = '';
+    const SHEET_ID = '1Xceajxiop3ylH65QfXDY1YyOS0k2Jrv_OZGFhnKaN0A';
+    // Optional: set your /exec URL here if hosting a static build with hardcoded endpoint
+    const DEFAULT_APPS_SCRIPT_URL = '';
 
     const STORAGE_KEYS = {
-      ENDPOINT: 'are_meat_admin_endpoint_url_v1',
-      ORDERS: 'are_meat_admin_orders_v1',
-      CATALOG: 'are_meat_admin_catalog_v1',
-      COLOURS: 'are_meat_admin_colours_v1',
-      MEDIA: 'are_meat_admin_media_v1',
-      CUSTOMER_ORDERS: 'are_meat_customer_orders_v1',
-      SEEDED_SAMPLES: 'are_meat_admin_seeded_samples_v1',
+      CATALOG: 'are_meat_catalog_v2',
+      COLOURS: 'are_meat_colours_v2',
+      MEDIA: 'are_meat_media_v2',
+      ORDERS: 'are_meat_orders_v2',
+      BACKEND_URL: 'are_meat_backend_url_v2',
+      BRAND: 'are_meat_brand_v2',
     };
 
     const ORDER_STATUSES = [
       'Pending',
       'Confirmed',
-      'Out for Delivery',
+      'Processing',
+      'Dispatched',
       'Delivered',
       'Cancelled',
     ];
 
-    const DEFAULT_COLOURS = [
-      { colour_id: 'COL-ANY', colour_name: 'Any colour', extra_price_per_kg: 0 },
-      { colour_id: 'COL-WHT', colour_name: 'White', extra_price_per_kg: 20 },
-      { colour_id: 'COL-BLK', colour_name: 'Black', extra_price_per_kg: 20 },
-      { colour_id: 'COL-BRN', colour_name: 'Brown', extra_price_per_kg: 15 },
-    ];
-
-    const DEFAULT_MEDIA = [
-      { asset_key: 'goat', label: 'Goat (Bakra)', image_url: '' },
-      { asset_key: 'sheep', label: 'Sheep (Potla)', image_url: '' },
-      { asset_key: 'short_tail', label: 'Short tail Sheep', image_url: '' },
-      { asset_key: 'long_tail', label: 'Long tail Sheep', image_url: '' },
-      { asset_key: 'malwa', label: 'Long tail Malwa Sheep', image_url: '' },
-      { asset_key: 'dumba', label: 'Long tail Dumba Sheep', image_url: '' },
-      { asset_key: 'male', label: 'Male', image_url: '' },
-      { asset_key: 'female', label: 'Female', image_url: '' },
-      { asset_key: 'boti', label: 'Boti', image_url: '' },
-      { asset_key: 'paya', label: 'Paya (4 pieces)', image_url: '' },
-      { asset_key: 'head_with_paya', label: 'Head with paya', image_url: '' },
-      { asset_key: 'organ_set', label: 'Set (boti, paya, head)', image_url: '' },
-    ];
-
-    // 9 item templates per profile (8 profiles x 9 items = 72 SKUs)
-    const ITEM_SPECS = [
-      { code: 'MUT-BIR', category: 'Meat', sub_category: 'Mutton', item_name: 'Biryani cut', unit: 'per_kg', price: 800 },
-      { code: 'MUT-CUR', category: 'Meat', sub_category: 'Mutton', item_name: 'Curry cut', unit: 'per_kg', price: 780 },
-      { code: 'MUT-BON', category: 'Meat', sub_category: 'Mutton', item_name: 'Boneless', unit: 'per_kg', price: 950 },
-      { code: 'MUT-KHE', category: 'Meat', sub_category: 'Mutton', item_name: 'Kheema', unit: 'per_kg', price: 850 },
-      { code: 'ORG-BOT', category: 'Meat', sub_category: 'Organs', item_name: 'Boti', unit: 'per_piece', price: 250 },
-      { code: 'ORG-PAY', category: 'Meat', sub_category: 'Organs', item_name: 'Paya (4 pieces)', unit: 'per_set', price: 300 },
-      { code: 'ORG-HDP', category: 'Meat', sub_category: 'Organs', item_name: 'Head with paya', unit: 'per_set', price: 550 },
-      { code: 'ORG-SET', category: 'Meat', sub_category: 'Organs', item_name: 'Set (boti, paya, head)', unit: 'per_set', price: 750 },
-      { code: 'LIV-WGT', category: 'Livestock', sub_category: 'Live Weight', item_name: 'Live Animal', unit: 'per_approx_kg', price: 450 },
-    ];
-
-    /**
-     * Generates all 72 catalog rows across Goat, Short tail Sheep,
-     * Long tail Malwa Sheep, and Long tail Dumba Sheep (Male & Female).
-     */
     function buildDefaultCatalog() {
-      const profiles = [
+      const combos = [
         { prefix: 'GT-M', animal: 'Goat', tail_type: 'None', breed: 'None', gender: 'Male' },
         { prefix: 'GT-F', animal: 'Goat', tail_type: 'None', breed: 'None', gender: 'Female' },
         { prefix: 'SH-ST-M', animal: 'Sheep', tail_type: 'Short tail', breed: 'None', gender: 'Male' },
@@ -280,37 +708,83 @@
         { prefix: 'SH-LT-DM-F', animal: 'Sheep', tail_type: 'Long tail', breed: 'Dumba', gender: 'Female' },
       ];
 
-      const rows = [];
-      profiles.forEach((profile) => {
-        ITEM_SPECS.forEach((spec) => {
-          rows.push({
-            sku_id: `${profile.prefix}-${spec.code}`,
-            animal: profile.animal,
-            tail_type: profile.tail_type,
-            breed: profile.breed,
-            gender: profile.gender,
-            category: spec.category,
-            sub_category: spec.sub_category,
-            item_name: spec.item_name,
-            unit: spec.unit,
-            price: spec.price,
+      const items = [
+        { code: 'MUT-BIR', category: 'Meat', sub_category: 'Mutton', item_name: 'Biryani cut', unit: 'per_kg', price: 800 },
+        { code: 'MUT-CUR', category: 'Meat', sub_category: 'Mutton', item_name: 'Curry cut', unit: 'per_kg', price: 780 },
+        { code: 'MUT-BON', category: 'Meat', sub_category: 'Mutton', item_name: 'Boneless', unit: 'per_kg', price: 950 },
+        { code: 'MUT-KHE', category: 'Meat', sub_category: 'Mutton', item_name: 'Kheema', unit: 'per_kg', price: 850 },
+        { code: 'ORG-BOT', category: 'Meat', sub_category: 'Organs', item_name: 'Boti', unit: 'per_piece', price: 250 },
+        { code: 'ORG-PAY', category: 'Meat', sub_category: 'Organs', item_name: 'Paya (4 pieces)', unit: 'per_set', price: 300 },
+        { code: 'ORG-HDP', category: 'Meat', sub_category: 'Organs', item_name: 'Head with paya', unit: 'per_set', price: 550 },
+        { code: 'ORG-SET', category: 'Meat', sub_category: 'Organs', item_name: 'Set (boti, paya, head)', unit: 'per_set', price: 750 },
+        { code: 'LIV-WGT', category: 'Livestock', sub_category: 'Live Weight', item_name: 'Live Animal', unit: 'per_approx_kg', price: 450 },
+      ];
+
+      const skus = [];
+      combos.forEach((c) => {
+        items.forEach((it) => {
+          skus.push({
+            sku_id: `${c.prefix}-${it.code}`,
+            animal: c.animal,
+            tail_type: c.tail_type,
+            breed: c.breed,
+            gender: c.gender,
+            category: it.category,
+            sub_category: it.sub_category,
+            item_name: it.item_name,
+            unit: it.unit,
+            price: it.price,
           });
         });
       });
-      return rows;
+      return skus;
     }
 
-    /**
-     * Sample orders for initial preview when no backend endpoint or saved orders exist.
-     */
-    function buildSampleOrders() {
+    function buildDefaultColours() {
+      return [
+        { colour_id: 'COL-ANY', colour_name: 'Any colour', extra_price_per_kg: 0, active: true },
+        { colour_id: 'COL-WHT', colour_name: 'White', extra_price_per_kg: 20, active: true },
+        { colour_id: 'COL-BLK', colour_name: 'Black', extra_price_per_kg: 20, active: true },
+        { colour_id: 'COL-BRN', colour_name: 'Brown', extra_price_per_kg: 15, active: true },
+      ];
+    }
+
+    function normalizeColours(list) {
+      return (Array.isArray(list) ? list : [])
+        .map((c) => ({
+          colour_id: String(c.colour_id || c.colour_code || '').trim().toUpperCase(),
+          colour_name: String(c.colour_name || '').trim(),
+          extra_price_per_kg: Number(c.extra_price_per_kg ?? 0),
+          active: c.active !== false,
+        }))
+        .filter((c) => c.colour_id);
+    }
+
+    function buildDefaultMedia() {
+      return [
+        { asset_key: 'goat', label: 'Goat (Bakra)', image_url: '' },
+        { asset_key: 'sheep', label: 'Sheep (Potla)', image_url: '' },
+        { asset_key: 'short_tail', label: 'Short Tail Sheep', image_url: '' },
+        { asset_key: 'long_tail', label: 'Long Tail Sheep', image_url: '' },
+        { asset_key: 'malwa', label: 'Malwa Sheep', image_url: '' },
+        { asset_key: 'dumba', label: 'Dumba Sheep', image_url: '' },
+        { asset_key: 'male', label: 'Male', image_url: '' },
+        { asset_key: 'female', label: 'Female', image_url: '' },
+        { asset_key: 'boti', label: 'Boti', image_url: '' },
+        { asset_key: 'paya', label: 'Paya (4 pieces)', image_url: '' },
+        { asset_key: 'head_with_paya', label: 'Head with paya', image_url: '' },
+        { asset_key: 'organ_set', label: 'Set (boti, paya, head)', image_url: '' },
+      ];
+    }
+
+    function buildDefaultOrders() {
       return [
         {
-          order_id: 'ARE-20261215-101',
+          order_id: 'ORD-2026-1001',
           created_at: '2026-12-15 09:15 IST',
-          customer_name: 'Farhan Siddiqui',
-          phone: '+91 98490 21458',
-          address: 'Road No. 12, Banjara Hills, Hyderabad',
+          customer_name: 'Zoya Mir',
+          phone: '+91 98490 22110',
+          address: 'Road No. 36, Jubilee Hills, Hyderabad',
           sku_id: 'GT-M-MUT-BIR',
           animal: 'Goat',
           tail_type: 'None',
@@ -319,915 +793,998 @@
           category: 'Meat',
           sub_category: 'Mutton',
           item_name: 'Biryani cut',
-          colour: 'Black',
-          weight_kg: 3,
+          colour: 'COL-ANY',
+          weight_kg: 3.0,
           quantity: 1,
           base_unit_price: 800,
-          colour_extra_per_kg: 20,
-          total_price: 2460,
+          colour_extra_per_kg: 0,
+          total_price: 2400,
           status: 'Pending',
         },
         {
-          order_id: 'ARE-20261215-102',
-          created_at: '2026-12-15 09:42 IST',
-          customer_name: 'Kavitha Reddy',
-          phone: '+91 98851 77312',
-          address: 'Madhapur Main Rd, Kavuri Hills, Hyderabad',
-          sku_id: 'SH-LT-ML-M-LIV-WGT',
-          animal: 'Sheep',
-          tail_type: 'Long tail',
-          breed: 'Malwa',
-          gender: 'Male',
-          category: 'Livestock',
-          sub_category: 'Live Weight',
-          item_name: 'Live Animal',
-          colour: 'White',
-          weight_kg: 18,
-          quantity: 1,
-          base_unit_price: 450,
-          colour_extra_per_kg: 20,
-          total_price: 8460,
-          status: 'Confirmed',
-        },
-        {
-          order_id: 'ARE-20261215-103',
+          order_id: 'ORD-2026-1002',
           created_at: '2026-12-15 10:05 IST',
-          customer_name: 'Imran Qureshi',
-          phone: '+91 97013 64029',
-          address: 'Tolichowki Hakimpet Rd, Hyderabad',
-          sku_id: 'SH-LT-DM-M-ORG-SET',
+          customer_name: 'Raghavendra Rao',
+          phone: '+91 98851 66402',
+          address: 'Financial District, Gachibowli, Hyderabad',
+          sku_id: 'SH-LT-DM-M-LIV-WGT',
           animal: 'Sheep',
           tail_type: 'Long tail',
           breed: 'Dumba',
           gender: 'Male',
-          category: 'Meat',
-          sub_category: 'Organs',
-          item_name: 'Set (boti, paya, head)',
-          colour: 'Brown',
-          weight_kg: 0,
-          quantity: 2,
-          base_unit_price: 750,
-          colour_extra_per_kg: 0,
-          total_price: 1500,
-          status: 'Out for Delivery',
-        },
-        {
-          order_id: 'ARE-20261215-104',
-          created_at: '2026-12-15 08:20 IST',
-          customer_name: 'Sandeep Verma',
-          phone: '+91 99492 88104',
-          address: 'Gachibowli Financial District, Hyderabad',
-          sku_id: 'SH-ST-F-MUT-BON',
-          animal: 'Sheep',
-          tail_type: 'Short tail',
-          breed: 'None',
-          gender: 'Female',
-          category: 'Meat',
-          sub_category: 'Mutton',
-          item_name: 'Boneless',
-          colour: 'Any colour',
-          weight_kg: 2,
+          category: 'Livestock',
+          sub_category: 'Live Weight',
+          item_name: 'Live Animal',
+          colour: 'COL-WHT',
+          weight_kg: 38.0,
           quantity: 1,
-          base_unit_price: 950,
-          colour_extra_per_kg: 0,
-          total_price: 1900,
-          status: 'Delivered',
-        },
-        {
-          order_id: 'ARE-20261215-105',
-          created_at: '2026-12-15 07:50 IST',
-          customer_name: 'Ayesha Begum',
-          phone: '+91 90001 55219',
-          address: 'Mehdipatnam Pillar No. 48, Hyderabad',
-          sku_id: 'GT-F-MUT-CUR',
-          animal: 'Goat',
-          tail_type: 'None',
-          breed: 'None',
-          gender: 'Female',
-          category: 'Meat',
-          sub_category: 'Mutton',
-          item_name: 'Curry cut',
-          colour: 'Brown',
-          weight_kg: 2.5,
-          quantity: 1,
-          base_unit_price: 780,
-          colour_extra_per_kg: 15,
-          total_price: 1988,
-          status: 'Cancelled',
+          base_unit_price: 450,
+          colour_extra_per_kg: 20,
+          total_price: 17860,
+          status: 'Confirmed',
         },
       ];
     }
 
-    // =========================================================================
-    // 2. SAFE LOCALSTORAGE & STATE INITIALIZATION
-    // =========================================================================
-    function loadJSON(key, fallback) {
-      try {
-        const raw = localStorage.getItem(key);
-        if (!raw) return fallback;
-        const parsed = JSON.parse(raw);
-        return parsed ?? fallback;
-      } catch (err) {
-        console.error('Error reading localStorage key:', key, err);
-        return fallback;
-      }
-    }
-
-    function saveJSON(key, value) {
-      try {
-        localStorage.setItem(key, JSON.stringify(value));
-      } catch (err) {
-        console.error('Error writing localStorage key:', key, err);
-      }
-    }
-
-    function getEndpointUrl() {
-      const stored = String(localStorage.getItem(STORAGE_KEYS.ENDPOINT) || '').trim();
-      return stored || String(BACKEND_ENDPOINT_URL || '').trim();
-    }
-
-    function mergeInitialOrders() {
-      const savedAdmin = loadJSON(STORAGE_KEYS.ORDERS, []);
-      const customerOrders = loadJSON(STORAGE_KEYS.CUSTOMER_ORDERS, []);
-      const alreadySeeded = Boolean(loadJSON(STORAGE_KEYS.SEEDED_SAMPLES, false));
-
-      const orderMap = new Map();
-
-      if (!alreadySeeded && savedAdmin.length === 0 && customerOrders.length === 0) {
-        buildSampleOrders().forEach((ord) => orderMap.set(ord.order_id, ord));
-        saveJSON(STORAGE_KEYS.SEEDED_SAMPLES, true);
-      } else {
-        customerOrders.forEach((ord) => {
-          if (ord && ord.order_id) orderMap.set(ord.order_id, ord);
-        });
-        savedAdmin.forEach((ord) => {
-          if (ord && ord.order_id) orderMap.set(ord.order_id, ord);
-        });
-      }
-
-      const merged = Array.from(orderMap.values());
-      saveJSON(STORAGE_KEYS.ORDERS, merged);
-      return merged;
-    }
-
-    const adminState = {
+    let state = {
       activeTab: 'orders',
-      statusFilter: 'All',
-      itemFilter: 'All',
-      searchQuery: '',
-      orders: mergeInitialOrders(),
-      catalog: loadJSON(STORAGE_KEYS.CATALOG, buildDefaultCatalog()),
-      colours: loadJSON(STORAGE_KEYS.COLOURS, DEFAULT_COLOURS),
-      media: loadJSON(STORAGE_KEYS.MEDIA, DEFAULT_MEDIA),
+      orderStatusFilter: 'All',
+      catalog: [],
+      colours: [],
+      media: [],
+      orders: [],
+      backendUrl: DEFAULT_APPS_SCRIPT_URL,
+      connectionStatus: 'Auto-Ready',
+      lastSyncedAt: null,
+      brand: {
+        appName: 'ARE MEAT',
+        regionBadge: 'Hyderabad Ops',
+        subtitle: 'Live Orders sheet auto-synced with ARE_Meat_Backend',
+      },
     };
 
-    // =========================================================================
-    // 3. BANNER, MODAL & CACHE-BUSTED SYNC HELPERS
-    // =========================================================================
-    function showBanner(message, type = 'info') {
-      const banner = document.getElementById('banner');
-      const styles = {
-        info: 'bg-pista-soft border-pista-accent text-olive-dark',
-        success: 'bg-emerald-50 border-emerald-300 text-emerald-950',
-        error: 'bg-red-50 border-red-300 text-red-900',
-      };
-      banner.className = `mx-4 mt-3 px-3.5 py-2.5 rounded-2xl text-xs font-semibold border shadow-sm ${styles[type] || styles.info}`;
-      banner.textContent = message;
-      banner.classList.remove('hidden');
-
-      clearTimeout(showBanner._timer);
-      showBanner._timer = setTimeout(() => {
-        banner.classList.add('hidden');
-      }, 3600);
-    }
-
-    function openEndpointModal() {
-      const input = document.getElementById('endpointInput');
-      if (input) input.value = getEndpointUrl();
-      document.getElementById('endpointModal').classList.remove('hidden');
-    }
-
-    function closeEndpointModal() {
-      document.getElementById('endpointModal').classList.add('hidden');
-    }
-
-    async function saveEndpointModal() {
-      const input = document.getElementById('endpointInput');
-      const nextUrl = String(input ? input.value : '').trim();
-      localStorage.setItem(STORAGE_KEYS.ENDPOINT, nextUrl);
-      closeEndpointModal();
-      await syncAllFromBackend(true);
-    }
-
-    async function postToBackend(payload) {
-      const endpoint = getEndpointUrl();
-      if (!endpoint) {
-        return { ok: false, localOnly: true };
-      }
-      const response = await fetch(endpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(payload),
-      });
-      if (!response.ok) {
-        throw new Error(`HTTP ${response.status}`);
-      }
-      const data = await response.json();
-      if (data && data.ok === false) {
-        throw new Error(data.error || 'Backend rejected write');
-      }
-      return data;
-    }
-
-    async function syncAllFromBackend(notify = false) {
-      const icon = document.getElementById('refreshIcon');
-      if (icon) icon.classList.add('rotate-180');
-
+    function getUrlApiParam() {
       try {
-        adminState.orders = mergeInitialOrders();
-        saveJSON(STORAGE_KEYS.CATALOG, adminState.catalog);
-        saveJSON(STORAGE_KEYS.COLOURS, adminState.colours);
-        saveJSON(STORAGE_KEYS.MEDIA, adminState.media);
+        const params = new URLSearchParams(window.location.search);
+        const fromQuery = (params.get('api') || params.get('url') || '').trim();
+        if (fromQuery) return fromQuery;
+        const hash = window.location.hash || '';
+        const match = hash.match(/api=([^&]+)/i);
+        return match ? decodeURIComponent(match[1]).trim() : '';
+      } catch (e) {
+        return '';
+      }
+    }
 
-        const endpoint = getEndpointUrl();
-        if (!endpoint) {
-          render();
-          if (notify) {
-            showBanner('Synced with local storage cache. Set your Apps Script /exec URL via Endpoint for live sheet sync.', 'info');
-          }
-          return;
+    function loadState() {
+      try {
+        const rawCat = localStorage.getItem(STORAGE_KEYS.CATALOG);
+        const rawCol = localStorage.getItem(STORAGE_KEYS.COLOURS);
+        const rawMed = localStorage.getItem(STORAGE_KEYS.MEDIA);
+        const rawOrd = localStorage.getItem(STORAGE_KEYS.ORDERS);
+        const rawUrl = localStorage.getItem(STORAGE_KEYS.BACKEND_URL);
+        const rawBrand = localStorage.getItem(STORAGE_KEYS.BRAND);
+
+        const parsedCat = rawCat ? JSON.parse(rawCat) : buildDefaultCatalog();
+        state.catalog = Array.isArray(parsedCat) && parsedCat.length ? parsedCat : buildDefaultCatalog();
+
+        const parsedCol = rawCol ? normalizeColours(JSON.parse(rawCol)) : buildDefaultColours();
+        state.colours = parsedCol.length ? parsedCol : buildDefaultColours();
+
+        const parsedMed = rawMed ? JSON.parse(rawMed) : buildDefaultMedia();
+        state.media = Array.isArray(parsedMed) && parsedMed.length ? parsedMed : buildDefaultMedia();
+
+        const parsedOrd = rawOrd ? JSON.parse(rawOrd) : buildDefaultOrders();
+        state.orders = Array.isArray(parsedOrd) ? parsedOrd : buildDefaultOrders();
+
+        const paramUrl = getUrlApiParam();
+        state.backendUrl = (paramUrl || rawUrl || DEFAULT_APPS_SCRIPT_URL).trim();
+
+        if (rawBrand) {
+          const b = JSON.parse(rawBrand);
+          state.brand = {
+            appName: (b.appName || 'ARE MEAT').trim() || 'ARE MEAT',
+            regionBadge: (b.regionBadge || 'Hyderabad Ops').trim() || 'Hyderabad Ops',
+            subtitle: (b.subtitle || 'Live Orders sheet auto-synced with ARE_Meat_Backend').trim(),
+          };
+        }
+      } catch (err) {
+        state.catalog = buildDefaultCatalog();
+        state.colours = buildDefaultColours();
+        state.media = buildDefaultMedia();
+        state.orders = buildDefaultOrders();
+      }
+      persistAll();
+    }
+
+    function persistAll() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.CATALOG, JSON.stringify(state.catalog));
+        localStorage.setItem(STORAGE_KEYS.COLOURS, JSON.stringify(state.colours));
+        localStorage.setItem(STORAGE_KEYS.MEDIA, JSON.stringify(state.media));
+        localStorage.setItem(STORAGE_KEYS.ORDERS, JSON.stringify(state.orders));
+        localStorage.setItem(STORAGE_KEYS.BACKEND_URL, state.backendUrl || '');
+        localStorage.setItem(STORAGE_KEYS.BRAND, JSON.stringify(state.brand));
+      } catch (err) {
+        showToast('Unable to save to browser storage.', 'error');
+      }
+      updateHeaderAndBadges();
+    }
+
+    function applyBackendPayload(data, notify = false) {
+      if (!data || !data.ok) return false;
+      if (Array.isArray(data.catalog) && data.catalog.length) state.catalog = data.catalog;
+      if (Array.isArray(data.colours) && data.colours.length) {
+        const norm = normalizeColours(data.colours);
+        if (norm.length) state.colours = norm;
+      }
+      if (Array.isArray(data.media) && data.media.length) state.media = data.media;
+      if (Array.isArray(data.orders)) state.orders = data.orders;
+      state.connectionStatus = 'Live Auto-Sync';
+      state.lastSyncedAt = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      persistAll();
+      renderAll();
+      if (notify) showToast('Auto-synced with ARE_Meat_Backend.', 'success');
+      return true;
+    }
+
+    function fetchJsonp(url, timeoutMs = 8000) {
+      return new Promise((resolve, reject) => {
+        const cbName = '__areMeatCb_' + Date.now() + '_' + Math.floor(Math.random() * 10000);
+        const script = document.createElement('script');
+        const timer = setTimeout(() => {
+          cleanup();
+          reject(new Error('JSONP timeout'));
+        }, timeoutMs);
+
+        function cleanup() {
+          clearTimeout(timer);
+          if (script.parentNode) script.parentNode.removeChild(script);
+          try { delete window[cbName]; } catch (e) { window[cbName] = undefined; }
         }
 
-        const sep = endpoint.includes('?') ? '&' : '?';
-        const url = `${endpoint}${sep}action=bootstrap&_t=${Date.now()}`;
-        const res = await fetch(url, { cache: 'no-store' });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        window[cbName] = (payload) => {
+          cleanup();
+          resolve(payload);
+        };
+
+        const sep = url.includes('?') ? '&' : '?';
+        script.src = `${url}${sep}sheetId=${encodeURIComponent(SHEET_ID)}&callback=${cbName}&t=${Date.now()}`;
+        script.onerror = () => {
+          cleanup();
+          reject(new Error('JSONP load error'));
+        };
+        document.body.appendChild(script);
+      });
+    }
+
+    async function pollBackendNow(notify = false) {
+      if (!state.backendUrl) {
+        state.connectionStatus = 'Auto-Ready';
+        updateHeaderAndBadges();
+        if (notify) showToast('Paste your /exec Web App URL to start automatic sync.', 'info');
+        return;
+      }
+
+      state.connectionStatus = 'Syncing...';
+      updateHeaderAndBadges();
+
+      try {
+        const sep = state.backendUrl.includes('?') ? '&' : '?';
+        const res = await fetch(`${state.backendUrl}${sep}sheetId=${encodeURIComponent(SHEET_ID)}&t=${Date.now()}`, {
+          method: 'GET',
+        });
         const data = await res.json();
-
-        if (Array.isArray(data.orders) && data.orders.length) {
-          adminState.orders = data.orders;
-          saveJSON(STORAGE_KEYS.ORDERS, adminState.orders);
-          saveJSON(STORAGE_KEYS.CUSTOMER_ORDERS, adminState.orders);
-        }
-        if (Array.isArray(data.catalog) && data.catalog.length) {
-          adminState.catalog = data.catalog.map((row) => ({
-            ...row,
-            price: Number(row.price ?? row.base_unit_price ?? 0),
-          }));
-          saveJSON(STORAGE_KEYS.CATALOG, adminState.catalog);
-        }
-        if (Array.isArray(data.colours) && data.colours.length) {
-          adminState.colours = data.colours.map((col) => ({
-            ...col,
-            extra_price_per_kg: Number(col.extra_price_per_kg ?? 0),
-          }));
-          saveJSON(STORAGE_KEYS.COLOURS, adminState.colours);
-        }
-        if (Array.isArray(data.media) && data.media.length) {
-          adminState.media = data.media.map((asset) => ({
-            ...asset,
-            image_url: String(asset.image_url || '').trim(),
-          }));
-          saveJSON(STORAGE_KEYS.MEDIA, adminState.media);
-        }
-
-        render();
-        if (notify) {
-          showBanner('Synced latest orders, catalog, colours & media from ARE_Meat_Backend.', 'success');
-        }
-      } catch (err) {
-        console.error('Sync failed:', err);
-        render();
-        if (notify) {
-          showBanner('Could not reach backend URL; displaying saved local data.', 'error');
-        }
-      } finally {
-        setTimeout(() => {
-          if (icon) icon.classList.remove('rotate-180');
-        }, 450);
+        if (applyBackendPayload(data, notify)) return;
+      } catch (_) {
+        // Fallback to JSONP when CORS headers are absent
       }
-    }
-
-    // =========================================================================
-    // 4. MUTATION HANDLERS (ORDERS, CATALOG, COLOURS, MEDIA)
-    // =========================================================================
-    function switchTab(tabName) {
-      adminState.activeTab = tabName;
-      adminState.searchQuery = '';
-      document.querySelectorAll('.tab-btn').forEach((btn) => {
-        const isActive = btn.dataset.tab === tabName;
-        btn.className = isActive
-          ? 'tab-btn px-3.5 py-2 rounded-xl bg-pista text-olive-dark transition shrink-0'
-          : 'tab-btn px-3.5 py-2 rounded-xl bg-olive-dark/70 text-pista hover:bg-olive-dark transition shrink-0';
-      });
-      render();
-    }
-
-    function setStatusFilter(status) {
-      adminState.statusFilter = status;
-      render();
-    }
-
-    async function updateOrderStatus(orderId, newStatus) {
-      if (!ORDER_STATUSES.includes(newStatus)) return;
-
-      adminState.orders = adminState.orders.map((order) =>
-        String(order.order_id) === String(orderId) ? { ...order, status: newStatus } : order
-      );
-      saveJSON(STORAGE_KEYS.ORDERS, adminState.orders);
-      saveJSON(STORAGE_KEYS.CUSTOMER_ORDERS, adminState.orders);
-      render();
 
       try {
-        const res = await postToBackend({
-          action: 'update_order_status',
-          order_id: orderId,
-          status: newStatus,
-        });
-        if (res.localOnly) {
-          showBanner(`Updated ${orderId} to "${newStatus}" locally.`, 'info');
-        } else {
-          showBanner(`Order ${orderId} updated to "${newStatus}".`, 'success');
-        }
-      } catch (err) {
-        console.error('Order status sync error:', err);
-        showBanner(`Updated ${orderId} to "${newStatus}" locally; backend sync failed.`, 'error');
-      }
+        const jsonpData = await fetchJsonp(state.backendUrl);
+        if (applyBackendPayload(jsonpData, notify)) return;
+      } catch (_) {}
+
+      state.connectionStatus = 'Cached';
+      updateHeaderAndBadges();
+      if (notify) showToast('Using cached data; check Web App access (Anyone).', 'info');
     }
 
-    async function saveSkuPrice(skuId) {
-      const input = document.getElementById(`sku-price-${skuId}`);
-      if (!input) return;
-
-      const parsedPrice = Number(input.value);
-      if (!Number.isFinite(parsedPrice) || parsedPrice < 0) {
-        showBanner('Please enter a valid price (₹0 or greater).', 'error');
-        return;
-      }
-
-      adminState.catalog = adminState.catalog.map((row) =>
-        String(row.sku_id) === String(skuId) ? { ...row, price: parsedPrice } : row
-      );
-      saveJSON(STORAGE_KEYS.CATALOG, adminState.catalog);
-      render();
-
+    async function pushBackendUpdate(action, payload = {}) {
+      if (!state.backendUrl) return;
+      state.connectionStatus = 'Pushing...';
+      updateHeaderAndBadges();
       try {
-        const res = await postToBackend({
-          action: 'update_catalog_price',
-          sku_id: skuId,
-          price: parsedPrice,
+        await fetch(state.backendUrl, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            sheetId: SHEET_ID,
+            action,
+            ...payload,
+          }),
         });
-        if (res.localOnly) {
-          showBanner(`Saved ${skuId} price (₹${parsedPrice.toLocaleString('en-IN')}) locally.`, 'info');
-        } else {
-          showBanner(`Saved ${skuId} price at ₹${parsedPrice.toLocaleString('en-IN')}.`, 'success');
-        }
-      } catch (err) {
-        console.error('SKU price sync error:', err);
-        showBanner(`Saved ${skuId} price locally; backend sync failed.`, 'error');
+        state.connectionStatus = 'Live Auto-Sync';
+        state.lastSyncedAt = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      } catch (_) {
+        state.connectionStatus = 'Cached';
+      }
+      updateHeaderAndBadges();
+    }
+
+    function autoConnectOnPaste(rawVal) {
+      const url = (rawVal || '').trim();
+      if (/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec(\?.*)?$/i.test(url)) {
+        state.backendUrl = url;
+        persistAll();
+        pollBackendNow(true);
       }
     }
 
-    async function applyBulkItemPrice() {
-      if (adminState.itemFilter === 'All') {
-        showBanner('Select a specific item from the dropdown first to bulk-update its price.', 'info');
-        return;
+    function updateHeaderAndBadges() {
+      const appNameEl = document.getElementById('header-app-name');
+      const regionEl = document.getElementById('header-region-pill');
+      const subEl = document.getElementById('header-brand-subtitle');
+      const titleEl = document.getElementById('page-title');
+      const ordBadge = document.getElementById('desktop-orders-badge');
+      const catBadge = document.getElementById('desktop-catalog-badge');
+      const statusDot = document.getElementById('backend-status-dot');
+      const statusLabel = document.getElementById('backend-status-label');
+      const pollInfo = document.getElementById('backend-last-poll');
+
+      if (appNameEl) appNameEl.textContent = state.brand.appName;
+      if (regionEl) regionEl.textContent = state.brand.regionBadge;
+      if (subEl) subEl.textContent = state.brand.subtitle;
+      if (titleEl) titleEl.textContent = `${state.brand.appName} — Admin Console`;
+      if (ordBadge) ordBadge.textContent = state.orders.length;
+      if (catBadge) catBadge.textContent = state.catalog.length;
+
+      if (statusLabel) {
+        statusLabel.textContent = state.backendUrl ? state.connectionStatus : 'Auto-Sync';
       }
-
-      const input = document.getElementById('bulkItemPriceInput');
-      const parsedPrice = Number(input ? input.value : NaN);
-      if (!Number.isFinite(parsedPrice) || parsedPrice < 0) {
-        showBanner('Please enter a valid bulk price (₹0 or greater).', 'error');
-        return;
+      if (statusDot) {
+        statusDot.className = `w-2 h-2 rounded-full shrink-0 ${
+          state.backendUrl && state.connectionStatus === 'Live Auto-Sync'
+            ? 'bg-emerald-300'
+            : state.backendUrl
+            ? 'bg-amber-300'
+            : 'bg-pista-300'
+        }`;
       }
+      if (pollInfo) {
+        pollInfo.textContent = state.lastSyncedAt
+          ? `Auto-syncing every 20s · Last synced at ${state.lastSyncedAt}`
+          : state.backendUrl
+          ? 'Auto-connect active · Syncing every 20s'
+          : 'Paste your /exec URL above to auto-connect and sync every 20s.';
+      }
+    }
 
-      const matchingSkus = adminState.catalog.filter((r) => r.item_name === adminState.itemFilter);
-      if (!matchingSkus.length) return;
+    function openBrandModal() {
+      document.getElementById('brand-app-name-input').value = state.brand.appName;
+      document.getElementById('brand-region-input').value = state.brand.regionBadge;
+      document.getElementById('brand-subtitle-input').value = state.brand.subtitle;
+      document.getElementById('brand-modal').classList.remove('hidden');
+    }
 
-      adminState.catalog = adminState.catalog.map((row) =>
-        row.item_name === adminState.itemFilter ? { ...row, price: parsedPrice } : row
-      );
-      saveJSON(STORAGE_KEYS.CATALOG, adminState.catalog);
-      render();
+    function closeBrandModal() {
+      document.getElementById('brand-modal').classList.add('hidden');
+    }
 
+    function handleSaveBrand(e) {
+      e.preventDefault();
+      state.brand = {
+        appName: document.getElementById('brand-app-name-input').value.trim() || 'ARE MEAT',
+        regionBadge: document.getElementById('brand-region-input').value.trim() || 'Hyderabad Ops',
+        subtitle: document.getElementById('brand-subtitle-input').value.trim() || 'Live Orders sheet auto-synced with ARE_Meat_Backend',
+      };
+      persistAll();
+      closeBrandModal();
+      showToast('App name saved.', 'success');
+    }
+
+    function openBackendModal() {
+      document.getElementById('backend-url-input').value = state.backendUrl || '';
+      updateHeaderAndBadges();
+      document.getElementById('backend-modal').classList.remove('hidden');
+    }
+
+    function closeBackendModal() {
+      document.getElementById('backend-modal').classList.add('hidden');
+    }
+
+    function handleSaveBackendUrl(e) {
+      e.preventDefault();
+      state.backendUrl = document.getElementById('backend-url-input').value.trim();
+      persistAll();
+      pollBackendNow(true);
+    }
+
+    function copyAppsScriptCode() {
+      const codeEl = document.getElementById('apps-script-code');
+      if (!codeEl) return;
+      const temp = document.createElement('textarea');
+      temp.value = codeEl.textContent || '';
+      temp.setAttribute('readonly', '');
+      temp.style.position = 'absolute';
+      temp.style.left = '-9999px';
+      document.body.appendChild(temp);
+      temp.select();
       try {
-        const res = await postToBackend({
-          action: 'bulk_update_catalog',
-          item_name: adminState.itemFilter,
-          price: parsedPrice,
-          updates: matchingSkus.map((r) => ({ sku_id: r.sku_id, price: parsedPrice })),
-        });
-        if (res.localOnly) {
-          showBanner(`Updated ${matchingSkus.length} "${adminState.itemFilter}" SKUs to ₹${parsedPrice} locally.`, 'info');
-        } else {
-          showBanner(`Updated ${matchingSkus.length} "${adminState.itemFilter}" SKUs to ₹${parsedPrice}.`, 'success');
-        }
-      } catch (err) {
-        console.error('Bulk catalog sync error:', err);
-        showBanner(`Bulk price saved locally; backend sync failed.`, 'error');
+        document.execCommand('copy');
+        showToast('Copied Apps Script code.', 'success');
+      } catch (_) {
+        showToast('Select and copy script code.', 'info');
       }
+      document.body.removeChild(temp);
     }
 
-    async function saveColourExtra(colourId) {
-      const input = document.getElementById(`colour-extra-${colourId}`);
-      if (!input) return;
-
-      const parsedExtra = Number(input.value);
-      if (!Number.isFinite(parsedExtra) || parsedExtra < 0) {
-        showBanner('Please enter a valid surcharge per kg (₹0 or greater).', 'error');
-        return;
-      }
-
-      adminState.colours = adminState.colours.map((col) =>
-        String(col.colour_id) === String(colourId) ? { ...col, extra_price_per_kg: parsedExtra } : col
-      );
-      saveJSON(STORAGE_KEYS.COLOURS, adminState.colours);
-      render();
-
-      try {
-        const res = await postToBackend({
-          action: 'update_colour_pricing',
-          colour_id: colourId,
-          extra_price_per_kg: parsedExtra,
-        });
-        if (res.localOnly) {
-          showBanner(`Updated ${colourId} surcharge (+₹${parsedExtra}/kg) locally.`, 'info');
-        } else {
-          showBanner(`Updated ${colourId} surcharge to +₹${parsedExtra}/kg.`, 'success');
-        }
-      } catch (err) {
-        console.error('Colour surcharge sync error:', err);
-        showBanner(`Updated ${colourId} surcharge locally; backend sync failed.`, 'error');
-      }
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+      const el = document.createElement('div');
+      const tone =
+        type === 'error'
+          ? 'bg-rose-700 text-white border-rose-800'
+          : type === 'success'
+          ? 'bg-olive-800 text-white border-olive-900'
+          : 'bg-white text-olive-900 border-pista-300';
+      el.className = `pointer-events-auto px-3.5 py-2.5 rounded-2xl border shadow-lg text-xs font-semibold transition ${tone}`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.classList.add('opacity-0');
+        setTimeout(() => el.remove(), 200);
+      }, 2800);
     }
 
-    async function saveMediaAsset(assetKey) {
-      const input = document.getElementById(`media-url-${assetKey}`);
-      if (!input) return;
-
-      const cleanUrl = String(input.value || '').trim();
-      if (cleanUrl && !/^https?:\/\//i.test(cleanUrl)) {
-        showBanner('Image URL should start with https:// or http:// (or leave blank to clear).', 'error');
-        return;
-      }
-
-      adminState.media = adminState.media.map((asset) =>
-        String(asset.asset_key) === String(assetKey) ? { ...asset, image_url: cleanUrl } : asset
-      );
-      saveJSON(STORAGE_KEYS.MEDIA, adminState.media);
-      render();
-
-      try {
-        const res = await postToBackend({
-          action: 'update_media_asset',
-          asset_key: assetKey,
-          image_url: cleanUrl,
-        });
-        if (res.localOnly) {
-          showBanner(`Saved image URL for "${assetKey}" locally.`, 'info');
-        } else {
-          showBanner(`Saved image URL for "${assetKey}".`, 'success');
-        }
-      } catch (err) {
-        console.error('Media URL sync error:', err);
-        showBanner(`Saved image URL for "${assetKey}" locally; backend sync failed.`, 'error');
-      }
-    }
-
-    // =========================================================================
-    // 5. TAB RENDERERS (ORDERS, CATALOG, COLOURS, MEDIA)
-    // =========================================================================
-    function escapeAttr(str) {
+    function escapeHtml(str) {
       return String(str ?? '')
         .replace(/&/g, '&amp;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;')
         .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;');
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
     }
 
-    function getStatusBadgeClass(status) {
+    function formatINR(num) {
+      const n = Number(num || 0);
+      const hasDecimals = Math.abs(n % 1) > 0.001;
+      return '₹' + n.toLocaleString('en-IN', {
+        minimumFractionDigits: hasDecimals ? 1 : 0,
+        maximumFractionDigits: 2,
+      });
+    }
+
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      document.querySelectorAll('.tab-panel').forEach((sec) => {
+        sec.classList.toggle('hidden', sec.id !== `tab-${tabName}`);
+      });
+
+      document.querySelectorAll('.nav-btn').forEach((btn) => {
+        const active = btn.dataset.nav === tabName;
+        btn.className = active
+          ? 'nav-btn py-2 px-3 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5 bg-pista-200 text-olive-900 whitespace-nowrap'
+          : 'nav-btn py-2 px-3 rounded-lg text-xs font-semibold transition flex items-center justify-center gap-1.5 text-pista-100 hover:bg-olive-700 whitespace-nowrap';
+      });
+
+      document.querySelectorAll('.mobile-nav-btn').forEach((btn) => {
+        const active = btn.dataset.nav === tabName;
+        btn.className = active
+          ? 'mobile-nav-btn min-w-0 flex flex-col items-center justify-center px-1 py-2 rounded-xl text-[11px] font-bold bg-pista-200 text-olive-900 whitespace-nowrap'
+          : 'mobile-nav-btn min-w-0 flex flex-col items-center justify-center px-1 py-2 rounded-xl text-[11px] font-semibold text-olive-700 whitespace-nowrap';
+      });
+    }
+
+    function bindNavigation() {
+      document.querySelectorAll('[data-nav]').forEach((btn) => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.nav));
+      });
+    }
+
+    function getStatusBadgeClasses(status) {
       switch (status) {
-        case 'Pending':
-          return 'bg-amber-100 text-amber-900 border-amber-300';
-        case 'Confirmed':
-          return 'bg-pista text-olive-dark border-pista-accent';
-        case 'Out for Delivery':
-          return 'bg-sky-100 text-sky-900 border-sky-300';
-        case 'Delivered':
-          return 'bg-emerald-100 text-emerald-900 border-emerald-300';
-        case 'Cancelled':
-          return 'bg-rose-100 text-rose-900 border-rose-300';
-        default:
-          return 'bg-pista-soft text-olive-dark border-pista-deep';
+        case 'Pending': return 'bg-amber-100 text-amber-900 border-amber-200';
+        case 'Confirmed': return 'bg-sky-100 text-sky-900 border-sky-200';
+        case 'Processing': return 'bg-pista-200 text-olive-900 border-pista-300';
+        case 'Dispatched': return 'bg-indigo-100 text-indigo-900 border-indigo-200';
+        case 'Delivered': return 'bg-emerald-100 text-emerald-900 border-emerald-200';
+        case 'Cancelled': return 'bg-rose-100 text-rose-900 border-rose-200';
+        default: return 'bg-pista-100 text-olive-800 border-pista-200';
       }
     }
 
-    function renderOrdersTab() {
-      const activeRevenue = adminState.orders
-        .filter((o) => (o.status || 'Pending') !== 'Cancelled')
+    function renderStatusPills() {
+      const container = document.getElementById('order-status-pills');
+      if (!container) return;
+      const filters = ['All', ...ORDER_STATUSES];
+      container.innerHTML = filters
+        .map((st) => {
+          const count = st === 'All' ? state.orders.length : state.orders.filter((o) => o.status === st).length;
+          const active = state.orderStatusFilter === st;
+          return `
+            <button type="button" onclick="setOrderStatusFilter('${st}')" class="px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap shrink-0 transition flex items-center gap-1.5 border ${
+              active ? 'bg-olive-800 text-white border-olive-900 shadow-2xs' : 'bg-pista-50 text-olive-800 border-pista-200 hover:bg-pista-100'
+            }">
+              <span>${escapeHtml(st)}</span>
+              <span class="px-1.5 py-0.5 rounded-full text-[10px] tabular-nums leading-none ${
+                active ? 'bg-olive-900 text-pista-200' : 'bg-white text-olive-700'
+              }">${count}</span>
+            </button>
+          `;
+        })
+        .join('');
+    }
+
+    function setOrderStatusFilter(status) {
+      state.orderStatusFilter = status;
+      renderOrders();
+    }
+
+    function renderOrdersKPIs() {
+      const total = state.orders.length;
+      const meatCount = state.orders.filter((o) => o.category === 'Meat').length;
+      const liveCount = state.orders.filter((o) => o.category === 'Livestock').length;
+      const active = state.orders.filter((o) => ['Pending', 'Confirmed', 'Processing'].includes(o.status)).length;
+      const fulfilled = state.orders.filter((o) => ['Dispatched', 'Delivered'].includes(o.status)).length;
+      const revenue = state.orders
+        .filter((o) => o.status !== 'Cancelled')
         .reduce((sum, o) => sum + Number(o.total_price || 0), 0);
 
-      const pendingCount = adminState.orders.filter(
-        (o) => (o.status || 'Pending') === 'Pending'
-      ).length;
-
-      const query = adminState.searchQuery.trim().toLowerCase();
-      const filteredOrders = adminState.orders.filter((o) => {
-        const status = o.status || 'Pending';
-        const statusOk = adminState.statusFilter === 'All' || status === adminState.statusFilter;
-        const searchOk =
-          !query ||
-          String(o.order_id || '').toLowerCase().includes(query) ||
-          String(o.customer_name || '').toLowerCase().includes(query) ||
-          String(o.phone || '').toLowerCase().includes(query) ||
-          String(o.address || '').toLowerCase().includes(query) ||
-          String(o.item_name || '').toLowerCase().includes(query) ||
-          String(o.sku_id || '').toLowerCase().includes(query);
-        return statusOk && searchOk;
-      });
-
-      const filterOptions = ['All', ...ORDER_STATUSES];
-      const filterChipsHtml = filterOptions
-        .map((st) => {
-          const active = adminState.statusFilter === st;
-          const count =
-            st === 'All'
-              ? adminState.orders.length
-              : adminState.orders.filter((o) => (o.status || 'Pending') === st).length;
-          return `
-            <button
-              type="button"
-              onclick="setStatusFilter('${st}')"
-              class="px-3 py-1.5 rounded-full text-xs font-bold transition shrink-0 flex items-center gap-1.5 ${
-                active
-                  ? 'bg-olive text-white shadow-sm'
-                  : 'bg-pista text-olive-dark hover:bg-pista-deep'
-              }"
-            >
-              <span>${st}</span>
-              <span class="text-[10px] px-1.5 py-0.2 rounded-full ${
-                active ? 'bg-white/20 text-white' : 'bg-white/75 text-olive-dark'
-              }">${count}</span>
-            </button>`;
-        })
-        .join('');
-
-      const orderCardsHtml = filteredOrders.length
-        ? filteredOrders
-            .slice()
-            .reverse()
-            .map((o) => {
-              const currentStatus = o.status || 'Pending';
-              const optionsHtml = ORDER_STATUSES.map(
-                (st) => `<option value="${st}" ${st === currentStatus ? 'selected' : ''}>${st}</option>`
-              ).join('');
-
-              const qtyDisplay =
-                Number(o.weight_kg || 0) > 0
-                  ? `${Number(o.weight_kg)} kg`
-                  : `${Number(o.quantity || 1)} unit(s)`;
-
-              return `
-                <article class="card-enter rounded-2xl border border-pista-deep bg-white p-3.5 shadow-sm space-y-2.5">
-                  <div class="flex items-start justify-between gap-2">
-                    <div class="min-w-0">
-                      <div class="flex items-center gap-2 flex-wrap">
-                        <span class="text-xs font-extrabold text-olive-dark">${escapeAttr(o.order_id)}</span>
-                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${getStatusBadgeClass(currentStatus)}">
-                          ${escapeAttr(currentStatus)}
-                        </span>
-                      </div>
-                      <div class="text-xs font-bold text-olive-dark/90 mt-1">
-                        ${escapeAttr(o.customer_name)} <span class="font-medium text-olive-dark/70">• ${escapeAttr(o.phone)}</span>
-                      </div>
-                    </div>
-
-                    <div class="text-right shrink-0">
-                      <div class="text-sm font-extrabold text-olive">₹${Number(o.total_price || 0).toLocaleString('en-IN')}</div>
-                      <div class="text-[11px] font-semibold text-olive-dark/65">${escapeAttr(o.sku_id)}</div>
-                    </div>
-                  </div>
-
-                  <div class="rounded-xl bg-pista-soft border border-pista-deep/70 p-2.5 text-xs text-olive-dark/90 space-y-1">
-                    <div>
-                      <span class="font-bold">Selection:</span> ${escapeAttr(o.item_name)}
-                      <span class="text-olive-dark/75">(${escapeAttr(o.animal)}${o.breed && o.breed !== 'None' ? ' • ' + escapeAttr(o.breed) : ''} • ${escapeAttr(o.gender)})</span>
-                    </div>
-                    <div class="flex flex-wrap gap-x-3 gap-y-0.5">
-                      <span><span class="font-bold">Colour:</span> ${escapeAttr(o.colour || 'Any colour')}${Number(o.colour_extra_per_kg || 0) > 0 ? ` (+₹${Number(o.colour_extra_per_kg)}/kg)` : ''}</span>
-                      <span><span class="font-bold">Measure:</span> ${qtyDisplay}</span>
-                    </div>
-                    ${o.address ? `<div><span class="font-bold">Delivery:</span> ${escapeAttr(o.address)}</div>` : ''}
-                  </div>
-
-                  <div class="flex items-center justify-between gap-2 pt-0.5">
-                    <span class="text-[11px] text-olive-dark/65 font-medium truncate">${escapeAttr(o.created_at || '')}</span>
-                    <label class="flex items-center gap-1.5 text-[11px] font-bold text-olive-dark/80 shrink-0">
-                      <span>Status:</span>
-                      <select
-                        aria-label="Order status for ${escapeAttr(o.order_id)}"
-                        onchange="updateOrderStatus('${escapeAttr(o.order_id)}', this.value)"
-                        class="px-2.5 py-1.5 rounded-xl border border-pista-deep bg-pista-soft text-xs font-bold text-olive-dark focus:outline-none focus:border-olive"
-                      >
-                        ${optionsHtml}
-                      </select>
-                    </label>
-                  </div>
-                </article>`;
-            })
-            .join('')
-        : `
-          <div class="rounded-2xl border border-dashed border-pista-accent bg-pista-soft/50 p-6 text-center text-xs font-semibold text-olive-dark/75">
-            No orders match "${escapeAttr(adminState.searchQuery || adminState.statusFilter)}".
-          </div>`;
-
-      return `
-        <section class="grid grid-cols-2 gap-2.5">
-          <div class="rounded-2xl bg-pista-soft border border-pista-deep p-3.5">
-            <div class="text-[11px] font-bold uppercase tracking-wide text-olive-dark/70">Active Revenue</div>
-            <div class="text-xl font-extrabold text-olive-dark mt-1">₹${activeRevenue.toLocaleString('en-IN')}</div>
-            <div class="text-[11px] text-olive-dark/65 mt-0.5">Excludes cancelled orders</div>
-          </div>
-          <div class="rounded-2xl bg-pista-soft border border-pista-deep p-3.5">
-            <div class="text-[11px] font-bold uppercase tracking-wide text-olive-dark/70">Pending Orders</div>
-            <div class="text-xl font-extrabold text-olive-dark mt-1">${pendingCount}</div>
-            <div class="text-[11px] text-olive-dark/65 mt-0.5">Awaiting confirmation</div>
-          </div>
-        </section>
-
-        <div>
-          <input
-            type="search"
-            value="${escapeAttr(adminState.searchQuery)}"
-            oninput="adminState.searchQuery = this.value; render();"
-            placeholder="Search order ID, customer, phone, area, or item..."
-            class="w-full px-3.5 py-2.5 rounded-xl border border-pista-deep bg-pista-soft/50 text-xs font-medium text-olive-dark placeholder:text-olive-dark/50 focus:outline-none focus:border-olive focus:bg-white transition"
-          />
-        </div>
-
-        <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
-          ${filterChipsHtml}
-        </div>
-
-        <section class="space-y-2.5">
-          ${orderCardsHtml}
-        </section>
-      `;
+      document.getElementById('kpi-total-orders').textContent = total;
+      document.getElementById('kpi-orders-breakdown').textContent = `${meatCount} Meat · ${liveCount} Livestock`;
+      document.getElementById('kpi-pending-orders').textContent = active;
+      document.getElementById('kpi-completed-orders').textContent = fulfilled;
+      document.getElementById('kpi-gross-revenue').textContent = formatINR(revenue);
     }
 
-    function renderCatalogTab() {
-      const uniqueItems = ['All', ...Array.from(new Set(adminState.catalog.map((r) => r.item_name).filter(Boolean)))];
-      const itemSelectOptions = uniqueItems
-        .map((name) => `<option value="${escapeAttr(name)}" ${adminState.itemFilter === name ? 'selected' : ''}>${escapeAttr(name)}</option>`)
-        .join('');
-
-      const q = adminState.searchQuery.trim().toLowerCase();
-      const filteredRows = adminState.catalog.filter((row) => {
-        const itemMatch = adminState.itemFilter === 'All' || row.item_name === adminState.itemFilter;
-        const searchMatch =
-          !q ||
-          String(row.sku_id || '').toLowerCase().includes(q) ||
-          String(row.item_name || '').toLowerCase().includes(q) ||
-          String(row.animal || '').toLowerCase().includes(q) ||
-          String(row.tail_type || '').toLowerCase().includes(q) ||
-          String(row.breed || '').toLowerCase().includes(q) ||
-          String(row.gender || '').toLowerCase().includes(q) ||
-          String(row.unit || '').toLowerCase().includes(q);
-        return itemMatch && searchMatch;
+    function getFilteredOrders() {
+      const q = (document.getElementById('order-search')?.value || '').trim().toLowerCase();
+      const cat = document.getElementById('order-category-filter')?.value || 'All';
+      return state.orders.filter((o) => {
+        if (state.orderStatusFilter !== 'All' && o.status !== state.orderStatusFilter) return false;
+        if (cat !== 'All' && o.category !== cat) return false;
+        if (!q) return true;
+        return [o.order_id, o.customer_name, o.phone, o.address, o.sku_id, o.item_name, o.animal, o.breed]
+          .join(' ')
+          .toLowerCase()
+          .includes(q);
       });
+    }
 
-      const bulkBarHtml =
-        adminState.itemFilter !== 'All'
-          ? `
-            <div class="rounded-2xl bg-pista-soft border border-pista-deep p-3 flex items-center justify-between gap-2">
-              <div class="text-xs font-bold text-olive-dark">
-                Bulk set "${escapeAttr(adminState.itemFilter)}" (${filteredRows.length} SKUs):
-              </div>
-              <div class="flex items-center gap-1.5 shrink-0">
-                <span class="text-xs font-bold text-olive-dark">₹</span>
-                <input
-                  id="bulkItemPriceInput"
-                  type="number"
-                  min="0"
-                  placeholder="Price"
-                  class="w-20 px-2 py-1.5 rounded-xl border border-pista-deep bg-white text-xs font-bold text-right"
-                />
-                <button
-                  type="button"
-                  onclick="applyBulkItemPrice()"
-                  class="px-3 py-1.5 rounded-xl bg-olive hover:bg-olive-dark active:scale-95 text-white text-xs font-bold transition"
-                >
-                  Apply
-                </button>
-              </div>
-            </div>`
-          : '';
+    function renderOrders() {
+      renderStatusPills();
+      renderOrdersKPIs();
+      const filtered = getFilteredOrders();
+      const mobileList = document.getElementById('orders-mobile-list');
+      const tableBody = document.getElementById('orders-table-body');
 
-      const rowsHtml = filteredRows.length
-        ? filteredRows
-            .map((row) => {
-              const profileTag = [
-                row.animal,
-                row.tail_type && row.tail_type !== 'None' ? row.tail_type : null,
-                row.breed && row.breed !== 'None' ? row.breed : null,
-                row.gender,
-              ]
-                .filter(Boolean)
-                .join(' • ');
+      if (filtered.length === 0) {
+        const emptyHtml = `<div class="bg-white rounded-2xl p-8 text-center border border-pista-200 text-olive-700"><p class="font-bold text-sm text-olive-900">No matching orders</p></div>`;
+        if (mobileList) mobileList.innerHTML = emptyHtml;
+        if (tableBody) tableBody.innerHTML = `<tr><td colspan="9" class="py-10 text-center text-olive-700 font-medium">No matching orders.</td></tr>`;
+        return;
+      }
 
-              return `
-                <div class="card-enter rounded-2xl border border-pista-deep bg-white p-3 flex items-center justify-between gap-2.5 shadow-sm">
+      if (mobileList) {
+        mobileList.innerHTML = filtered
+          .map((o) => {
+            const opts = ORDER_STATUSES.map((st) => `<option value="${st}" ${o.status === st ? 'selected' : ''}>${st}</option>`).join('');
+            return `
+              <div class="bg-white rounded-2xl p-3.5 border border-pista-200 shadow-2xs space-y-2.5 min-w-0">
+                <div class="flex items-start justify-between gap-2 min-w-0">
                   <div class="min-w-0">
-                    <div class="text-xs font-extrabold text-olive-dark truncate">
-                      ${escapeAttr(row.item_name)}
-                      <span class="text-[11px] font-semibold text-olive-muted">(${escapeAttr(row.unit)})</span>
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                      <span class="font-mono font-bold text-xs text-olive-900 tabular-nums">${escapeHtml(o.order_id)}</span>
+                      <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-pista-100 text-olive-800">${escapeHtml(o.category)}</span>
                     </div>
-                    <div class="text-[11px] font-medium text-olive-dark/70 truncate mt-0.5">
-                      <span class="font-bold text-olive">${escapeAttr(row.sku_id)}</span> • ${escapeAttr(profileTag)}
-                    </div>
+                    <p class="text-sm font-bold text-olive-900 mt-0.5 truncate">${escapeHtml(o.customer_name)} <span class="font-normal text-xs text-olive-600">(${escapeHtml(o.phone)})</span></p>
+                    <p class="text-[11px] text-olive-700 truncate">${escapeHtml(o.address)}</p>
                   </div>
-
-                  <div class="flex items-center gap-1.5 shrink-0">
-                    <span class="text-xs font-bold text-olive-dark">₹</span>
-                    <input
-                      id="sku-price-${escapeAttr(row.sku_id)}"
-                      type="number"
-                      min="0"
-                      step="5"
-                      value="${Number(row.price || 0)}"
-                      aria-label="Price for ${escapeAttr(row.sku_id)}"
-                      class="w-20 px-2 py-1.5 rounded-xl border border-pista-deep bg-pista-soft/50 text-xs font-bold text-olive-dark text-right focus:outline-none focus:border-olive focus:bg-white"
-                    />
-                    <button
-                      type="button"
-                      onclick="saveSkuPrice('${escapeAttr(row.sku_id)}')"
-                      class="px-3 py-1.5 rounded-xl bg-olive hover:bg-olive-dark active:scale-95 text-white text-xs font-bold transition"
-                    >
-                      Save
-                    </button>
-                  </div>
-                </div>`;
-            })
-            .join('')
-        : `
-          <div class="rounded-2xl border border-dashed border-pista-accent bg-pista-soft/50 p-6 text-center text-xs font-semibold text-olive-dark/75">
-            No catalog SKUs match your filter.
-          </div>`;
-
-      return `
-        <div class="flex gap-2">
-          <input
-            type="search"
-            value="${escapeAttr(adminState.searchQuery)}"
-            oninput="adminState.searchQuery = this.value; render();"
-            placeholder="Search SKU ID, cut name, breed, gender, or unit..."
-            class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl border border-pista-deep bg-pista-soft/50 text-xs font-medium text-olive-dark placeholder:text-olive-dark/50 focus:outline-none focus:border-olive focus:bg-white transition"
-          />
-          <select
-            aria-label="Filter by item"
-            onchange="adminState.itemFilter = this.value; render();"
-            class="px-2.5 py-2.5 rounded-xl border border-pista-deep bg-pista-soft text-xs font-bold text-olive-dark focus:outline-none focus:border-olive"
-          >
-            ${itemSelectOptions}
-          </select>
-        </div>
-
-        ${bulkBarHtml}
-
-        <section class="space-y-2">
-          ${rowsHtml}
-        </section>
-      `;
-    }
-
-    function renderColoursTab() {
-      const colourCards = adminState.colours
-        .map((col) => {
-          const swatchMap = {
-            'COL-ANY': 'bg-gradient-to-tr from-pista-deep via-amber-100 to-stone-300',
-            'COL-WHT': 'bg-stone-50 border-stone-300',
-            'COL-BLK': 'bg-stone-900 border-stone-950',
-            'COL-BRN': 'bg-amber-800 border-amber-950',
-          };
-          const swatchClass = swatchMap[col.colour_id] || 'bg-pista';
-
-          return `
-            <div class="card-enter rounded-2xl border border-pista-deep bg-white p-3.5 flex items-center justify-between gap-3 shadow-sm">
-              <div class="flex items-center gap-3 min-w-0">
-                <span class="w-8 h-8 rounded-xl border border-olive/25 shadow-inner shrink-0 ${swatchClass}"></span>
-                <div class="min-w-0">
-                  <div class="text-xs font-extrabold text-olive-dark truncate">${escapeAttr(col.colour_name)}</div>
-                  <div class="text-[11px] font-semibold text-olive-dark/65">${escapeAttr(col.colour_id)} • extra_price_per_kg</div>
-                </div>
-              </div>
-
-              <div class="flex items-center gap-1.5 shrink-0">
-                <span class="text-xs font-bold text-olive-dark">+₹</span>
-                <input
-                  id="colour-extra-${escapeAttr(col.colour_id)}"
-                  type="number"
-                  min="0"
-                  step="1"
-                  value="${Number(col.extra_price_per_kg || 0)}"
-                  aria-label="Extra price per kg for ${escapeAttr(col.colour_name)}"
-                  class="w-20 px-2 py-1.5 rounded-xl border border-pista-deep bg-pista-soft/50 text-xs font-bold text-olive-dark text-right focus:outline-none focus:border-olive focus:bg-white"
-                />
-                <span class="text-[11px] font-semibold text-olive-dark/70">/kg</span>
-                <button
-                  type="button"
-                  onclick="saveColourExtra('${escapeAttr(col.colour_id)}')"
-                  class="px-3 py-1.5 rounded-xl bg-olive hover:bg-olive-dark active:scale-95 text-white text-xs font-bold transition ml-1"
-                >
-                  Save
-                </button>
-              </div>
-            </div>`;
-        })
-        .join('');
-
-      return `
-        <section class="space-y-2.5">
-          ${colourCards}
-        </section>
-      `;
-    }
-
-    function createBrokenImageFallback() {
-      const div = document.createElement('div');
-      div.className = 'w-14 h-14 rounded-xl bg-rose-50 border border-rose-200 flex items-center justify-center text-[10px] font-bold text-rose-800 text-center px-1 shrink-0';
-      div.textContent = 'Invalid';
-      return div;
-    }
-
-    function renderMediaTab() {
-      const mediaCards = adminState.media
-        .map((asset) => {
-          const cleanUrl = String(asset.image_url || '').trim();
-          const previewHtml = cleanUrl
-            ? `<img src="${escapeAttr(cleanUrl)}" alt="${escapeAttr(asset.label)}" class="w-14 h-14 rounded-xl object-cover border border-pista-deep bg-pista-soft shrink-0" onerror="this.replaceWith(createBrokenImageFallback())" />`
-            : `<div class="w-14 h-14 rounded-xl bg-pista-soft border border-pista-deep flex items-center justify-center text-[10px] font-bold text-olive-dark/60 text-center px-1 shrink-0">No Image</div>`;
-
-          return `
-            <article class="card-enter rounded-2xl border border-pista-deep bg-white p-3.5 shadow-sm space-y-2.5">
-              <div class="flex items-center gap-3">
-                ${previewHtml}
-                <div class="min-w-0 flex-1">
-                  <div class="text-xs font-extrabold text-olive-dark truncate">${escapeAttr(asset.label)}</div>
-                  <div class="text-[11px] font-mono text-olive-dark/65 truncate">${escapeAttr(asset.asset_key)}</div>
-                  <div class="text-[10px] font-bold mt-1 ${cleanUrl ? 'text-olive' : 'text-olive-dark/50'}">
-                    ${cleanUrl ? 'image_url set' : 'image_url empty'}
+                  <div class="text-right shrink-0">
+                    <p class="text-base font-extrabold text-olive-900 tabular-nums">${formatINR(o.total_price)}</p>
+                    <p class="text-[10px] text-olive-600 tabular-nums">${escapeHtml(o.created_at)}</p>
                   </div>
                 </div>
+                <div class="p-2.5 rounded-xl bg-pista-50 border border-pista-200/80 text-xs flex flex-wrap items-center justify-between gap-2">
+                  <div class="min-w-0">
+                    <span class="font-mono font-semibold text-olive-800">${escapeHtml(o.sku_id)}</span> ·
+                    <span class="font-bold text-olive-900">${escapeHtml(o.item_name)}</span>
+                  </div>
+                  <div class="font-semibold text-olive-900 tabular-nums whitespace-nowrap">${Number(o.weight_kg)} kg × ${Number(o.quantity)} qty</div>
+                </div>
+                <div class="flex items-center justify-between gap-2 pt-0.5">
+                  <select onchange="updateOrderStatus('${o.order_id}', this.value)" class="px-2.5 py-1.5 rounded-xl text-xs font-bold border min-w-0 max-w-[65%] ${getStatusBadgeClasses(o.status)}">${opts}</select>
+                  <button type="button" onclick="openOrderDetail('${o.order_id}')" class="px-3 py-1.5 rounded-xl bg-pista-100 hover:bg-pista-200 text-olive-900 text-xs font-bold shrink-0">Details</button>
+                </div>
               </div>
+            `;
+          })
+          .join('');
+      }
 
-              <div class="flex items-center gap-2">
-                <input
-                  id="media-url-${escapeAttr(asset.asset_key)}"
-                  type="url"
-                  value="${escapeAttr(cleanUrl)}"
-                  placeholder="https://example.com/${escapeAttr(asset.asset_key)}.jpg"
-                  aria-label="Image URL for ${escapeAttr(asset.label)}"
-                  class="flex-1 min-w-0 px-3 py-2 rounded-xl border border-pista-deep bg-pista-soft/50 text-xs font-medium text-olive-dark placeholder:text-olive-dark/45 focus:outline-none focus:border-olive focus:bg-white"
-                />
-                <button
-                  type="button"
-                  onclick="saveMediaAsset('${escapeAttr(asset.asset_key)}')"
-                  class="px-3.5 py-2 rounded-xl bg-olive hover:bg-olive-dark active:scale-95 text-white text-xs font-bold transition shrink-0"
-                >
-                  Save
-                </button>
-              </div>
-            </article>`;
-        })
-        .join('');
-
-      return `
-        <section class="space-y-2.5">
-          ${mediaCards}
-        </section>
-      `;
-    }
-
-    function render() {
-      const main = document.getElementById('adminMain');
-      if (!main) return;
-
-      if (adminState.activeTab === 'orders') {
-        main.innerHTML = renderOrdersTab();
-      } else if (adminState.activeTab === 'catalog') {
-        main.innerHTML = renderCatalogTab();
-      } else if (adminState.activeTab === 'colours') {
-        main.innerHTML = renderColoursTab();
-      } else if (adminState.activeTab === 'media') {
-        main.innerHTML = renderMediaTab();
+      if (tableBody) {
+        tableBody.innerHTML = filtered
+          .map((o) => {
+            const opts = ORDER_STATUSES.map((st) => `<option value="${st}" ${o.status === st ? 'selected' : ''}>${st}</option>`).join('');
+            const variantLabel = [o.animal, o.tail_type !== 'None' ? o.tail_type : '', o.breed !== 'None' ? o.breed : '', o.gender]
+              .filter(Boolean)
+              .join(' · ');
+            return `
+              <tr class="hover:bg-pista-50/70 transition">
+                <td class="py-3 px-3.5 align-top">
+                  <div class="font-mono font-bold text-olive-900 tabular-nums">${escapeHtml(o.order_id)}</div>
+                  <div class="text-[11px] text-olive-600 tabular-nums">${escapeHtml(o.created_at)}</div>
+                </td>
+                <td class="py-3 px-3.5 align-top max-w-[190px]">
+                  <div class="font-bold text-olive-900">${escapeHtml(o.customer_name)}</div>
+                  <div class="text-[11px] text-olive-700 tabular-nums">${escapeHtml(o.phone)}</div>
+                  <div class="text-[11px] text-olive-600 truncate">${escapeHtml(o.address)}</div>
+                </td>
+                <td class="py-3 px-3.5 align-top">
+                  <div class="font-mono font-semibold text-olive-800">${escapeHtml(o.sku_id)}</div>
+                  <div class="text-[11px] text-olive-700">${escapeHtml(variantLabel)}</div>
+                </td>
+                <td class="py-3 px-3.5 align-top">
+                  <div class="font-bold text-olive-900">${escapeHtml(o.item_name)}</div>
+                  <div class="text-[11px] text-olive-600">${escapeHtml(o.category)} · ${escapeHtml(o.colour)}</div>
+                </td>
+                <td class="py-3 px-3.5 align-top text-right tabular-nums">
+                  <div class="font-semibold text-olive-900">${Number(o.weight_kg)} kg</div>
+                  <div class="text-[11px] text-olive-600">Qty: ${Number(o.quantity)}</div>
+                </td>
+                <td class="py-3 px-3.5 align-top text-right tabular-nums">
+                  <div class="font-semibold text-olive-900">${formatINR(o.base_unit_price)}</div>
+                  <div class="text-[11px] text-olive-600">+${formatINR(o.colour_extra_per_kg)}/kg</div>
+                </td>
+                <td class="py-3 px-3.5 align-top text-right font-extrabold text-olive-900 tabular-nums">${formatINR(o.total_price)}</td>
+                <td class="py-3 px-3.5 align-top">
+                  <select onchange="updateOrderStatus('${o.order_id}', this.value)" class="px-2.5 py-1 rounded-xl text-[11px] font-bold border ${getStatusBadgeClasses(o.status)}">${opts}</select>
+                </td>
+                <td class="py-3 px-3.5 align-top text-right whitespace-nowrap">
+                  <button type="button" onclick="openOrderDetail('${o.order_id}')" class="px-2.5 py-1 rounded-lg bg-pista-100 hover:bg-pista-200 text-olive-900 font-bold">View</button>
+                </td>
+              </tr>
+            `;
+          })
+          .join('');
       }
     }
 
-    // Initialize Admin Console on DOM load
+    function updateOrderStatus(orderId, newStatus) {
+      const idx = state.orders.findIndex((o) => o.order_id === orderId);
+      if (idx === -1) return;
+      state.orders[idx].status = newStatus;
+      persistAll();
+      renderOrders();
+      pushBackendUpdate('update_order_status', { order_id: orderId, status: newStatus });
+      showToast(`${orderId} → ${newStatus}`, 'success');
+    }
+
+    function openOrderDetail(orderId) {
+      const o = state.orders.find((item) => item.order_id === orderId);
+      if (!o) return;
+      document.getElementById('detail-order-id').textContent = o.order_id;
+      document.getElementById('detail-created-at').textContent = `${o.created_at} · Status: ${o.status}`;
+      const rows = [
+        ['Customer Name', o.customer_name], ['Phone', o.phone], ['Address', o.address],
+        ['SKU ID', o.sku_id], ['Animal / Gender', `${o.animal} (${o.gender})`],
+        ['Tail / Breed', `${o.tail_type} / ${o.breed}`], ['Category / Sub', `${o.category} / ${o.sub_category}`],
+        ['Item Name', o.item_name], ['Colour', o.colour], ['Weight (kg)', `${o.weight_kg} kg`],
+        ['Quantity', o.quantity], ['Base Unit Price', formatINR(o.base_unit_price)],
+        ['Colour Extra / kg', formatINR(o.colour_extra_per_kg)], ['Total Price', formatINR(o.total_price)],
+      ];
+      document.getElementById('order-detail-body').innerHTML = `
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          ${rows.map(([k, v]) => `
+            <div class="p-2.5 rounded-xl bg-pista-50 border border-pista-200/80 min-w-0">
+              <span class="block text-[10px] font-bold uppercase tracking-wider text-olive-600">${escapeHtml(k)}</span>
+              <span class="font-bold text-olive-900 break-words">${escapeHtml(v)}</span>
+            </div>
+          `).join('')}
+        </div>
+        <div class="pt-2 flex justify-end">
+          <button type="button" onclick="closeOrderDetailModal()" class="px-4 py-2 rounded-xl bg-olive-800 text-white text-xs font-bold">Close</button>
+        </div>
+      `;
+      document.getElementById('order-detail-modal').classList.remove('hidden');
+    }
+
+    function closeOrderDetailModal() {
+      document.getElementById('order-detail-modal').classList.add('hidden');
+    }
+
+    function getFilteredCatalog() {
+      const q = (document.getElementById('cat-search')?.value || '').trim().toLowerCase();
+      const animal = document.getElementById('cat-animal')?.value || 'All';
+      const tail = document.getElementById('cat-tail')?.value || 'All';
+      const breed = document.getElementById('cat-breed')?.value || 'All';
+      const gender = document.getElementById('cat-gender')?.value || 'All';
+      const category = document.getElementById('cat-category')?.value || 'All';
+
+      return state.catalog.filter((s) => {
+        if (animal !== 'All' && s.animal !== animal) return false;
+        if (tail !== 'All' && s.tail_type !== tail) return false;
+        if (breed !== 'All' && s.breed !== breed) return false;
+        if (gender !== 'All' && s.gender !== gender) return false;
+        if (category !== 'All' && s.category !== category) return false;
+        if (!q) return true;
+        return [s.sku_id, s.animal, s.tail_type, s.breed, s.gender, s.category, s.sub_category, s.item_name]
+          .join(' ')
+          .toLowerCase()
+          .includes(q);
+      });
+    }
+
+    function resetCatalogFilters() {
+      document.getElementById('cat-search').value = '';
+      document.getElementById('cat-animal').value = 'All';
+      document.getElementById('cat-tail').value = 'All';
+      document.getElementById('cat-breed').value = 'All';
+      document.getElementById('cat-gender').value = 'All';
+      document.getElementById('cat-category').value = 'All';
+      renderCatalog();
+    }
+
+    function renderCatalog() {
+      const list = getFilteredCatalog();
+      const countLbl = document.getElementById('catalog-count-label');
+      if (countLbl) countLbl.textContent = `Showing ${list.length} of ${state.catalog.length} SKUs`;
+
+      const mobileGrid = document.getElementById('catalog-mobile-grid');
+      const tableBody = document.getElementById('catalog-table-body');
+
+      if (mobileGrid) {
+        mobileGrid.innerHTML = list
+          .map((s) => {
+            const bits = [s.tail_type !== 'None' ? s.tail_type : null, s.breed !== 'None' ? s.breed : null, s.gender]
+              .filter(Boolean)
+              .join(' · ');
+            return `
+              <div class="bg-white rounded-2xl p-3.5 border border-pista-200 shadow-2xs flex items-center justify-between gap-3 min-w-0">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="font-mono font-bold text-xs text-olive-800">${escapeHtml(s.sku_id)}</span>
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                      s.category === 'Livestock' ? 'bg-amber-100 text-amber-900' : 'bg-pista-100 text-olive-800'
+                    }">${escapeHtml(s.category)}</span>
+                  </div>
+                  <p class="font-bold text-sm text-olive-900 truncate mt-0.5">${escapeHtml(s.item_name)}</p>
+                  <p class="text-[11px] text-olive-700 truncate">${escapeHtml(s.animal)} (${escapeHtml(bits)}) · ${escapeHtml(s.unit)}</p>
+                </div>
+                <div class="text-right shrink-0">
+                  <p class="text-base font-extrabold text-olive-900 tabular-nums">${formatINR(s.price)}</p>
+                  <button type="button" onclick="openSkuModal('${escapeHtml(s.sku_id)}')" class="mt-1 px-2.5 py-1 rounded-lg bg-pista-100 hover:bg-pista-200 text-olive-900 text-[11px] font-bold">Edit</button>
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+      }
+
+      if (tableBody) {
+        tableBody.innerHTML = list
+          .map((s) => {
+            const tb = [s.tail_type !== 'None' ? s.tail_type : '—', s.breed !== 'None' ? s.breed : '—'].join(' / ');
+            return `
+              <tr class="hover:bg-pista-50/70 transition">
+                <td class="py-2.5 px-3.5 font-mono font-bold text-olive-900 whitespace-nowrap">${escapeHtml(s.sku_id)}</td>
+                <td class="py-2.5 px-3.5 font-semibold text-olive-900">${escapeHtml(s.animal)}</td>
+                <td class="py-2.5 px-3.5 text-olive-700">${escapeHtml(tb)}</td>
+                <td class="py-2.5 px-3.5 text-olive-800">${escapeHtml(s.gender)}</td>
+                <td class="py-2.5 px-3.5">
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                    s.category === 'Livestock' ? 'bg-amber-100 text-amber-900' : 'bg-pista-100 text-olive-800'
+                  }">${escapeHtml(s.category)}</span>
+                  <span class="text-[11px] text-olive-600 ml-1">${escapeHtml(s.sub_category)}</span>
+                </td>
+                <td class="py-2.5 px-3.5 font-bold text-olive-900">${escapeHtml(s.item_name)}</td>
+                <td class="py-2.5 px-3.5 font-mono text-[11px] text-olive-700">${escapeHtml(s.unit)}</td>
+                <td class="py-2.5 px-3.5 text-right font-extrabold text-olive-900 tabular-nums">${formatINR(s.price)}</td>
+                <td class="py-2.5 px-3.5 text-right">
+                  <button type="button" onclick="openSkuModal('${escapeHtml(s.sku_id)}')" class="px-2.5 py-1 rounded-lg bg-pista-100 hover:bg-pista-200 text-olive-900 font-bold text-[11px]">Edit</button>
+                </td>
+              </tr>
+            `;
+          })
+          .join('');
+      }
+    }
+
+    function openSkuModal(skuId) {
+      const modal = document.getElementById('sku-modal');
+      const title = document.getElementById('sku-modal-title');
+      const modeInput = document.getElementById('sku-edit-mode');
+      const idInput = document.getElementById('sku-id-input');
+
+      if (skuId) {
+        const s = state.catalog.find((item) => item.sku_id === skuId);
+        if (!s) return;
+        title.textContent = `Edit SKU · ${s.sku_id}`;
+        modeInput.value = 'edit';
+        idInput.value = s.sku_id;
+        idInput.readOnly = true;
+        document.getElementById('sku-price-input').value = s.price;
+        document.getElementById('sku-animal-input').value = s.animal;
+        document.getElementById('sku-gender-input').value = s.gender;
+        document.getElementById('sku-tail-input').value = s.tail_type;
+        document.getElementById('sku-breed-input').value = s.breed;
+        document.getElementById('sku-category-input').value = s.category;
+        document.getElementById('sku-subcat-input').value = s.sub_category;
+        document.getElementById('sku-item-input').value = s.item_name;
+        document.getElementById('sku-unit-input').value = s.unit;
+      } else {
+        title.textContent = 'Add Catalog SKU';
+        modeInput.value = 'create';
+        idInput.value = '';
+        idInput.readOnly = false;
+        document.getElementById('sku-price-input').value = '800';
+        document.getElementById('sku-animal-input').value = 'Goat';
+        document.getElementById('sku-gender-input').value = 'Male';
+        document.getElementById('sku-tail-input').value = 'None';
+        document.getElementById('sku-breed-input').value = 'None';
+        document.getElementById('sku-category-input').value = 'Meat';
+        document.getElementById('sku-subcat-input').value = 'Mutton';
+        document.getElementById('sku-item-input').value = 'Biryani cut';
+        document.getElementById('sku-unit-input').value = 'per_kg';
+      }
+      modal.classList.remove('hidden');
+    }
+
+    function closeSkuModal() {
+      document.getElementById('sku-modal').classList.add('hidden');
+    }
+
+    function handleSaveSku(e) {
+      e.preventDefault();
+      const mode = document.getElementById('sku-edit-mode').value;
+      const skuId = document.getElementById('sku-id-input').value.trim().toUpperCase();
+      const record = {
+        sku_id: skuId,
+        animal: document.getElementById('sku-animal-input').value,
+        tail_type: document.getElementById('sku-tail-input').value,
+        breed: document.getElementById('sku-breed-input').value,
+        gender: document.getElementById('sku-gender-input').value,
+        category: document.getElementById('sku-category-input').value,
+        sub_category: document.getElementById('sku-subcat-input').value.trim(),
+        item_name: document.getElementById('sku-item-input').value.trim(),
+        unit: document.getElementById('sku-unit-input').value,
+        price: Math.max(0, Number(document.getElementById('sku-price-input').value || 0)),
+      };
+
+      if (mode === 'create') {
+        if (state.catalog.some((s) => s.sku_id === skuId)) {
+          showToast(`SKU ${skuId} already exists.`, 'error');
+          return;
+        }
+        state.catalog.unshift(record);
+      } else {
+        const idx = state.catalog.findIndex((s) => s.sku_id === skuId);
+        if (idx !== -1) state.catalog[idx] = record;
+      }
+
+      persistAll();
+      renderCatalog();
+      closeSkuModal();
+      pushBackendUpdate('sync_catalog', { catalog: state.catalog });
+      showToast(`Auto-saved ${skuId}`, 'success');
+    }
+
+    function openBulkPriceModal() {
+      const filtered = getFilteredCatalog();
+      document.getElementById('bulk-target-desc').textContent = `Adjust ${filtered.length} currently filtered SKU(s).`;
+      document.getElementById('bulk-value').value = '';
+      document.getElementById('bulk-price-modal').classList.remove('hidden');
+    }
+
+    function closeBulkPriceModal() {
+      document.getElementById('bulk-price-modal').classList.add('hidden');
+    }
+
+    function applyBulkPriceAdjustment(e) {
+      e.preventDefault();
+      const mode = document.getElementById('bulk-mode').value;
+      const val = Number(document.getElementById('bulk-value').value || 0);
+      if (isNaN(val) || val === 0) {
+        showToast('Enter a non-zero value.', 'error');
+        return;
+      }
+      const targetIds = new Set(getFilteredCatalog().map((s) => s.sku_id));
+      let count = 0;
+      state.catalog = state.catalog.map((s) => {
+        if (!targetIds.has(s.sku_id)) return s;
+        count++;
+        const nextPrice =
+          mode === 'flat'
+            ? Math.max(0, Math.round(Number(s.price) + val))
+            : Math.max(0, Math.round(Number(s.price) * (1 + val / 100)));
+        return { ...s, price: nextPrice };
+      });
+      persistAll();
+      renderCatalog();
+      closeBulkPriceModal();
+      pushBackendUpdate('sync_catalog', { catalog: state.catalog });
+      showToast(`Adjusted ${count} SKU prices.`, 'success');
+    }
+
+    function getColourSwatchStyle(code) {
+      if (code === 'COL-WHT') return 'bg-stone-100 border-stone-300 text-stone-800';
+      if (code === 'COL-BLK') return 'bg-neutral-900 border-neutral-950 text-white';
+      if (code === 'COL-BRN') return 'bg-amber-800 border-amber-900 text-amber-50';
+      return 'bg-pista-200 border-pista-400 text-olive-900';
+    }
+
+    function renderColours() {
+      const grid = document.getElementById('colours-grid');
+      if (!grid) return;
+      grid.innerHTML = state.colours
+        .map((c) => {
+          const code = c.colour_id;
+          const isActive = c.active !== false;
+          return `
+            <div class="bg-white rounded-2xl p-4 border border-pista-200 shadow-2xs flex flex-col justify-between gap-4 min-w-0 ${isActive ? '' : 'opacity-60'}">
+              <div class="flex items-start justify-between gap-2 min-w-0">
+                <div class="flex items-center gap-3 min-w-0">
+                  <span class="w-10 h-10 rounded-xl border flex items-center justify-center font-bold text-xs shrink-0 ${getColourSwatchStyle(code)}">
+                    ${escapeHtml(code.replace('COL-', ''))}
+                  </span>
+                  <div class="min-w-0">
+                    <span class="font-mono text-[11px] font-bold text-olive-600 block truncate">${escapeHtml(code)}</span>
+                    <h3 class="text-sm font-bold text-olive-900 truncate">${escapeHtml(c.colour_name)}</h3>
+                  </div>
+                </div>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold shrink-0 ${
+                  isActive ? 'bg-pista-100 text-olive-800' : 'bg-stone-200 text-stone-600'
+                }">${isActive ? 'Active' : 'Paused'}</span>
+              </div>
+              <div class="p-3 rounded-xl bg-pista-50 border border-pista-200/80 flex items-center justify-between gap-2">
+                <span class="text-xs text-olive-700 font-medium">Extra / kg</span>
+                <span class="text-base font-extrabold text-olive-900 tabular-nums">+${formatINR(c.extra_price_per_kg)}</span>
+              </div>
+              <div class="flex items-center justify-between gap-2 pt-0.5">
+                <button type="button" onclick="toggleColourActive('${escapeHtml(code)}')" class="px-3 py-1.5 rounded-xl bg-pista-100 hover:bg-pista-200 text-olive-900 text-xs font-bold">
+                  ${isActive ? 'Disable' : 'Enable'}
+                </button>
+                <button type="button" onclick="openColourModal('${escapeHtml(code)}')" class="px-3.5 py-1.5 rounded-xl bg-olive-800 hover:bg-olive-900 text-white text-xs font-bold">
+                  Edit
+                </button>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    function toggleColourActive(code) {
+      const idx = state.colours.findIndex((c) => c.colour_id === code);
+      if (idx === -1) return;
+      state.colours[idx].active = state.colours[idx].active === false ? true : false;
+      persistAll();
+      renderColours();
+      pushBackendUpdate('sync_colours', { colours: state.colours });
+    }
+
+    function openColourModal(code) {
+      const origInput = document.getElementById('colour-original-code');
+      const codeInput = document.getElementById('colour-code-input');
+      const nameInput = document.getElementById('colour-name-input');
+      const extraInput = document.getElementById('colour-extra-input');
+      const title = document.getElementById('colour-modal-title');
+
+      if (code) {
+        const c = state.colours.find((item) => item.colour_id === code);
+        if (!c) return;
+        title.textContent = `Edit ${c.colour_id}`;
+        origInput.value = c.colour_id;
+        codeInput.value = c.colour_id;
+        nameInput.value = c.colour_name;
+        extraInput.value = c.extra_price_per_kg;
+      } else {
+        title.textContent = 'Add Colour Option';
+        origInput.value = '';
+        codeInput.value = 'COL-';
+        nameInput.value = '';
+        extraInput.value = '10';
+      }
+      document.getElementById('colour-modal').classList.remove('hidden');
+    }
+
+    function closeColourModal() {
+      document.getElementById('colour-modal').classList.add('hidden');
+    }
+
+    function handleSaveColour(e) {
+      e.preventDefault();
+      const orig = document.getElementById('colour-original-code').value;
+      const newCode = document.getElementById('colour-code-input').value.trim().toUpperCase();
+      const newName = document.getElementById('colour-name-input').value.trim();
+      const extra = Math.max(0, Number(document.getElementById('colour-extra-input').value || 0));
+      const record = { colour_id: newCode, colour_name: newName, extra_price_per_kg: extra, active: true };
+
+      if (orig) {
+        const idx = state.colours.findIndex((c) => c.colour_id === orig);
+        if (idx !== -1) state.colours[idx] = { ...state.colours[idx], ...record };
+      } else {
+        if (state.colours.some((c) => c.colour_id === newCode)) {
+          showToast(`Colour ${newCode} already exists.`, 'error');
+          return;
+        }
+        state.colours.push(record);
+      }
+
+      persistAll();
+      renderColours();
+      closeColourModal();
+      pushBackendUpdate('sync_colours', { colours: state.colours });
+      showToast(`Saved ${newCode} (+₹${extra}/kg)`, 'success');
+    }
+
+    function renderMedia() {
+      const grid = document.getElementById('media-grid');
+      const badge = document.getElementById('media-populated-badge');
+      if (!grid) return;
+
+      const setCount = state.media.filter((m) => (m.image_url || '').trim() !== '').length;
+      if (badge) badge.textContent = `${setCount} / ${state.media.length} URLs Set`;
+
+      grid.innerHTML = state.media
+        .map((m) => {
+          const url = (m.image_url || '').trim();
+          const fallbackUrl = `https://placehold.co/400x220/EEF6EA/243B24?text=${encodeURIComponent(m.label)}`;
+          const displaySrc = url || fallbackUrl;
+
+          return `
+            <div class="bg-white rounded-2xl p-4 border border-pista-200 shadow-2xs flex flex-col gap-3 min-w-0">
+              <div class="relative h-32 w-full rounded-xl overflow-hidden bg-pista-100 border border-pista-200">
+                <img src="${escapeHtml(displaySrc)}" alt="${escapeHtml(m.label)}" onerror="this.onerror=null;this.src='${fallbackUrl}';" class="w-full h-full object-cover" />
+                <span class="absolute top-2 left-2 px-2 py-0.5 rounded-lg bg-olive-900/85 text-white font-mono text-[10px] font-bold">
+                  ${escapeHtml(m.asset_key)}
+                </span>
+              </div>
+              <div class="min-w-0">
+                <label class="block text-xs font-bold text-olive-900 mb-1 truncate">${escapeHtml(m.label)}</label>
+                <div class="flex gap-1.5 min-w-0">
+                  <input id="media-input-${escapeHtml(m.asset_key)}" type="url" value="${escapeHtml(url)}" placeholder="https://... image URL" class="flex-1 min-w-0 px-2.5 py-2 rounded-xl bg-pista-50 border border-pista-200 focus:border-olive-700 focus:bg-white focus:outline-none text-xs text-olive-900" />
+                  <button type="button" onclick="saveMediaAsset('${escapeHtml(m.asset_key)}')" class="px-3 py-2 rounded-xl bg-olive-800 hover:bg-olive-900 text-white text-xs font-bold shrink-0">
+                    Save
+                  </button>
+                </div>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    function saveMediaAsset(assetKey) {
+      const input = document.getElementById(`media-input-${assetKey}`);
+      if (!input) return;
+      const newUrl = input.value.trim();
+      const idx = state.media.findIndex((m) => m.asset_key === assetKey);
+      if (idx === -1) return;
+      state.media[idx].image_url = newUrl;
+      persistAll();
+      renderMedia();
+      pushBackendUpdate('sync_media', { media: state.media });
+      showToast(`Saved ${assetKey}`, 'success');
+    }
+
+    function renderAll() {
+      renderOrders();
+      renderCatalog();
+      renderColours();
+      renderMedia();
+      updateHeaderAndBadges();
+    }
+
     window.addEventListener('DOMContentLoaded', () => {
-      render();
-      syncAllFromBackend(false);
+      bindNavigation();
+      loadState();
+      renderAll();
+      switchTab('orders');
+      pollBackendNow(false);
+      setInterval(() => pollBackendNow(false), 20000);
     });
   </script>
 </body>
